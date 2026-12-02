@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>stille — Quiet objects for rooms that are lived in</title>
+<meta name="description" content="Furniture, lighting and small hardware chosen in a Ridgewood shop. A class project for UI/UX Fundamentals.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+<div data-nav></div>
+
+<main>
+  <section class="cover" aria-labelledby="cover-title">
+    <div class="cover-text">
+      <h1 class="display-l" id="cover-title">Quiet objects for rooms that are lived in.</h1>
+      <div class="cover-bottom">
+        <p class="body-l muted">Furniture, lighting and small hardware chosen in a Ridgewood shop. Most pieces are one of one, so we photograph them where they live and let you place them in your own room before they come home.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="furniture.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop the issue</a>
+          <a class="btn btn-secondary" href="#planner"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open room planner</a>
+        </div>
+      </div>
+    </div>
+    <div class="cover-photo" data-photo="cover" data-label="Cover photo"></div>
+  </section>
+
+  <section class="section" aria-labelledby="new-title">
+    <div class="section-head"><span class="headline-l num">01</span><h2 class="headline-l" id="new-title">New this week</h2><a class="label-m more" href="furniture.html">See all 24 ↗</a></div>
+    <div class="grid grid-4" data-cards="side-table, glass-candle, hangi-tutti, birch-table"></div>
+  </section>
+
+  <section class="section" id="story" aria-labelledby="story-title">
+    <div class="section-head"><span class="headline-l num">02</span><h2 class="headline-l">The story</h2><a class="label-m more" href="#story">All stories ↗</a></div>
+    <div class="spread">
+      <div data-photo="story" data-label="Story photo"></div>
+      <div class="spread-text">
+        <div class="spread-top">
+          <p class="caption">ESSAY  ·  6 MIN READ</p>
+          <h3 class="display-s" id="story-title">On keeping less, and keeping it longer.</h3>
+          <div class="columns body-m muted">
+            <p>The olive cabinet came in from a design office in Long Island City. Steel panels, chrome tubes, and every hinge still quiet after thirty years. We wiped it down, changed nothing, and put it by the window.</p>
+            <p>That is most of what we do. Find things that were made well, keep them in use, and pair them with a few new pieces from people who build slowly. Nothing here is precious. It is meant to be used every day.</p>
+          </div>
+          <blockquote class="headline-s" style="margin:0">“A room feels finished when nothing in it is asking for attention.”</blockquote>
+        </div>
+        <div class="spread-bottom">
+          <div data-photo="story-inset" data-label="Inset photo"></div>
+          <a class="btn btn-secondary" href="product.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Read the story</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section pad-top" id="planner" aria-labelledby="planner-title">
+    <div class="section-head"><span class="headline-l num">03</span><h2 class="headline-l">Room planner</h2></div>
+    <div class="planner-intro">
+      <p class="headline-m" id="planner-title">Try it in your room before it comes home.</p>
+      <p class="body-l muted">Upload a photo of your space. Drop in any piece from the shop, move it, turn it and check that it fits. Every object stays true to scale.</p>
+    </div>
+    <div data-planner></div>
+  </section>
+
+  <section class="section pad-top" aria-labelledby="rooms-title">
+    <div class="section-head"><span class="headline-l num">04</span><h2 class="headline-l" id="rooms-title">Shop by room</h2><a class="label-m more" href="furniture.html">All rooms ↗</a></div>
+    <div class="rooms">
+      <a class="room-card" href="furniture.html"><div data-photo="room-living" data-label="Living room"></div><div class="label"><span class="title-l">Living room</span><span class="caption muted">42 PIECES</span></div></a>
+      <a class="room-card" href="furniture.html"><div data-photo="room-kitchen" data-label="Kitchen"></div><div class="label"><span class="title-l">Kitchen</span><span class="caption muted">26 PIECES</span></div></a>
+      <a class="room-card" href="furniture.html"><div data-photo="room-workspace" data-label="Workspace"></div><div class="label"><span class="title-l">Workspace</span><span class="caption muted">15 PIECES</span></div></a>
+      <a class="room-card" href="furniture.html"><div data-photo="room-bath" data-label="Bath and entry"></div><div class="label"><span class="title-l">Bath and entry</span><span class="caption muted">19 PIECES</span></div></a>
+    </div>
+  </section>
+
+  <section class="section" id="objects" aria-labelledby="objects-title">
+    <div class="section-head"><span class="headline-l num">05</span><h2 class="headline-l" id="objects-title">Small objects</h2><a class="label-m more" href="furniture.html">Shop objects ↗</a></div>
+    <div class="objects">
+      <a class="feature" href="product.html?item=glass-candle">
+        <div data-photo="feature-candle" data-label="Fragile Glass"></div>
+        <p class="caption muted">FRAGILE GLASS  ·  BROOKLYN</p>
+        <p class="title-l">Candles poured into lab glass. When they burn down, the beaker stays.</p>
+      </a>
+      <div class="grid grid-3" data-cards="sun-tray, steel-coasters, incense-holder, wall-vase, oval-tray, spoon-rest"></div>
+    </div>
+  </section>
+
+  <section class="section" id="journal" aria-labelledby="journal-title">
+    <div class="section-head"><span class="headline-l num">06</span><h2 class="headline-l" id="journal-title">Journal</h2><a class="label-m more" href="#journal">All entries ↗</a></div>
+    <div class="grid grid-3 journal">
+      <article class="entry"><div data-photo="journal-book" data-label="Our Floors Are Uneven"></div><p class="caption muted">BOOK  ·  $56</p><h3 class="headline-s">Our Floors Are Uneven</h3><p class="body-m muted">Five years of the shop in one book, with photos of every room we have filled.</p></article>
+      <article class="entry"><div data-photo="journal-hardware" data-label="Small hardware"></div><p class="caption muted">GUIDE  ·  4 MIN READ</p><h3 class="headline-s">Small hardware for renters</h3><p class="body-m muted">Hooks, rails and shelves that go up with two screws and come down clean.</p></article>
+      <article class="entry"><div data-photo="journal-candle" data-label="Candle"></div><p class="caption muted">NOTE  ·  3 MIN READ</p><h3 class="headline-s">Why a candle is always lit</h3><p class="body-m muted">On Fragile Glass, wood wicks, and the smell of a room people remember.</p></article>
+    </div>
+  </section>
+</main>
+
+<div data-newsletter></div>
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

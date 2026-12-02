@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furniture — stille</title>
+<meta name="description" content="Tables, storage and seating, new and vintage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="category">
+<div data-nav></div>
+
+<main>
+  <header class="cat-header">
+    <p class="caption muted"><a href="index.html">HOME</a>  /  <a href="furniture.html">SHOP</a>  /  FURNITURE</p>
+    <div class="title-row">
+      <h1 class="display-l">Furniture</h1>
+      <div class="intro">
+        <p class="body-l muted">Tables, storage and seating, new and vintage. Most of it is one of one, so when it is gone it is gone.</p>
+        <p class="caption faint">48 PIECES  ·  UPDATED THURSDAY</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="cat-cover">
+    <div class="wide" data-photo="cat-cover-1" data-label="Furniture cover"></div>
+    <div class="narrow" data-photo="cat-cover-2" data-label="Furniture cover 2"></div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-inner">
+      <div class="chips" role="group" aria-label="Filter furniture"></div>
+      <div class="filter-actions">
+        <a class="btn btn-secondary btn-sm" href="index.html#planner"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Show in my room</a>
+        <div class="sort-wrap">
+          <button class="btn btn-secondary btn-sm" type="button" aria-haspopup="menu" aria-expanded="false" data-sort-btn><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Sort: Newest</span></button>
+          <div class="sort-menu" role="menu" hidden>
+            <button role="menuitemradio" aria-checked="true" data-sort="new">Newest</button>
+            <button role="menuitemradio" aria-checked="false" data-sort="low">Price, low to high</button>
+            <button role="menuitemradio" aria-checked="false" data-sort="high">Price, high to low</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="cat-grid" aria-label="Furniture">
+    <div class="grid grid-4" id="cat-grid"></div>
+    <div class="load-more">
+      <p class="caption muted" id="showing"></p>
+      <button class="btn btn-secondary" type="button" id="more">Load more</button>
+    </div>
+  </section>
+
+  <section class="planner-banner">
+    <div class="inner">
+      <div class="text">
+        <p class="caption">THE ROOM PLANNER</p>
+        <h2 class="display-s">Not sure it fits? Put it in your room first.</h2>
+        <div><a class="btn btn-accent" href="index.html#planner"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/></svg>Upload a photo of your room</a></div>
+      </div>
+      <div data-photo="planner-banner" data-label="Room planner"></div>
+    </div>
+  </section>
+</main>
+
+<div data-newsletter></div>
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("stille:ready", function () {
+  var P = window.stilleById, order = window.STILLE_FURNITURE, card = window.stilleCard, photo = window.stillePhoto;
+  var chips = ["All", "Seating", "Tables", "Storage", "Lighting", "Vintage", "Under $500"];
+  var params = new URLSearchParams(location.search);
+  var filter = chips.indexOf(params.get("f")) > -1 ? params.get("f") : "All";
+  var sort = "new", shown = window.matchMedia("(max-width: 760px)").matches ? 8 : 14;
+  var check = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  var chipBox = document.querySelector(".chips");
+  chipBox.innerHTML = chips.map(function (c) { return '<button class="chip" type="button" aria-pressed="' + (c === filter) + '" data-chip="' + c + '">' + check + c + "</button>"; }).join("");
+
+  var editorial = '<article class="editorial">' + photo("editorial-steel", "Office steel") +
+    '<div class="text"><div style="display:flex;flex-direction:column;gap:12px"><p class="caption">IN THE SHOP</p><h3 class="headline-s">Office steel from the 1980s and 90s, back in use.</h3>' +
+    '<p class="body-s muted">Rolling cabinets, pedestals and sideboards from offices around Queens.</p></div>' +
+    '<div><button class="btn btn-secondary btn-sm" type="button" data-chip="Storage"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>See the edit</button></div></div></article>';
+
+  function match(p) {
+    if (filter === "All") return true;
+    if (filter === "Vintage") return p.badge === "Vintage";
+    if (filter === "Under $500") return p.price < 500;
+    return p.cat === filter;
+  }
+  function render() {
+    var ids = order.filter(function (id) { return id === "@editorial" ? (filter === "All" && sort === "new") : match(P[id]); });
+    if (sort !== "new") ids.sort(function (a, b) { return sort === "low" ? P[a].price - P[b].price : P[b].price - P[a].price; });
+    var products = ids.filter(function (id) { return id !== "@editorial"; });
+    var visible = [], n = 0;
+    ids.forEach(function (id) { if (id === "@editorial") visible.push(id); else if (n < shown) { visible.push(id); n++; } });
+    document.getElementById("cat-grid").innerHTML = products.length
+      ? visible.map(function (id) { return id === "@editorial" ? editorial : card(id); }).join("")
+      : '<p class="empty-state body-l">Nothing here right now. New pieces come in every Thursday.</p>';
+    document.getElementById("showing").textContent = "SHOWING " + Math.min(shown, products.length) + " OF " + products.length;
+    document.getElementById("more").hidden = shown >= products.length;
+  }
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-chip]");
+    if (c) {
+      filter = c.getAttribute("data-chip");
+      document.querySelectorAll(".chip").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-chip") === filter); });
+      history.replaceState(null, "", filter === "All" ? "furniture.html" : "furniture.html?f=" + encodeURIComponent(filter));
+      render();
+    }
+    var sb = e.target.closest("[data-sort-btn]"), menu = document.querySelector(".sort-menu");
+    if (sb) { menu.hidden = !menu.hidden; sb.setAttribute("aria-expanded", !menu.hidden); return; }
+    var s = e.target.closest("[data-sort]");
+    if (s) {
+      sort = s.getAttribute("data-sort");
+      document.querySelectorAll("[data-sort]").forEach(function (b) { b.setAttribute("aria-checked", b === s); });
+      document.querySelector("[data-sort-btn] span").textContent = "Sort: " + { new: "Newest", low: "Price, low", high: "Price, high" }[sort];
+      render();
+    }
+    if (!e.target.closest(".sort-wrap")) { menu.hidden = true; document.querySelector("[data-sort-btn]").setAttribute("aria-expanded", false); }
+  });
+  document.getElementById("more").addEventListener("click", function () { shown += 8; render(); });
+  render();
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>
