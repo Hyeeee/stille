@@ -85,16 +85,67 @@
 
   /* ---------- nav + footer ---------- */
   var page = document.body.getAttribute("data-page");
+  /* menu content, shared by the desktop dropdowns and the mobile menu */
+  var MENU = {
+    furniture: [["All furniture", "furniture.html"], ["Seating", "furniture.html?f=Seating"], ["Tables", "furniture.html?f=Tables"], ["Storage", "furniture.html?f=Storage"], ["Lighting", "furniture.html?f=Lighting"]],
+    rooms: [["Living room", "furniture.html"], ["Kitchen", "furniture.html"], ["Workspace", "furniture.html"], ["Bath and entry", "furniture.html"]],
+    edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?f=Vintage"], ["Under $500", "furniture.html?f=" + encodeURIComponent("Under $500")], ["Small objects", "index.html#objects"], ["The gift shop", "furniture.html"]],
+    stories: [["The story", "index.html#story", "Why we only sell what we would keep"], ["Journal", "index.html#journal", "Notes from the shop floor"]]
+  };
+  function linkList(items) { return items.map(function (x) { return '<a class="dd-link body-m" href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(""); }
+  function megaMenu() {
+    var col = function (t, items) { return '<div class="mega-col"><p class="caption muted">' + t + "</p>" + linkList(items) + "</div>"; };
+    var tile = function (href, img, t, sub) { return '<a class="mega-tile" href="' + href + '">' + photo(img, t) + '<span class="title-s">' + t + icon("arrow", "sm") + '</span><span class="body-s muted">' + sub + "</span></a>"; };
+    return '<div class="dd-panel mega" id="dd-shop" role="region" aria-label="Shop"><div class="mega-body">' +
+      col("FURNITURE", MENU.furniture) + col("BY ROOM", MENU.rooms) + col("EDITS", MENU.edits) + '<span class="mega-spacer"></span>' +
+      tile("index.html#new-title", "cat-cover-1", "New this week", "Pieces in the shop this Thursday") +
+      tile("furniture.html?f=Storage", "editorial-steel", "The office steel edit", "Cabinets and sideboards, 1980s and 90s") +
+      '</div><div class="mega-foot"><span class="body-s muted">Visit the shop  ·  564 Woodward Ave, Ridgewood  ·  Thursday to Sunday, 12 to 7</span>' +
+      '<a class="label-m" href="furniture.html">Shop everything ' + icon("arrow", "sm") + "</a></div></div>";
+  }
+  function storiesMenu() {
+    return '<div class="dd-panel pop" id="dd-stories" role="region" aria-label="Stories">' + MENU.stories.map(function (x) {
+      return '<a class="dd-item" href="' + x[1] + '"><span class="title-s">' + x[0] + '</span><span class="body-s muted">' + x[2] + "</span></a>";
+    }).join("") + "</div>";
+  }
+  function searchMenu() {
+    return '<div class="dd-panel pop pop-right search-pop" id="dd-search" role="dialog" aria-label="Search">' +
+      '<div class="search-field">' + icon("search") + '<input type="search" placeholder="Search lamps, tables, vintage" aria-label="Search the shop" autocomplete="off" data-search-input><span class="caption muted">ESC</span></div>' +
+      '<div class="search-results" data-search-results aria-live="polite"></div>' +
+      '<div class="search-popular"><p class="caption muted">POPULAR</p><div class="chip-row">' +
+      ["Lighting", "Vintage", "Candle", "Side table"].map(function (q) { return '<button class="chip" type="button" data-search-q="' + q + '">' + q + "</button>"; }).join("") + "</div></div></div>";
+  }
+  function accountMenu() {
+    return '<div class="dd-panel pop pop-right account-pop" id="dd-account" role="dialog" aria-label="Account">' +
+      '<div><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
+      '<div class="account-actions"><button class="btn btn-primary btn-sm" type="button" data-demo-account>Sign in</button><button class="btn btn-secondary btn-sm" type="button" data-demo-account>Create account</button></div>' +
+      '<div class="account-saved" data-account-saved></div>' +
+      '<a class="account-row body-m" href="#visit">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
+  }
   function nav() {
     var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["index.html#story", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html", "The gift shop", "gift"]];
-    var l = links.map(function (x) { return '<a href="' + x[0] + '"' + (page === "category" && x[2] === "shop" ? ' aria-current="page"' : "") + ">" + x[1] + "</a>"; }).join("");
+    var l = links.map(function (x) {
+      var cur = page === "category" && x[2] === "shop" ? ' aria-current="page"' : "";
+      if (x[2] === "shop" || x[2] === "stories") {
+        return '<div class="dd" data-dd="' + x[2] + '"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-' + x[2] + '"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button>" +
+          (x[2] === "stories" ? storiesMenu() : "") + "</div>";
+      }
+      return '<a href="' + x[0] + '"' + cur + ">" + x[1] + "</a>";
+    }).join("");
+    var mobileLinks = links.map(function (x) {
+      if (x[2] === "shop") {
+        return '<button class="m-toggle" type="button" aria-expanded="false" aria-controls="m-shop">Shop<span class="line"></span>' + icon("chevron") + "</button>" +
+          '<div class="m-sub" id="m-shop" hidden><div><p class="caption muted">FURNITURE</p>' + linkList(MENU.furniture) + '</div><div><p class="caption muted">BY ROOM</p>' + linkList(MENU.rooms) +
+          '</div><div><p class="caption muted">EDITS</p>' + linkList(MENU.edits) + "</div></div>";
+      }
+      return '<a href="' + x[0] + '">' + x[1] + '<span class="line"></span>' + icon("arrow") + "</a>";
+    }).join("");
     return '<header class="nav"><div class="nav-inner"><a class="brand" href="index.html">stille</a><nav class="nav-links body-m" aria-label="Main">' + l + "</nav>" +
-      '<div class="nav-utility"><button class="icon-btn hide-mobile" type="button" aria-label="Search">' + icon("search") + "</button>" +
-      '<button class="icon-btn hide-mobile" type="button" aria-label="Account">' + icon("user") + "</button>" +
+      '<div class="nav-utility"><div class="dd" data-dd="search"><button class="icon-btn hide-mobile dd-trigger" type="button" aria-label="Search" aria-expanded="false" aria-controls="dd-search">' + icon("search") + "</button>" + searchMenu() + "</div>" +
+      '<div class="dd" data-dd="account"><button class="icon-btn hide-mobile dd-trigger" type="button" aria-label="Account" aria-expanded="false" aria-controls="dd-account">' + icon("user") + "</button>" + accountMenu() + "</div>" +
       '<button class="icon-btn" type="button" aria-label="Bag" data-open-bag>' + icon("bag") + '<span class="bag-count" hidden></span></button>' +
-      '<button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">' + icon("menu") + "</button></div></div></header>" +
-      '<div class="mobile-menu" id="mobile-menu" hidden><nav class="links" aria-label="Mobile">' +
-      links.map(function (x) { return '<a href="' + x[0] + '">' + x[1] + '<span class="line"></span>' + icon("arrow") + "</a>"; }).join("") +
+      '<button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">' + icon("menu") + "</button></div></div>" + megaMenu() + "</header>" +
+      '<div class="mobile-menu" id="mobile-menu" hidden><nav class="links" aria-label="Mobile">' + mobileLinks +
       '</nav><div class="rows"><div class="row">' + icon("user") + '<div><p class="title-s">Account</p><p class="body-s muted">Sign in or create an account</p></div></div>' +
       '<button class="row" type="button" data-open-bag style="width:100%;text-align:left">' + icon("bag") + '<div><p class="title-s">Bag (<span data-bag-n>0</span>)</p><p class="body-s muted" data-bag-sub>Your bag is empty</p></div></button></div>' +
       '<div class="visit"><p class="caption muted">VISIT THE SHOP</p><p class="body-m">564 Woodward Ave, Ridgewood, Queens NY 11385</p><p class="body-s muted">Thursday to Sunday, 12 to 7</p></div></div>';
@@ -132,6 +183,82 @@
     mb.innerHTML = icon(open ? "close" : "menu"); document.body.style.overflow = open ? "hidden" : "";
   });
   $$("#mobile-menu a").forEach(function (a) { a.addEventListener("click", function () { mm.hidden = true; mb.setAttribute("aria-expanded", false); mb.innerHTML = icon("menu"); document.body.style.overflow = ""; }); });
+
+  /* mobile: Shop expands in place */
+  $$(".m-toggle").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var sub = document.getElementById(b.getAttribute("aria-controls")), open = sub.hidden;
+      sub.hidden = !open; b.setAttribute("aria-expanded", open);
+    });
+  });
+
+  /* ---------- nav dropdowns ---------- */
+  var openDd = null, hoverTimer, hoverOpened = false;
+  var canHover = window.matchMedia("(hover: hover) and (pointer: fine)");
+  function ddPanel(dd) { var t = $(".dd-trigger", dd); return document.getElementById(t.getAttribute("aria-controls")); }
+  function closeDd(returnFocus) {
+    if (!openDd) return;
+    var dd = openDd, t = $(".dd-trigger", dd);
+    ddPanel(dd).classList.remove("is-open"); t.setAttribute("aria-expanded", false); openDd = null; hoverOpened = false;
+    if (returnFocus) t.focus();
+  }
+  function openMenu(dd) {
+    if (openDd === dd) return;
+    closeDd();
+    var name = dd.getAttribute("data-dd"), panel = ddPanel(dd);
+    if (name === "account") renderAccount();
+    panel.classList.add("is-open"); $(".dd-trigger", dd).setAttribute("aria-expanded", true); openDd = dd;
+    if (name === "search") { var inp = $("[data-search-input]", panel); renderSearch(inp.value); setTimeout(function () { inp.focus(); }, 30); }
+  }
+  $$(".dd").forEach(function (dd) {
+    var t = $(".dd-trigger", dd), panel = ddPanel(dd), name = dd.getAttribute("data-dd");
+    t.addEventListener("click", function () {
+      /* a click right after hover-open should not snap the menu shut */
+      if (openDd === dd && hoverOpened) { hoverOpened = false; return; }
+      openDd === dd ? closeDd() : openMenu(dd);
+    });
+    if (name === "shop" || name === "stories") {
+      /* hover opens the editorial menus on desktop; a short delay stops it flickering when the pointer passes over */
+      [dd, panel].forEach(function (el) {
+        el.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse" || !canHover.matches) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { if (openDd !== dd) { openMenu(dd); hoverOpened = true; } }, openDd ? 0 : 120); });
+        el.addEventListener("pointerleave", function (e) { if (e.pointerType !== "mouse") return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { if (openDd === dd) closeDd(); }, 180); });
+      });
+    }
+  });
+  document.addEventListener("click", function (e) {
+    if (!openDd) return;
+    if (e.target.closest(".dd") === openDd || ddPanel(openDd).contains(e.target)) { if (e.target.closest(".dd-panel a")) closeDd(); return; }
+    closeDd();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && openDd) closeDd(true); });
+  document.addEventListener("focusin", function (e) { if (openDd && !openDd.contains(e.target) && !ddPanel(openDd).contains(e.target)) closeDd(); });
+
+  /* search: live results from the product list */
+  function renderSearch(q) {
+    var box = $("[data-search-results]"); if (!box) return;
+    q = q.trim().toLowerCase();
+    if (!q) { box.innerHTML = ""; return; }
+    var hits = P.filter(function (p) { return (p.name + " " + p.detail + " " + p.cat + " " + (p.badge || "")).toLowerCase().indexOf(q) > -1; }).slice(0, 5);
+    box.innerHTML = '<p class="caption muted">' + (hits.length ? "PIECES" : "NO MATCHES") + "</p>" + (hits.length ? hits.map(function (p) {
+      return '<a class="search-hit" href="' + (p.page || "product.html?item=" + p.id) + '">' + photo(p.id, "") + '<span class="body-m">' + esc(p.name) + '</span><span class="body-s muted">' + money(p.price) + "</span></a>";
+    }).join("") : '<p class="body-s muted">Nothing for “' + esc(q) + '”. Try a room or a material.</p>');
+  }
+  var sIn = $("[data-search-input]");
+  if (sIn) {
+    sIn.addEventListener("input", function () { renderSearch(sIn.value); });
+    sIn.addEventListener("keydown", function (e) { if (e.key === "Enter") { var first = $(".search-hit"); if (first) location.href = first.getAttribute("href"); } });
+    $$("[data-search-q]").forEach(function (c) { c.addEventListener("click", function () { sIn.value = c.getAttribute("data-search-q"); renderSearch(sIn.value); sIn.focus(); }); });
+  }
+
+  /* account: guest state, saved pieces come from the hearts on product cards */
+  function renderAccount() {
+    var box = $("[data-account-saved]"); if (!box) return;
+    var ids = store.get("saved", []).filter(function (id) { return byId[id]; });
+    box.innerHTML = '<p class="account-row body-m">' + icon("heart", "sm") + 'Saved pieces<span class="label-m muted">' + ids.length + "</span></p>" +
+      (ids.length ? '<div class="saved-thumbs">' + ids.slice(0, 4).map(function (id) { var p = byId[id]; return '<a href="' + (p.page || "product.html?item=" + id) + '" title="' + esc(p.name) + '">' + photo(id, p.name) + "</a>"; }).join("") + "</div>"
+        : '<p class="body-s muted">Tap the heart on any piece to save it here.</p>');
+  }
+  document.addEventListener("click", function (e) { if (e.target.closest("[data-demo-account]")) toast("Accounts are not part of this class project"); });
 
   /* toast */
   var tt;
