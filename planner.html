@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Room planner — stille</title>
+<meta name="description" content="Place stille furniture in a photo of your own room, at true scale.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="planner">
+<div data-nav></div>
+
+<main>
+  <header class="cat-header">
+    <p class="caption muted"><a href="index.html">HOME</a>  /  ROOM PLANNER</p>
+    <div class="title-row">
+      <h1 class="display-l">Room planner</h1>
+      <div class="intro">
+        <p class="body-l muted">Try it in your room before it comes home. Upload a photo of your space, drop in any piece from the shop, move it, turn it and check that it fits.</p>
+        <p class="caption faint">EVERY PIECE AT TRUE SCALE</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="planner-page">
+    <div data-planner></div>
+  </section>
+
+  <section class="planner-steps" aria-label="How it works">
+    <div><p class="caption muted">1</p><h2 class="title-l">Upload a photo</h2><p class="body-m muted">Stand in a corner and shoot the wall straight on, at about table height. The photo stays in your browser.</p></div>
+    <div><p class="caption muted">2</p><h2 class="title-l">Place and turn</h2><p class="body-m muted">Drag a piece across the floor; it gets smaller as it moves back. Use the round handle or Turn to set the angle.</p></div>
+    <div><p class="caption muted">3</p><h2 class="title-l">Check the fit</h2><p class="body-m muted">The tag shows each piece’s height. When everything fits, add the whole room to your bag at once.</p></div>
+  </section>
+</main>
+
+<div data-newsletter></div>
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

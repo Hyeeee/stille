@@ -114,12 +114,12 @@
       '<div><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
       '<div class="account-actions"><button class="btn btn-primary btn-sm" type="button" data-demo-account>Sign in</button><button class="btn btn-secondary btn-sm" type="button" data-demo-account>Create account</button></div>' +
       '<div class="account-saved" data-account-saved></div>' +
-      '<a class="account-row body-m" href="#visit">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
+      '<a class="account-row body-m" href="visit.html#delivery">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
   }
   function nav() {
-    var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html?c=Gifts", "The gift shop", "gift"]];
+    var links = [["furniture.html", "Shop", "shop"], ["planner.html", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["visit.html", "Visit", "visit"], ["furniture.html?c=Gifts", "The gift shop", "gift"]];
     var l = links.map(function (x) {
-      var cur = (page === "category" && x[2] === "shop" && !/c=Gifts/.test(location.search)) || (page === "category" && x[2] === "gift" && /c=Gifts/.test(location.search)) || (page === "stories" && x[2] === "stories") ? ' aria-current="page"' : "";
+      var cur = (page === "category" && x[2] === "shop" && !/c=Gifts/.test(location.search)) || (page === "category" && x[2] === "gift" && /c=Gifts/.test(location.search)) || (page === "stories" && x[2] === "stories") || (page === "planner" && x[2] === "planner") || (page === "visit" && x[2] === "visit") ? ' aria-current="page"' : "";
       if (x[2] === "shop") {
         return '<div class="dd" data-dd="shop"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-shop"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button></div>";
       }
@@ -150,7 +150,7 @@
       ["instagram", "facebook", "youtube", "mail"].map(function (s) { return '<a href="#" aria-label="' + s + '">' + icon(s) + "</a>"; }).join("") + "</div></div>" +
       '<div class="footer-cols">' +
       col("SHOP", [["Furniture", "furniture.html"], ["Lighting", "furniture.html?c=Lighting"], ["Objects", "furniture.html?c=Objects"], ["Kitchen", "furniture.html?c=kitchen"], ["Vintage", "furniture.html?c=Vintage"]]) +
-      col("PLAN", [["Room planner", "index.html#planner"], ["Delivery", "#"], ["Pickup", "#"], ["Returns", "#"]]) +
+      col("PLAN", [["Room planner", "planner.html"], ["Delivery", "visit.html#delivery"], ["Pickup", "visit.html#delivery"], ["Returns", "visit.html#delivery"]]) +
       col("FOLLOW", [["Instagram", "#"], ["Journal", "stories.html#journal"], ["Newsletter", "#newsletter"]]) +
       '</div></div><div class="footer-bottom caption"><span>© 2026  ·  CLASS PROJECT, UI/UX FUNDAMENTALS</span><span>PHOTOS  LICHEN NYC</span></div></div></footer>';
   }

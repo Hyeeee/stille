@@ -60,7 +60,7 @@ document.addEventListener("stille:ready", function () {
     root.querySelector("[data-count]").textContent = "IN THIS ROOM  (" + state.items.length + ")";
     root.querySelector("[data-list]").innerHTML = state.items.map(function (it, i) {
       var p = byId[it.id];
-      return '<div class="room-item"><div class="cut-thumb"><img src="assets/img/cut/' + it.id + '.png" alt=""></div><div class="t"><p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">' + esc(p.detail) +
+      return '<div class="room-item">' + photo(it.id, p.name) + '<div class="t"><p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">' + esc(p.detail) +
         '</p></div><p class="label-m">' + money(p.price) + '</p><button class="remove" type="button" data-remove="' + i + '" aria-label="Remove ' + esc(p.name) + '">' + icon("close", "sm") + "</button></div>";
     }).join("") || '<p class="body-s muted">Add a piece to start.</p>';
     root.querySelector("[data-total]").textContent = money(state.items.reduce(function (s, it) { return s + byId[it.id].price; }, 0));

@@ -43,18 +43,18 @@
 
       <div class="stack">
         <button class="btn btn-primary btn-block" type="button" id="add"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>Add to bag</button>
-        <a class="btn btn-secondary btn-block" id="see" href="index.html?place=sideboard-olive#planner"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>See it in your room</a>
+        <a class="btn btn-secondary btn-block" id="see" href="planner.html?place=sideboard-olive"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>See it in your room</a>
         <p class="caption" id="stock">IN STOCK  ·  ONLY 1 AVAILABLE</p>
       </div>
 
       <div class="planner-card">
         <div class="preview">
           <div data-photo="planner-room" data-label="Sample room" style="position:absolute;inset:0"></div>
-          <div class="placed on-floor" id="preview-piece"><span class="contact" aria-hidden="true"></span><span class="obj"><img src="assets/img/cut/sideboard-olive.png" alt=""></span><span class="sel" aria-hidden="true"></span><span class="placed-tag caption" id="fit">59 IN  ·  FITS</span></div>
+          <div class="placed" id="preview-piece"><div data-photo="sideboard-olive" data-label="" style="position:absolute;inset:0"></div><span class="placed-tag caption" id="fit">59 IN  ·  FITS</span></div>
         </div>
         <p class="title-m">Will it fit your space?</p>
         <p class="body-s muted" id="fit-copy">Upload a photo of your room and place this sideboard at true scale. Measure walls, swap colors, and save the room for later.</p>
-        <a class="btn btn-accent btn-sm" id="open-planner" href="index.html?place=sideboard-olive#planner"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open the room planner</a>
+        <a class="btn btn-accent btn-sm" id="open-planner" href="planner.html?place=sideboard-olive"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Open the room planner</a>
       </div>
 
       <div class="spec">
@@ -121,9 +121,9 @@ document.addEventListener("stille:ready", function () {
     $("#era-row").remove(); $("#cond-row").remove(); $("#notes").remove();
     $("#fit-copy").textContent = "Upload a photo of your room and place this piece at true scale.";
     var piece = $("#preview-piece");
-    piece.querySelector(".obj img").src = "assets/img/cut/" + p.id + ".png";
+    piece.querySelector(".photo").outerHTML = photo(p.id, "");
     $("#fit").textContent = p.w ? p.w + " IN  ·  FITS" : "FITS";
-    if (p.w) { $("#see").href = $("#open-planner").href = "index.html?place=" + p.id + "#planner"; }
+    if (p.w) { $("#see").href = $("#open-planner").href = "planner.html?place=" + p.id; }
     else { $("#see").remove(); document.querySelector(".planner-card").remove(); }
   }
   $("#add").addEventListener("click", function () { window.stilleAddToBag([p.id]); });
