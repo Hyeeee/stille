@@ -258,30 +258,39 @@ body.back{--dir:-1}
 <aside>The Week 6 lab had us look at states in Material, Carbon and Polaris, so I drew every state instead of only the default. What you see running here is each state in turn: hover and press on the Primary button, the text field going from focus to an error and then to filled, and a filter chip being selected. The selected chip gets a check mark as well as a tint, so it never depends on color alone.</aside>
 </section>
 
-<!-- live demo: the real site in a frame you can use -->
+<!-- live demo: the real site on the left, talking points on the right; each press moves to the next point -->
 <style>
-.live{padding:110px 120px 64px}
-.live .browser{position:absolute;left:120px;right:120px;top:110px;bottom:64px;display:flex;flex-direction:column}
-.live .browser iframe{flex:1;width:100%;border:0;display:block;background:#fff}
-.livem{display:flex;align-items:center;justify-content:center;gap:160px;padding:110px 120px 64px}
-.livem .phone{width:412px;height:866px;flex:none}
-.livem .phone iframe{width:390px;height:100%;border:0;display:block;background:#fff}
-.livem .side{display:flex;flex-direction:column;gap:40px;width:620px}
-.livem .side .pt{max-width:560px}
+.lv{display:flex;gap:72px;padding:110px 120px 64px}
+.lv .browser{flex:0 0 1240px;display:flex;flex-direction:column}
+.lv .browser iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+.lv .phone{width:412px;height:866px;flex:none}
+.lv .phone iframe{width:390px;height:100%;border:0;display:block;background:#fff}
+.lvm{padding-left:300px;gap:140px}
+.lv .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.lv .side .title{font-size:60px}
+.lv ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.lv li{padding:20px 0 22px;border-top:1px solid var(--line);cursor:pointer;opacity:.32;transition:opacity .5s var(--ease)}
+.lv li:last-child{border-bottom:1px solid var(--line)}
+.lv li h3{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.lv li p{font-size:23px;line-height:1.4;color:var(--mute);max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .5s var(--ease),margin .6s var(--ease)}
+.lv li.on{opacity:1}
+.lv li.on p{max-height:100px;opacity:1;margin-top:8px}
 </style>
-<section class="slide live" data-part="2" data-live>
+<section class="slide lv" data-part="2" data-live data-fx="live" data-steps="4">
 <div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>stille.shop</span></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
-<aside>This is the live site, so I’ll just use it. Home reads like a magazine issue, sections 01 to 06. The Shop menu opens every category as its own page; filters sit in a column. On a product page, Add to bag is the one Primary button, and See it in your room opens the 3D planner with the piece placed. Then bag, checkout in four steps, the confirmation, and the account.</aside>
+<div class="side">
+<h2 class="title words">The live site.</h2>
+<ol data-in><li data-go="index.html"><h3>A magazine issue</h3><p>Sections 01 to 06, one Primary button on the cover.</p></li><li data-go="furniture.html?c=Seating"><h3>One menu, real pages</h3><p>Every Shop link opens its own category, filters in a column.</p></li><li data-go="product.html"><h3>One piece, one page</h3><p>Photos, story, price and delivery, enough to decide.</p></li><li data-go="planner.html"><h3>Try it in your room</h3><p>A 3D planner at true scale, opened from any product.</p></li><li data-go="bag.html" data-act="bag"><h3>Bag to order</h3><p>Checkout on one page in four steps, the order always in view.</p></li></ol>
+</div>
+<aside>This is the live site. One: home reads like a magazine issue, numbered 01 to 06, with one Primary button on the cover. Two: every link in the Shop menu opens its own category page, and filters sit in a column. Three: a product page carries everything needed to decide on a one-of-one piece. Four: See it in your room opens the 3D planner with the piece placed. Five: bag, then checkout on one page in four steps.</aside>
 </section>
-<section class="slide livem" data-part="2" data-live>
+<section class="slide lv lvm" data-part="2" data-live data-fx="live" data-steps="4">
 <div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
 <h2 class="title words">Restructured, not shrunk.</h2>
-<div class="pt" data-in><h3>Photo first, then words</h3></div>
-<div class="pt" data-in><h3>The menu is a page</h3></div>
-<div class="pt" data-in><h3>Same card, two across</h3></div>
+<ol data-in><li data-go="index.html"><h3>Photo first</h3><p>The cover stacks; buttons go full width at 44 px.</p></li><li data-go="index.html" data-act="menu"><h3>The menu is a page</h3><p>Big links; Shop unfolds inside it.</p></li><li data-go="furniture.html?c=Tables"><h3>Same card, two across</h3><p>Filters open in place above the grid.</p></li><li data-go="product.html"><h3>Same order, stacked</h3><p>Add to bag stays full width near the top.</p></li><li data-go="planner.html"><h3>The planner on a phone</h3><p>The list moves under the canvas.</p></li></ol>
 </div>
-<aside>The same site at 390. Mobile was designed as its own layout: the cover puts the photo first, the menu opens as a full page with Shop unfolding inside it, and every grid keeps the same product card, two across. Buttons go full width at 44 px tall.</aside>
+<aside>The same site at 390, designed as its own layout. The cover puts the photo first and buttons go full width. The menu opens as a full page and Shop unfolds inside it. Grids keep the same card, two across. The product page keeps the desktop order, stacked. And the planner works on a phone, with the list under the canvas.</aside>
 </section>
 
 <!-- what I learned -->
@@ -406,10 +415,12 @@ const SITE = /github\.io$|^localhost$|^127\./.test(location.hostname) ? '../' : 
 function loadLive(sl) {
   const f = sl && sl.querySelector('iframe[data-src]'); if (!f || f.src) return;
   f.src = SITE + f.dataset.src;
+  let hooked = null;
   f.addEventListener('load', () => {
     try {
       const w = f.contentWindow, url = sl.querySelector('[data-url]');
       if (url) url.textContent = 'stille.shop/' + (w.location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') + w.location.search);
+      if (hooked === w.document) return; hooked = w.document;
       w.addEventListener('keydown', e => {
         const field = e.target.closest && e.target.closest('input, textarea, select, canvas, [contenteditable]');
         if (e.key === 'PageDown' || (!field && e.key === 'ArrowRight')) { e.preventDefault(); nextK(); }
@@ -418,6 +429,25 @@ function loadLive(sl) {
     } catch (_) {}
   });
 }
+
+FX.live = {
+  step(k, sl) {
+    const lis = [...sl.querySelectorAll('li[data-go]')], li = lis[k]; if (!li) return;
+    lis.forEach((x, j) => x.classList.toggle('on', j === k));
+    const f = sl.querySelector('iframe'); loadLive(sl);
+    const act = () => { try {
+      const d = f.contentDocument, w = f.contentWindow;
+      if (li.dataset.act === 'menu') { const mb = d.querySelector('.menu-btn'); if (mb && mb.getAttribute('aria-expanded') !== 'true') mb.click(); }
+    } catch (_) {} };
+    try {
+      const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
+      if (li.dataset.act === 'bag') { const k2 = 'stille:bag'; if (!JSON.parse(w.localStorage.getItem(k2) || '{}') || !Object.keys(JSON.parse(w.localStorage.getItem(k2) || '{}')).length) w.localStorage.setItem(k2, JSON.stringify({ 'sideboard-olive': 1, 'glass-candle': 2 })); }
+      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', () => setTimeout(act, 300), { once: true }); w.location.href = want.href; }
+      else { const mb = f.contentDocument.querySelector('.menu-btn'); if (mb && li.dataset.act !== 'menu' && mb.getAttribute('aria-expanded') === 'true') mb.click(); w.scrollTo({ top: 0, behavior: 'smooth' }); act(); }
+    } catch (_) { f.src = SITE + li.dataset.go; }
+  }
+};
+document.querySelectorAll('.lv').forEach(sl => sl.querySelectorAll('li[data-go]').forEach((li, j) => li.addEventListener('click', e => { e.stopPropagation(); setStep(sl, j); })));
 
 // steps and progress
 const stepsOf = sl => +(sl.dataset.steps || 0);
