@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order placed — stille</title>
+<meta name="description" content="Your stille order.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="order">
+<div data-nav></div>
+
+<main>
+  <section class="order-page" id="order"></section>
+</main>
+
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("stille:ready", function () {
+  "use strict";
+  var P = window.stilleById, money = window.stilleMoney, store = window.stilleStore, esc = window.stilleEsc, photo = window.stillePhoto, card = window.stilleCard, toast = window.stilleToast, bag = window.stilleBag;
+  var $ = function (s) { return document.querySelector(s); };
+  var link = function (p) { return p.page || "product.html?item=" + p.id; };
+  var DELIVERY = { pickup: ["Pickup in Ridgewood", "Free. Ready in 2 days", 0], nyc: ["Delivery in NYC", "From $80. Pick a date", 80], ship: ["Shipping outside NYC", "Quote by email", 0] };
+  var id = new URLSearchParams(location.search).get("id"), o = store.get("orders", []).filter(function (x) { return x.id === id; })[0];
+  if (!o) { $("#order").innerHTML = '<div class="empty"><p class="headline-m">We could not find that order.</p><p class="body-l muted">Orders are kept in this browser only.</p><div class="empty-actions"><a class="btn btn-primary" href="account.html#orders">Your orders</a></div></div>'; return; }
+  var next = { pickup: ["Pickup", "Ready in 2 days at 564 Woodward Ave, Ridgewood. Thursday to Sunday, 12 to 7. We email you when it is ready."],
+    nyc: ["Delivery", (o.day ? o.day + ". " : "") + "We email the day before with a time window. " + (o.address || "")],
+    ship: ["Shipping", "We email a shipping quote to " + o.email + " before anything is sent. " + (o.address || "")] }[o.method];
+  var count = o.items.reduce(function (s, x) { return s + x[1]; }, 0);
+  $("#order").innerHTML = '<div class="order-head"><p class="caption muted">ORDER ' + esc(o.id) + '  ·  ' + new Date(o.date).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }).toUpperCase() + '</p>' +
+    '<h1 class="display-m">Thank you, ' + esc(o.name.split(" ")[0]) + '.</h1><p class="body-l muted">Your order is in. A receipt is on its way to ' + esc(o.email) + '.</p></div>' +
+    '<div class="order-grid"><div class="spec">' +
+    '<div class="spec-row"><p class="caption">' + next[0].toUpperCase() + '</p><p class="body-m">' + esc(next[1]) + '</p></div>' +
+    '<div class="spec-row"><p class="caption">PAYMENT</p><p class="body-m">' + (o.pay === "shop" ? "Pay in the shop at pickup" : "Card (class project demo, nothing was charged)") + '</p></div>' +
+    '<div class="spec-row"><p class="caption">PIECES</p><p class="body-m">' + count + '</p></div></div>' +
+    '<div class="summary static"><p class="title-m">Your order</p><div class="sum-items">' + o.items.map(function (x) { var p = P[x[0]]; return p ? '<div class="sum-item">' + photo(p.id, p.name) + '<div><p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">Qty ' + x[1] + '</p></div><p class="label-m">' + money(p.price * x[1]) + "</p></div>" : ""; }).join("") + '</div>' +
+    '<div class="sum-rows"><div class="sum-row"><span class="body-m">Subtotal</span><span class="body-m">' + money(o.sub) + '</span></div><div class="sum-row"><span class="body-m">Delivery</span><span class="body-m">' + (o.method === "pickup" ? "Free" : o.method === "ship" ? "Quote by email" : money(o.fee)) + '</span></div></div>' +
+    '<div class="sum-row sum-total"><span class="title-s">Total</span><span class="title-s">' + money(o.sub + o.fee) + '</span></div></div></div>' +
+    '<div class="empty-actions"><a class="btn btn-primary" href="furniture.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Keep shopping</a><a class="btn btn-secondary" href="account.html#orders">See your orders</a></div>';
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>

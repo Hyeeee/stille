@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout — stille</title>
+<meta name="description" content="Check out at stille.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+<div data-nav></div>
+
+<main>
+  <header class="cat-header slim">
+    <p class="caption muted"><a href="index.html">HOME</a>  /  <a href="bag.html">BAG</a>  /  CHECKOUT</p>
+    <h1 class="display-s">Checkout</h1>
+  </header>
+  <form class="shop-layout" id="co" novalidate>
+    <div class="shop-main co-steps">
+      <section class="co-step"><h2 class="title-l"><span class="num">1</span>Contact</h2>
+        <div class="form-grid">
+          <div class="field"><label class="label-m" for="c-name">Full name</label><input id="c-name" name="name" autocomplete="name" required><p class="helper"></p></div>
+          <div class="field"><label class="label-m" for="c-email">Email</label><input id="c-email" name="email" type="email" autocomplete="email" required><p class="helper">For the receipt and pickup notice</p></div>
+          <div class="field"><label class="label-m" for="c-phone">Phone <span class="muted">(optional)</span></label><input id="c-phone" name="phone" type="tel" autocomplete="tel"><p class="helper"></p></div>
+        </div>
+      </section>
+      <section class="co-step"><h2 class="title-l"><span class="num">2</span>Pickup or delivery</h2>
+        <div class="choices" role="radiogroup" aria-label="Pickup or delivery" id="choices"></div>
+        <div id="date-wrap" class="form-grid" hidden>
+          <div class="field"><label class="label-m" for="c-date">Delivery date</label><select id="c-date" name="date"></select><p class="helper">Deliveries run Thursday to Sunday</p></div>
+        </div>
+      </section>
+      <section class="co-step" id="addr-step"><h2 class="title-l"><span class="num">3</span>Address</h2>
+        <div class="form-grid">
+          <div class="field span-2"><label class="label-m" for="c-street">Street address</label><input id="c-street" name="street" autocomplete="street-address" required><p class="helper"></p></div>
+          <div class="field"><label class="label-m" for="c-apt">Apartment, floor <span class="muted">(optional)</span></label><input id="c-apt" name="apt"><p class="helper">Tell us if there is no elevator</p></div>
+          <div class="field"><label class="label-m" for="c-city">City</label><input id="c-city" name="city" autocomplete="address-level2" required><p class="helper"></p></div>
+          <div class="field"><label class="label-m" for="c-zip">ZIP code</label><input id="c-zip" name="zip" inputmode="numeric" autocomplete="postal-code" required><p class="helper"></p></div>
+        </div>
+      </section>
+      <section class="co-step"><h2 class="title-l"><span class="num" id="pay-num">4</span>Payment</h2>
+        <div class="demo-pay"><p class="body-m">This is a class project, so no card is asked for and nothing is charged. In a real shop the card form would sit here.</p>
+          <div class="choices"><label class="choice is-on"><input type="radio" name="pay" value="card" checked><span><span class="title-s">Card</span><span class="body-s muted">Visa, Mastercard, Amex</span></span></label>
+          <label class="choice"><input type="radio" name="pay" value="shop"><span><span class="title-s">Pay in the shop</span><span class="body-s muted">Only with pickup</span></span></label></div>
+        </div>
+      </section>
+    </div>
+    <aside class="summary" aria-label="Order summary">
+      <p class="title-m">Your order</p>
+      <div class="sum-items" id="sum-items"></div>
+      <div class="sum-rows">
+        <div class="sum-row"><span class="body-m">Subtotal</span><span class="body-m" id="sub"></span></div>
+        <div class="sum-row"><span class="body-m">Delivery</span><span class="body-m" id="fee"></span></div>
+      </div>
+      <div class="sum-row sum-total"><span class="title-s">Total</span><span class="title-s" id="total"></span></div>
+      <button class="btn btn-primary btn-block" type="submit"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Place order</button>
+      <p class="caption faint">CLASS PROJECT DEMO  ·  NO PAYMENT IS TAKEN</p>
+    </aside>
+  </form>
+</main>
+
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("stille:ready", function () {
+  "use strict";
+  var P = window.stilleById, money = window.stilleMoney, store = window.stilleStore, esc = window.stilleEsc, photo = window.stillePhoto, card = window.stilleCard, toast = window.stilleToast, bag = window.stilleBag;
+  var $ = function (s) { return document.querySelector(s); };
+  var link = function (p) { return p.page || "product.html?item=" + p.id; };
+  var DELIVERY = { pickup: ["Pickup in Ridgewood", "Free. Ready in 2 days", 0], nyc: ["Delivery in NYC", "From $80. Pick a date", 80], ship: ["Shipping outside NYC", "Quote by email", 0] };
+  var items = bag.items(), ids = Object.keys(items).filter(function (id) { return P[id]; });
+  if (!ids.length) { location.replace("bag.html"); return; }
+  var method = "pickup", acct = store.get("account", null);
+  if (acct) { $("#c-name").value = acct.name || ""; $("#c-email").value = acct.email || ""; $("#c-phone").value = acct.phone || ""; $("#c-street").value = acct.street || ""; $("#c-city").value = acct.city || ""; $("#c-zip").value = acct.zip || ""; }
+  $("#choices").innerHTML = Object.keys(DELIVERY).map(function (k) { var d = DELIVERY[k];
+    return '<label class="choice' + (k === method ? " is-on" : "") + '"><input type="radio" name="method" value="' + k + '"' + (k === method ? " checked" : "") + '><span><span class="title-s">' + d[0] + '</span><span class="body-s muted">' + d[1] + "</span></span></label>"; }).join("");
+  // the next eight delivery days, Thursday to Sunday
+  var days = [], d = new Date(); d.setDate(d.getDate() + 2);
+  while (days.length < 8) { if ([0, 4, 5, 6].indexOf(d.getDay()) > -1) days.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  $("#c-date").innerHTML = days.map(function (x) { var s = x.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }); return '<option value="' + s + '">' + s + "</option>"; }).join("");
+  var sub = ids.reduce(function (s, id) { return s + P[id].price * items[id]; }, 0);
+  $("#sum-items").innerHTML = ids.map(function (id) { var p = P[id]; return '<div class="sum-item">' + photo(id, p.name) + '<div><p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">Qty ' + items[id] + '</p></div><p class="label-m">' + money(p.price * items[id]) + "</p></div>"; }).join("");
+  function totals() {
+    var fee = DELIVERY[method][2];
+    $("#sub").textContent = money(sub); $("#fee").textContent = method === "pickup" ? "Free" : method === "ship" ? "Quote by email" : money(fee); $("#total").textContent = money(sub + fee);
+    $("#addr-step").hidden = method === "pickup"; $("#date-wrap").hidden = method !== "nyc"; $("#pay-num").textContent = method === "pickup" ? "3" : "4";
+    var shop = document.querySelector('input[name=pay][value=shop]'); shop.disabled = method !== "pickup"; shop.closest(".choice").classList.toggle("is-off", method !== "pickup");
+    if (method !== "pickup" && shop.checked) { document.querySelector('input[name=pay][value=card]').checked = true; }
+    document.querySelectorAll(".choice").forEach(function (c) { c.classList.toggle("is-on", c.querySelector("input").checked); });
+  }
+  $("#co").addEventListener("change", function (e) { if (e.target.name === "method") method = e.target.value; totals(); });
+  function check(input) {
+    var v = input.value.trim(), help = input.parentNode.querySelector(".helper"), msg = "";
+    if (input.required && !v) msg = "Please fill this in";
+    else if (input.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Add the part after the @, like name@email.com";
+    else if (input.name === "zip" && v && !/^\d{5}$/.test(v)) msg = "Use a 5-digit ZIP code";
+    if (!("base" in help.dataset)) help.dataset.base = help.textContent;
+    input.setAttribute("aria-invalid", msg ? "true" : "false"); help.textContent = msg || help.dataset.base; help.classList.toggle("error", !!msg);
+    return !msg;
+  }
+  $("#co").addEventListener("blur", function (e) { if (e.target.matches("input[required], input[type=email]")) check(e.target); }, true);
+  $("#co").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var inputs = Array.prototype.slice.call(document.querySelectorAll("#co input[required], #co input[type=email]")).filter(function (i) { return !i.closest("[hidden]"); });
+    var bad = inputs.filter(function (i) { return !check(i); });
+    if (bad.length) { bad[0].focus(); toast("Check the highlighted fields"); return; }
+    var f = new FormData(e.target), id = "STL-" + String(Date.now()).slice(-5);
+    var order = { id: id, date: new Date().toISOString(), items: ids.map(function (k) { return [k, items[k]]; }), sub: sub, fee: DELIVERY[method][2], method: method,
+      name: f.get("name"), email: f.get("email"), day: method === "nyc" ? f.get("date") : "", address: method === "pickup" ? "" : [f.get("street"), f.get("apt"), f.get("city"), f.get("zip")].filter(Boolean).join(", "), pay: f.get("pay") };
+    var orders = store.get("orders", []); orders.unshift(order); store.set("orders", orders);
+    bag.clear(); location.href = "order.html?id=" + encodeURIComponent(id);
+  });
+  totals();
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>

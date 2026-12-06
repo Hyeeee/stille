@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag — stille</title>
+<meta name="description" content="Your bag at stille.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="bag">
+<div data-nav></div>
+
+<main>
+  <header class="cat-header">
+    <p class="caption muted"><a href="index.html">HOME</a>  /  BAG</p>
+    <div class="title-row">
+      <h1 class="display-l">Bag</h1>
+      <div class="intro"><p class="body-l muted">Most pieces are one of one. Nothing is held for you until you check out.</p><p class="caption faint" id="bag-meta"></p></div>
+    </div>
+  </header>
+  <section class="shop-layout" id="bag-layout">
+    <div class="shop-main"><div class="lines" id="lines"></div></div>
+    <aside class="summary" aria-label="Order summary">
+      <p class="title-m">Summary</p>
+      <div class="sum-rows">
+        <div class="sum-row"><span class="body-m">Subtotal</span><span class="body-m" id="sub"></span></div>
+        <div class="sum-row"><span class="body-m">Delivery</span><span class="body-m muted">Chosen at checkout</span></div>
+      </div>
+      <ul class="sum-notes body-s muted"><li>Pickup in Ridgewood is free</li><li>NYC delivery from $80</li><li>Outside NYC, quote by email</li></ul>
+      <div class="sum-row sum-total"><span class="title-s">Total</span><span class="title-s" id="total"></span></div>
+      <a class="btn btn-primary btn-block" href="checkout.html" id="go"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Check out</a>
+      <a class="btn btn-secondary btn-block" href="planner.html" id="try"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>See them in your room</a>
+      <p class="caption faint">CLASS PROJECT DEMO  ·  NO PAYMENT IS TAKEN</p>
+    </aside>
+  </section>
+  <section class="section pad-top" aria-labelledby="more-title">
+    <div class="section-head"><h2 class="headline-l" id="more-title">New this week</h2><a class="label-m more" href="furniture.html">See all ↗</a></div>
+    <div class="grid grid-4" data-cards="side-table, glass-candle, hangi-tutti, birch-table"></div>
+  </section>
+</main>
+
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("stille:ready", function () {
+  "use strict";
+  var P = window.stilleById, money = window.stilleMoney, store = window.stilleStore, esc = window.stilleEsc, photo = window.stillePhoto, card = window.stilleCard, toast = window.stilleToast, bag = window.stilleBag;
+  var $ = function (s) { return document.querySelector(s); };
+  var link = function (p) { return p.page || "product.html?item=" + p.id; };
+  var DELIVERY = { pickup: ["Pickup in Ridgewood", "Free. Ready in 2 days", 0], nyc: ["Delivery in NYC", "From $80. Pick a date", 80], ship: ["Shipping outside NYC", "Quote by email", 0] };
+  function render() {
+    var items = bag.items(), ids = Object.keys(items).filter(function (id) { return P[id]; }), n = 0, sub = 0;
+    ids.forEach(function (id) { n += items[id]; sub += P[id].price * items[id]; });
+    $("#bag-meta").textContent = n ? n + (n === 1 ? " PIECE" : " PIECES") : "EMPTY";
+    $("#sub").textContent = money(sub); $("#total").textContent = money(sub);
+    $("#bag-layout").classList.toggle("is-empty", !ids.length);
+    var saved = store.get("saved", []).filter(function (id) { return P[id] && !items[id]; });
+    $("#lines").innerHTML = ids.length ? ids.map(function (id) {
+      var p = P[id];
+      return '<article class="line" data-id="' + id + '"><a class="line-photo" href="' + link(p) + '">' + photo(id, p.name) + '</a>' +
+        '<div class="line-text"><a class="title-m" href="' + link(p) + '">' + esc(p.name) + '</a><p class="body-m muted">' + esc(p.detail) + '</p>' +
+        (p.badge ? '<p class="caption">' + esc(p.badge.toUpperCase()) + '</p>' : '') +
+        '<div class="line-actions"><button class="link-btn body-s" type="button" data-later>Save for later</button><button class="link-btn body-s" type="button" data-remove>Remove</button>' +
+        (p.w ? '<a class="link-btn body-s" href="planner.html?place=' + id + '">Try in your room</a>' : '') + '</div></div>' +
+        '<div class="qty" role="group" aria-label="Quantity of ' + esc(p.name) + '"><button type="button" data-step="-1" aria-label="One fewer">−</button><span class="label-m">' + items[id] + '</span><button type="button" data-step="1" aria-label="One more">+</button></div>' +
+        '<p class="title-m line-price">' + money(p.price * items[id]) + '</p></article>';
+    }).join("") : '<div class="empty"><p class="headline-m">Your bag is empty.</p><p class="body-l muted">New pieces come in every Thursday.</p>' +
+      '<div class="empty-actions"><a class="btn btn-primary" href="furniture.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop furniture</a><a class="btn btn-secondary" href="furniture.html?c=Objects">Small objects</a></div></div>';
+    if (saved.length) $("#lines").insertAdjacentHTML("beforeend", '<div class="saved-block"><p class="caption muted">SAVED FOR LATER  (' + saved.length + ')</p><div class="saved-row">' +
+      saved.map(function (id) { var p = P[id]; return '<div class="saved-item">' + photo(id, p.name) + '<p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">' + money(p.price) + '</p><button class="link-btn body-s" type="button" data-move="' + id + '">Move to bag</button></div>'; }).join("") + "</div></div>");
+    var first = ids.filter(function (id) { return P[id].w; })[0]; $("#try").href = first ? "planner.html?place=" + first : "planner.html";
+  }
+  document.addEventListener("click", function (e) {
+    var line = e.target.closest(".line"), id = line && line.getAttribute("data-id"), items = bag.items();
+    if (e.target.closest("[data-step]") && id) { bag.set(id, items[id] + +e.target.closest("[data-step]").getAttribute("data-step")); render(); }
+    if (e.target.closest("[data-remove]") && id) { bag.set(id, 0); toast("Removed " + P[id].name); render(); }
+    if (e.target.closest("[data-later]") && id) { var s = store.get("saved", []); if (s.indexOf(id) < 0) s.push(id); store.set("saved", s); bag.set(id, 0); toast("Saved " + P[id].name + " for later"); render(); }
+    var mv = e.target.closest("[data-move]"); if (mv) { window.stilleAddToBag([mv.getAttribute("data-move")]); render(); }
+  });
+  render();
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>

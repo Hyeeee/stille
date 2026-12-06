@@ -110,9 +110,8 @@
       ["Lighting", "Vintage", "Candle", "Side table"].map(function (q) { return '<button class="chip" type="button" data-search-q="' + q + '">' + q + "</button>"; }).join("") + "</div></div></div>";
   }
   function accountMenu() {
-    return '<div class="dd-panel pop pop-right account-pop" id="dd-account" role="dialog" aria-label="Account">' +
-      '<div><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
-      '<div class="account-actions"><button class="btn btn-primary btn-sm" type="button" data-demo-account>Sign in</button><button class="btn btn-secondary btn-sm" type="button" data-demo-account>Create account</button></div>' +
+    return '<div class="dd-panel pop pop-right account-pop" id="dd-account" role="dialog" aria-label="Account"><div data-account-head></div>' +
+      ''+
       '<div class="account-saved" data-account-saved></div>' +
       '<a class="account-row body-m" href="visit.html#delivery">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
   }
@@ -139,7 +138,7 @@
       '<button class="icon-btn" type="button" aria-label="Bag" data-open-bag>' + icon("bag") + '<span class="bag-count" hidden></span></button>' +
       '<button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">' + icon("menu") + "</button></div></div>" + megaMenu() + "</header>" +
       '<div class="mobile-menu" id="mobile-menu" hidden><nav class="links" aria-label="Mobile">' + mobileLinks +
-      '</nav><div class="rows"><div class="row">' + icon("user") + '<div><p class="title-s">Account</p><p class="body-s muted">Sign in or create an account</p></div></div>' +
+      '</nav><div class="rows"><a class="row" href="account.html">' + icon("user") + '<div><p class="title-s">Account</p><p class="body-s muted">' + (store.get("account", null) ? "Orders, saved pieces and details" : "Sign in or create an account") + '</p></div></a>' +
       '<button class="row" type="button" data-open-bag style="width:100%;text-align:left">' + icon("bag") + '<div><p class="title-s">Bag (<span data-bag-n>0</span>)</p><p class="body-s muted" data-bag-sub>Your bag is empty</p></div></button></div>' +
       '<div class="visit"><p class="caption muted">VISIT THE SHOP</p><p class="body-m">564 Woodward Ave, Ridgewood, Queens NY 11385</p><p class="body-s muted">Thursday to Sunday, 12 to 7</p></div></div>';
   }
@@ -167,7 +166,7 @@
     '<div class="drawer-backdrop" hidden></div><aside class="drawer" hidden aria-label="Bag" role="dialog" aria-modal="true"><div class="drawer-head"><h2 class="headline-s">Bag</h2>' +
     '<button class="icon-btn" type="button" aria-label="Close bag" data-close-bag>' + icon("close") + '</button></div><div class="drawer-list"></div>' +
     '<div class="drawer-foot"><div class="room-total title-s"><span>Total</span><span data-bag-total>$0</span></div>' +
-    '<button class="btn btn-primary btn-block" type="button" data-checkout>Check out</button><p class="body-s muted">Class project demo. No payment is taken.</p></div></aside><div class="toast" role="status" aria-live="polite"></div>');
+    '<button class="btn btn-primary btn-block" type="button" data-checkout>Check out</button><a class="btn btn-secondary btn-block" href="bag.html">View bag</a><p class="body-s muted">Class project demo. No payment is taken.</p></div></aside><div class="toast" role="status" aria-live="polite"></div>');
 
   /* mobile menu */
   var mb = $(".menu-btn"), mm = $("#mobile-menu");
@@ -245,13 +244,22 @@
 
   /* account: guest state, saved pieces come from the hearts on product cards */
   function renderAccount() {
+    var head = $("[data-account-head]"), acct = store.get("account", null);
+    if (head) head.innerHTML = acct
+      ? '<div><p class="title-m">Hi, ' + esc(acct.name.split(" ")[0]) + '</p><p class="body-s muted">' + esc(acct.email) + '</p></div>' +
+        '<div class="account-actions"><a class="btn btn-primary btn-sm" href="account.html">My account</a><button class="btn btn-secondary btn-sm" type="button" data-sign-out>Sign out</button></div>' +
+        '<a class="account-row body-m" href="account.html#orders">' + icon("bag", "sm") + 'Orders<span class="label-m muted">' + store.get("orders", []).length + "</span></a>"
+      : '<div><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
+        '<div class="account-actions"><a class="btn btn-primary btn-sm" href="account.html#signin">Sign in</a><a class="btn btn-secondary btn-sm" href="account.html#create">Create account</a></div>';
     var box = $("[data-account-saved]"); if (!box) return;
     var ids = store.get("saved", []).filter(function (id) { return byId[id]; });
     box.innerHTML = '<p class="account-row body-m">' + icon("heart", "sm") + 'Saved pieces<span class="label-m muted">' + ids.length + "</span></p>" +
       (ids.length ? '<div class="saved-thumbs">' + ids.slice(0, 4).map(function (id) { var p = byId[id]; return '<a href="' + (p.page || "product.html?item=" + id) + '" title="' + esc(p.name) + '">' + photo(id, p.name) + "</a>"; }).join("") + "</div>"
         : '<p class="body-s muted">Tap the heart on any piece to save it here.</p>');
   }
-  document.addEventListener("click", function (e) { if (e.target.closest("[data-demo-account]")) toast("Accounts are not part of this class project"); });
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-sign-out]")) { store.set("account", null); toast("Signed out"); if (page === "account") location.reload(); else renderAccount(); }
+  });
 
   /* toast */
   var tt;
@@ -282,13 +290,19 @@
     if (!silent) toast(ids.length > 1 ? "Added " + ids.length + " pieces to your bag" : "Added " + byId[ids[0]].name + " to your bag");
   }
   window.stilleAddToBag = addToBag;
+  // shared bag access for the bag, checkout and order pages
+  window.stilleBag = {
+    items: function () { return bag; }, count: bagCount,
+    set: function (id, q) { if (q > 0) bag[id] = q; else delete bag[id]; store.set("bag", bag); renderBag(); },
+    clear: function () { bag = {}; store.set("bag", bag); renderBag(); }
+  };
   function openBag(open) { $(".drawer").hidden = !open; $(".drawer-backdrop").hidden = !open; if (open) $("[data-close-bag]").focus(); }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-open-bag]")) { if (mm) { mm.hidden = true; document.body.style.overflow = ""; } openBag(true); }
     if (e.target.closest("[data-close-bag]") || e.target.classList.contains("drawer-backdrop")) openBag(false);
     var q = e.target.closest("[data-q]");
     if (q) { var id = q.closest("[data-id]").getAttribute("data-id"); bag[id] += +q.getAttribute("data-q"); if (bag[id] <= 0) delete bag[id]; store.set("bag", bag); renderBag(); }
-    if (e.target.closest("[data-checkout]")) toast(bagCount() ? "Checkout is not part of this class project" : "Your bag is empty");
+    if (e.target.closest("[data-checkout]")) { if (bagCount()) location.href = "checkout.html"; else toast("Your bag is empty"); }
     var add = e.target.closest("[data-add]"); if (add) addToBag([add.getAttribute("data-add")]);
   });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") { openBag(false); } });

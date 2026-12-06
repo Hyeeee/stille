@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Account — stille</title>
+<meta name="description" content="Your stille account.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="account">
+<div data-nav></div>
+
+<main>
+  <div id="acct"></div>
+</main>
+
+<div data-footer></div>
+
+<script src="data.js"></script>
+<script>
+document.addEventListener("stille:ready", function () {
+  "use strict";
+  var P = window.stilleById, money = window.stilleMoney, store = window.stilleStore, esc = window.stilleEsc, photo = window.stillePhoto, card = window.stilleCard, toast = window.stilleToast, bag = window.stilleBag;
+  var $ = function (s) { return document.querySelector(s); };
+  var link = function (p) { return p.page || "product.html?item=" + p.id; };
+  var DELIVERY = { pickup: ["Pickup in Ridgewood", "Free. Ready in 2 days", 0], nyc: ["Delivery in NYC", "From $80. Pick a date", 80], ship: ["Shipping outside NYC", "Quote by email", 0] };
+  var acct = store.get("account", null), root = $("#acct");
+  if (!acct) {
+    root.innerHTML = '<header class="cat-header"><p class="caption muted"><a href="index.html">HOME</a>  /  ACCOUNT</p><div class="title-row"><h1 class="display-l">Account</h1>' +
+      '<div class="intro"><p class="body-l muted">Keep your orders, saved pieces and planned rooms in one place.</p><p class="caption faint">DEMO ACCOUNT  ·  SAVED IN THIS BROWSER ONLY</p></div></div></header>' +
+      '<section class="auth">' +
+      '<form class="auth-card" id="signin" novalidate><h2 class="headline-s">Sign in</h2>' +
+        '<div class="field"><label class="label-m" for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required><p class="helper"></p></div>' +
+        '<div class="field"><label class="label-m" for="s-pass">Password</label><input id="s-pass" type="password" autocomplete="current-password" required><p class="helper"></p></div>' +
+        '<button class="btn btn-primary btn-block" type="submit">Sign in</button><button class="link-btn body-s" type="button" data-forgot>Forgot your password?</button></form>' +
+      '<form class="auth-card" id="create" novalidate><h2 class="headline-s">Create an account</h2>' +
+        '<div class="field"><label class="label-m" for="n-name">Full name</label><input id="n-name" autocomplete="name" required><p class="helper"></p></div>' +
+        '<div class="field"><label class="label-m" for="n-email">Email</label><input id="n-email" type="email" autocomplete="email" required><p class="helper"></p></div>' +
+        '<div class="field"><label class="label-m" for="n-pass">Password</label><input id="n-pass" type="password" autocomplete="new-password" minlength="8" required><p class="helper">At least 8 characters</p></div>' +
+        '<label class="check-row"><input type="checkbox" id="n-news"><span class="body-s">Send me new arrivals every Thursday</span></label>' +
+        '<button class="btn btn-secondary btn-block" type="submit">Create account</button></form></section>';
+    var ok = function (input) {
+      var v = input.value.trim(), help = input.parentNode.querySelector(".helper"), msg = "";
+      if (!("base" in help.dataset)) help.dataset.base = help.textContent;
+      if (!v) msg = "Please fill this in"; else if (input.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) msg = "Add the part after the @, like name@email.com";
+      else if (input.minLength > 0 && v.length < input.minLength) msg = "At least 8 characters";
+      input.setAttribute("aria-invalid", msg ? "true" : "false"); help.textContent = msg || help.dataset.base; help.classList.toggle("error", !!msg); return !msg;
+    };
+    root.addEventListener("submit", function (e) {
+      e.preventDefault(); var f = e.target, bad = Array.prototype.slice.call(f.querySelectorAll("input[required]")).filter(function (i) { return !ok(i); });
+      if (bad.length) { bad[0].focus(); return; }
+      // demo only: keep name and email in this browser; the password is never stored
+      var email = f.querySelector("input[type=email]").value.trim(), name = f.id === "create" ? $("#n-name").value.trim() : email.split("@")[0].replace(/^./, function (c) { return c.toUpperCase(); });
+      store.set("account", { name: name, email: email }); if (f.id === "create" && $("#n-news").checked) store.set("newsletter", email);
+      location.replace("account.html");
+    });
+    root.addEventListener("click", function (e) { if (e.target.closest("[data-forgot]")) toast("In a real shop we would email you a reset link"); });
+    if (location.hash === "#create") $("#n-name").focus(); else if (location.hash === "#signin") $("#s-email").focus();
+    return;
+  }
+  var orders = store.get("orders", []), saved = store.get("saved", []).filter(function (id) { return P[id]; }), room = store.get("planner-3d", null);
+  var roomIds = room && room.items ? room.items.map(function (x) { return x.id; }).filter(function (id) { return P[id]; }) : [];
+  var when = function (iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
+  root.innerHTML = '<header class="cat-header"><p class="caption muted"><a href="index.html">HOME</a>  /  ACCOUNT</p><div class="title-row"><h1 class="display-l">Hi, ' + esc(acct.name.split(" ")[0]) + '</h1>' +
+    '<div class="intro"><p class="body-l muted">' + esc(acct.email) + '</p><p class="caption faint">DEMO ACCOUNT  ·  SAVED IN THIS BROWSER ONLY</p></div></div></header>' +
+    '<div class="acct-layout"><nav class="acct-nav" aria-label="Account"><a href="#orders" class="body-m">Orders<span class="caption muted">' + orders.length + '</span></a><a href="#saved" class="body-m">Saved pieces<span class="caption muted">' + saved.length + '</span></a>' +
+    '<a href="#room" class="body-m">Saved room<span class="caption muted">' + roomIds.length + '</span></a><a href="#details" class="body-m">Details</a><button class="link-btn body-m" type="button" data-sign-out>Sign out</button></nav>' +
+    '<div class="acct-main">' +
+    '<section id="orders" class="acct-sec"><h2 class="headline-s">Orders</h2>' + (orders.length ? '<div class="orders">' + orders.map(function (o) {
+      var n = o.items.reduce(function (s, x) { return s + x[1]; }, 0);
+      return '<a class="order-row" href="order.html?id=' + encodeURIComponent(o.id) + '"><div><p class="label-m">' + esc(o.id) + '</p><p class="body-s muted">' + when(o.date) + '  ·  ' + n + (n === 1 ? " piece" : " pieces") + '</p></div>' +
+        '<div class="order-thumbs">' + o.items.slice(0, 4).map(function (x) { return P[x[0]] ? photo(x[0], P[x[0]].name) : ""; }).join("") + '</div><p class="caption">' + { pickup: "PICKUP", nyc: "DELIVERY", ship: "SHIPPING" }[o.method] + '</p><p class="label-m">' + money(o.sub + o.fee) + "</p></a>";
+    }).join("") + "</div>" : '<p class="body-m muted">No orders yet. When you check out, they show up here.</p>') + "</section>" +
+    '<section id="saved" class="acct-sec"><h2 class="headline-s">Saved pieces</h2>' + (saved.length ? '<div class="grid grid-3">' + saved.map(card).join("") + "</div>" : '<p class="body-m muted">Tap the heart on any piece to keep it here.</p>') + "</section>" +
+    '<section id="room" class="acct-sec"><h2 class="headline-s">Saved room</h2>' + (roomIds.length ? '<div class="room-saved"><div class="order-thumbs big">' + roomIds.map(function (id) { return photo(id, P[id].name); }).join("") + '</div><p class="body-m muted">' + roomIds.length + (roomIds.length === 1 ? " piece" : " pieces") + ' placed in the room planner, kept in this browser.</p><div class="empty-actions"><a class="btn btn-secondary" href="planner.html"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open the room planner</a><button class="btn btn-secondary" type="button" data-room-bag>Add all to bag</button></div></div>' : '<p class="body-m muted">Place pieces in the room planner and they stay here.</p>') + "</section>" +
+    '<section id="details" class="acct-sec"><h2 class="headline-s">Details</h2><form class="form-grid" id="details-form" novalidate>' +
+      [["name", "Full name", "name"], ["email", "Email", "email"], ["phone", "Phone", "tel"], ["street", "Street address", "street-address"], ["city", "City", "address-level2"], ["zip", "ZIP code", "postal-code"]].map(function (f) {
+        return '<div class="field"><label class="label-m" for="d-' + f[0] + '">' + f[1] + '</label><input id="d-' + f[0] + '" name="' + f[0] + '" autocomplete="' + f[2] + '" value="' + esc(acct[f[0]] || "") + '"><p class="helper"></p></div>'; }).join("") +
+      '<div class="span-2"><button class="btn btn-primary" type="submit">Save details</button></div></form><p class="body-s muted">Saved details fill in checkout for you.</p></section>' +
+    "</div></div>";
+  $("#details-form").addEventListener("submit", function (e) {
+    e.preventDefault(); var f = new FormData(e.target), next = {}; f.forEach(function (v, k) { next[k] = String(v).trim(); });
+    if (!next.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email)) { toast("Add your name and a valid email"); return; }
+    store.set("account", next); toast("Details saved");
+  });
+  root.addEventListener("click", function (e) { if (e.target.closest("[data-room-bag]")) window.stilleAddToBag(roomIds); });
+});
+</script>
+<script src="app.js"></script>
+</body>
+</html>
