@@ -64,7 +64,10 @@ document.addEventListener("stille:ready", function () {
         '</p></div><p class="label-m">' + money(p.price) + '</p><button class="remove" type="button" data-remove="' + i + '" aria-label="Remove ' + esc(p.name) + '">' + icon("close", "sm") + "</button></div>";
     }).join("") || '<p class="body-s muted">Add a piece to start.</p>';
     root.querySelector("[data-total]").textContent = money(state.items.reduce(function (s, it) { return s + byId[it.id].price; }, 0));
-    root.querySelectorAll(".toolbar [data-act]").forEach(function (b) { b.disabled = selected === null; });
+    root.querySelectorAll(".toolbar [data-act]").forEach(function (b) {
+      // wall pieces hang flat, so they move but do not turn
+      b.disabled = selected === null || (b.getAttribute("data-act") === "rotate" && !!WALL[(state.items[selected] || {}).id]);
+    });
   }
   renderPanel();
 
@@ -279,10 +282,17 @@ document.addEventListener("stille:ready", function () {
     var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
     var floorPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), tablePlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -TABLE.top), wallPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), -WALL_Z);
     function setRay(e) { var r = cv.getBoundingClientRect(); ndc.set((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, camera); }
+    // pick by each piece's box, a little larger than the piece, so thin and small pieces
+    // (a shelf seen edge-on, a sconce on the far wall) are as easy to grab as a table
+    var pickBox = new THREE.Box3(), pickHit = new THREE.Vector3();
     function pick(e) {
-      setRay(e); var hits = ray.intersectObjects(objs, true);
-      for (var i = 0; i < hits.length; i++) { var o = hits[i].object; if (o.userData.ao) continue; while (o.parent && objs.indexOf(o) < 0) o = o.parent; if (objs.indexOf(o) > -1) return objs.indexOf(o); }
-      return null;
+      setRay(e); var best = null, bestD = Infinity;
+      objs.forEach(function (h, i) {
+        h.updateMatrixWorld(true); pickBox.setFromObject(h.children[0], true);
+        var pad = WALL[h.userData.item.id] ? 4 : 2; pickBox.expandByScalar(pad);
+        if (ray.ray.intersectBox(pickBox, pickHit)) { var d = pickHit.distanceTo(ray.ray.origin); if (d < bestD) { bestD = d; best = i; } }
+      });
+      return best;
     }
     function hitPlane(plane) { var v = new THREE.Vector3(); return ray.ray.intersectPlane(plane, v) ? v : null; }
     var drag = null;
