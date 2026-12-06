@@ -258,226 +258,30 @@ body.back{--dir:-1}
 <aside>The Week 6 lab had us look at states in Material, Carbon and Polaris, so I drew every state instead of only the default. What you see running here is each state in turn: hover and press on the Primary button, the text field going from focus to an error and then to filled, and a filter chip being selected. The selected chip gets a check mark as well as a tint, so it never depends on color alone.</aside>
 </section>
 
-<!-- 6 home -->
+<!-- live demo: the real site in a frame you can use -->
 <style>
-.scr .wrap{display:flex;gap:64px;margin-top:40px}
-.scr .browser{flex:0 0 1120px}
-.scr .vp{height:640px}
-.toc{flex:1;display:flex;flex-direction:column}
-.toc li{list-style:none;display:flex;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line2);font-size:25px;color:var(--mute2);transition:color .4s}
-.toc li .mono{width:46px;font-size:20px;flex:none;text-transform:none;letter-spacing:0;color:var(--mute2)}
-.toc li::after{content:"";margin-left:auto;width:10px;height:10px;border-radius:50%;background:var(--g);transform:scale(0);transition:transform .4s var(--ease);align-self:center}
-.toc li.on{color:var(--ink)}.toc li.on::after{transform:scale(1)}
-.toc ul{margin:0;padding:0}
-.toc .note{margin-top:28px;font-size:23px;line-height:1.45;color:var(--mute)}
+.live{padding:110px 120px 64px}
+.live .browser{position:absolute;left:120px;right:120px;top:110px;bottom:64px;display:flex;flex-direction:column}
+.live .browser iframe{flex:1;width:100%;border:0;display:block;background:#fff}
+.livem{display:flex;align-items:center;justify-content:center;gap:160px;padding:110px 120px 64px}
+.livem .phone{width:412px;height:866px;flex:none}
+.livem .phone iframe{width:390px;height:100%;border:0;display:block;background:#fff}
+.livem .side{display:flex;flex-direction:column;gap:40px;width:620px}
+.livem .side .pt{max-width:560px}
 </style>
-<section class="slide scr home" data-part="2" data-fx="home">
-<h2 class="title words" style="margin-top:22px">A shop laid out like an issue of a magazine.</h2>
-<div class="wrap">
-<div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><img id="homeImg" src="img/home_full.jpg" alt="The full stille home page, scrolling from the cover through sections 01 to 06, the newsletter and the footer"></div></div>
-<div class="toc" data-in><ul id="homeToc">
-<li><span class="mono">—</span>Cover</li><li><span class="mono">01</span>New this week</li><li><span class="mono">02</span>The story</li><li><span class="mono">03</span>Room planner</li><li><span class="mono">04</span>Shop by room</li><li><span class="mono">05</span>Small objects</li><li><span class="mono">06</span>Journal</li><li><span class="mono">—</span>Newsletter, footer</li></ul></div>
-</div>
-<aside>The home page reads like a magazine issue, and you can watch it scroll here. Sections are numbered from 01 to 06 with a rule above each heading, so a long page has a clear structure, and the list on the right follows along. On the cover there is exactly one Primary button, Shop new arrivals, so the main path is obvious. Product cards follow one pattern everywhere: photo in a 4 by 5 frame, then name, maker and price.</aside>
+<section class="slide live" data-part="2" data-live>
+<div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>stille.shop</span></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
+<aside>This is the live site, so I’ll just use it. Home reads like a magazine issue, sections 01 to 06. The Shop menu opens every category as its own page; filters sit in a column. On a product page, Add to bag is the one Primary button, and See it in your room opens the 3D planner with the piece placed. Then bag, checkout in four steps, the confirmation, and the account.</aside>
 </section>
-
-<!-- detail slides: a screen on the left, its parts explained one press at a time -->
-<style>
-.det .dwrap{display:flex;gap:60px;margin-top:36px}
-.det .browser{flex:0 0 1160px}
-.det .browser .vp{height:620px}
-.mv{position:relative;will-change:transform}
-.mv img{display:block;width:100%}
-.hl{position:absolute;border:2px dashed var(--ink);border-radius:2px;opacity:0;transform:scale(1.03);transition:opacity .5s var(--ease),transform .6s var(--ease),left .8s var(--ease),top .8s var(--ease),width .8s var(--ease),height .8s var(--ease);pointer-events:none;z-index:5}
-.hl.on{opacity:1;transform:none}
-.hl::before{content:"";position:absolute;inset:-2px;box-shadow:0 0 0 4000px rgba(255,255,255,.55)}
-.hl span{position:absolute;left:-2px;top:-36px;background:var(--ink);color:#fff;font-size:17px;font-weight:500;letter-spacing:-.01em;padding:5px 11px;white-space:nowrap}
-.hl.in span{top:6px;left:6px}
-.dtext{flex:1;position:relative}
-.dtext .blk{position:absolute;inset:0 0 auto 0;display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:2px solid var(--ink)}
-.dtext .blk h3{font-size:34px;font-weight:500;line-height:1.15;letter-spacing:-.025em}
-.dtext .blk p{font-size:25px;line-height:1.45;color:var(--mute)}
-.dots{position:absolute;left:0;bottom:-8px;display:flex;gap:8px}
-.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);transition:background .4s,transform .4s}
-.dots i.on{background:var(--ink);transform:scale(1.25)}
-.det .dtext .dots{top:470px;bottom:auto}
-/* phone version */
-.detp .dwrap{display:flex;gap:110px;margin-top:-10px;align-items:flex-start}
-.detp .phone .scr{overflow:hidden}
-.detp .side{flex:1;display:flex;flex-direction:column;gap:22px;padding-top:20px}
-.detp .dtext{height:420px;margin-top:36px}
-.detp .dtext .dots{top:380px}
-</style>
-
-<section class="slide det" data-part="2" data-fx="det" data-det="homeCover">
-<h2 class="title words" style="margin-top:22px">The first screen sets the tone.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><div class="mv"><img src="img/home_full.jpg" alt="stille home page"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>This is the top of the home page. The nav bar works like a magazine masthead: the logo, five links, and search, account and bag as icons. The headline is the largest style in the system, and it says the whole idea of the shop. Under the intro there is exactly one Primary button and one Secondary. The photo on the right shows the pieces in a lived-in room, because that is how people will use them.</aside>
-</section>
-
-<section class="slide det" data-part="2" data-fx="det" data-det="mega">
-<h2 class="title words" style="margin-top:22px">One menu for the shop, plain links for the rest.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><div class="mv"><img src="img/mega.jpg" alt="The Shop menu open: Furniture, By room and Edits columns with two photo tiles"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Only Shop opens a menu, because it has the most places to go. Furniture, rooms and edits each link to their own category page, and two photo tiles show what is new. The bar at the bottom repeats the address and hours. Room planner, Stories and Visit are plain links: each one opens its own page instead of jumping down the home page.</aside>
-</section>
-
-<style>
-.pages .trio{display:flex;gap:40px;margin-top:56px}
-.pages .trio>div{flex:1;display:flex;flex-direction:column;gap:18px}
-.pages .browser .vp{height:420px}
-.pages .browser img{width:100%;display:block}
-.pages .trio h3{font-size:30px;font-weight:500;letter-spacing:-.015em}
-.pages .trio p{font-size:23px;line-height:1.42;color:var(--mute)}
-</style>
-<section class="slide pages" data-part="2">
-<h2 class="title words" style="margin-top:22px">Every link is a page, not a jump down the home page.</h2>
-<div class="trio">
-<div data-in><div class="browser"><div class="bar"><i></i><i></i><i></i><span>stille.shop/planner</span></div><div class="vp"><img src="img/pg_planner.jpg" alt="Room planner page"></div></div><h3>Room planner</h3><p>The 3D planner on its own page, with three steps under it.</p></div>
-<div data-in><div class="browser"><div class="bar"><i></i><i></i><i></i><span>stille.shop/stories</span></div><div class="vp"><img src="img/pg_stories.jpg" alt="Stories page"></div></div><h3>Stories</h3><p>The essay and the journal, together in one place.</p></div>
-<div data-in><div class="browser"><div class="bar"><i></i><i></i><i></i><span>stille.shop/visit</span></div><div class="vp"><img src="img/pg_visit.jpg" alt="Visit page"></div></div><h3>Visit</h3><p>Address, hours, pickup and delivery in label and value rows.</p></div>
-</div>
-<aside>Earlier, Room planner, Stories and Visit scrolled the home page down to a section, which feels like nothing happened. Now each is its own page with a breadcrumb and a title, and the nav underlines the page you are on.</aside>
-</section>
-
-<section class="slide det" data-part="2" data-fx="det" data-det="homeNew">
-<h2 class="title words" style="margin-top:22px">One card, used in every grid.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><div class="mv"><img src="img/home_full.jpg" alt="stille home page"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Every section starts with the same head: a number, a title, a hairline rule and a link to see all. The product card is the one component that appears most in the shop. It keeps a 4 by 5 photo, then name, maker or material, and price. Badges mark New or One of one, and the heart saves the piece. On desktop it is four across; on mobile, two.</aside>
-</section>
-
-<section class="slide det" data-part="2" data-fx="det" data-det="homeMid">
-<h2 class="title words" style="margin-top:22px">The middle of the issue slows down.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><div class="mv"><img src="img/home_full.jpg" alt="stille home page"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>After the new arrivals, the page slows down. The story section is an essay spread with a big photo, two columns and a pull quote, and its button is Secondary so it never competes with buying. The room planner sits right in the middle of the home page, already filled with three pieces. Then Shop by room gives four ways in, each with a piece count.</aside>
-</section>
-
-<section class="slide det" data-part="2" data-fx="det" data-det="homeEnd">
-<h2 class="title words" style="margin-top:22px">Small things, stories, and a way back.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><div class="vp"><div class="mv"><img src="img/home_full.jpg" alt="stille home page"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Small objects get a tall feature for one maker, Fragile Glass from Brooklyn, beside a grid of six. The journal mixes a book, a guide and a note, each labeled with its type. The newsletter keeps its Email label visible above the field. The footer switches to the dark inverse background, with the address, hours, social links and three lists of links.</aside>
-</section>
-
-<section class="slide det" data-part="3" data-fx="det" data-det="cat">
-<h2 class="title words" style="margin-top:22px">One template, a page for every menu item.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/furniture</span></div><div class="vp"><div class="mv"><img src="img/category_full.jpg" alt="Furniture category page"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Every item in the Shop menu opens its own page from one template: Seating, Lighting, Living room, Vintage and so on each get their own title, intro, photos and count. Filters sit in a column on the left: category, price, condition and whether the piece can be tried in the room planner, with live counts next to each box. Above the grid are the count, Show in my room and Sort. An editorial tile breaks the grid, Load more replaces page numbers, and the planner comes back as a banner.</aside>
-</section>
-
-<section class="slide det" data-part="3" data-fx="det" data-det="prod">
-<h2 class="title words" style="margin-top:22px">Built to sell one piece with confidence.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/modular-sideboard-olive</span></div><div class="vp"><div class="mv"><img src="img/product_full.jpg" alt="Product page for the Modular sideboard, olive"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>The product page is where the one-of-one idea matters most. The gallery takes two thirds of the width. On the right, the title block gives badges, provenance, price and a short story. Color is two swatches. Add to bag is Primary, See it in your room is Secondary, and the stock line sits right below. The planner card shows the sideboard already placed at 59 inches. Then pickup and delivery, details as label and value rows, a note from the shop, and four pieces to pair it with.</aside>
-</section>
-
-<section class="slide det" data-part="4" data-fx="det" data-det="bag">
-<h2 class="title words" style="margin-top:22px">The bag says what happens next.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/bag</span></div><div class="vp"><div class="mv"><img src="img/bag_full.jpg" alt="Bag page with three pieces, saved for later and a summary"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>The bag lists each piece with its photo, maker, badge, quantity and price. Under each one are three quiet actions: save for later, remove, or try it in your room. Saved pieces sit right below, one tap from the bag. The summary explains pickup and delivery before checkout, so the price never surprises anyone.</aside>
-</section>
-
-<section class="slide det" data-part="4" data-fx="det" data-det="checkout">
-<h2 class="title words" style="margin-top:22px">Checkout on one page, in four steps.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/checkout</span></div><div class="vp"><div class="mv"><img src="img/checkout_full.jpg" alt="Checkout page with contact, delivery choice, address and payment steps"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Checkout is one page with four numbered steps. Pickup, delivery and shipping are three cards, and the steps after them change with the choice: the address only appears when it is needed, and delivery dates only run Thursday to Sunday. Errors show under the field in red, with the label still visible. Payment is a card or, with pickup, paying in the shop.</aside>
-</section>
-
-<section class="slide det" data-part="4" data-fx="det" data-det="order">
-<h2 class="title words" style="margin-top:22px">A clear end: what happens now.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/order</span></div><div class="vp"><div class="mv"><img src="img/order_full.jpg" alt="Order confirmation with next steps and the order summary"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>The confirmation thanks the person by name and says exactly what happens next: when a pickup is ready, or that we email the day before a delivery. The order summary repeats what was bought, and two buttons lead back to the shop or to the account.</aside>
-</section>
-
-<section class="slide det" data-part="4" data-fx="det" data-det="account">
-<h2 class="title words" style="margin-top:22px">The account keeps what you chose.</h2>
-<div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/account</span></div><div class="vp"><div class="mv"><img src="img/account_full.jpg" alt="Account page with orders, saved pieces, saved room and details"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Signed out, the account page shows sign in and create account side by side. Signed in, a column on the left jumps between orders, saved pieces, the saved room from the planner and personal details. Saved details fill in checkout next time.</aside>
-</section>
-
-<!-- mobile overview -->
-<style>
-.mob .wrap{display:flex;gap:56px;align-items:flex-start;margin-top:-10px}
-.mob .phones{display:flex;gap:36px}
-.mob .phones>div:nth-child(2){margin-top:60px}
-.menuov{position:absolute;inset:0;clip-path:inset(0 0 100% 0);transition:clip-path .8s var(--swoop)}
-.menuov.on{clip-path:inset(0 0 0 0)}
-.menuov img{width:100%;display:block}
-.mob .side{flex:1;display:flex;flex-direction:column;gap:30px;padding-top:10px}
-.tap{position:absolute;z-index:4;width:44px;height:44px;border-radius:50%;border:2px solid var(--g);opacity:0;transform:scale(.6)}
-.tap.go{animation:tap .7s var(--ease)}
-@keyframes tap{30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
-</style>
-<section class="slide mob" data-part="5" data-fx="mob">
-<div class="wrap">
-<div class="phones">
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><img id="mobImg" src="img/mobile_full.jpg" alt="The stille home page on a phone, scrolling"></div></div></div>
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><img src="img/mobile_top.jpg" alt="Top of the mobile home page"><div class="menuov" id="menuOv"><img src="img/menu_open.jpg" alt="Mobile menu open"></div><span class="tap" id="tap" style="right:6px;top:4px"></span></div></div></div>
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><img src="img/menu_shop.jpg" alt="Mobile menu with the Shop list open inside it"></div></div></div>
-</div>
+<section class="slide livem" data-part="2" data-live>
+<div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
-<h2 class="title words" style="font-size:64px">Restructured, not shrunk.</h2>
-<div class="pt" data-in><h3>Photo first, then words</h3><p>The two cover columns stack; buttons go full width at 44 px tall.</p></div>
-<div class="pt" data-in><h3>Menu as a page</h3><p>Big links, then Account and Bag, then shop hours.</p></div>
-<div class="pt" data-in><h3>Shop opens in place</h3><p>Furniture, rooms and edits unfold inside the menu.</p></div>
+<h2 class="title words">Restructured, not shrunk.</h2>
+<div class="pt" data-in><h3>Photo first, then words</h3></div>
+<div class="pt" data-in><h3>The menu is a page</h3></div>
+<div class="pt" data-in><h3>Same card, two across</h3></div>
 </div>
-</div>
-<aside>Mobile was designed as its own layout, which is the mobile-first idea from Week 5: decide what matters on a small screen, then add for desktop. The first phone scrolls the whole home page. In the second, the menu opens as a full page with large links. In the third, Shop unfolds its list inside the menu instead of opening a second layer. The next slides go through each mobile screen in detail.</aside>
-</section>
-
-<section class="slide detp" data-part="5" data-fx="det" data-det="mHome">
-<div class="dwrap">
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><div class="mv"><img src="img/mobile_full.jpg" alt="Mobile home page"><div class="hl"><span></span></div></div></div></div></div>
-<div class="side"><h2 class="title words" style="font-size:64px">Every section, rethought for one column.</h2><div class="dtext" data-in></div></div>
-</div>
-<aside>Going down the mobile home page section by section. The cover stacks photo, headline and two full-width buttons. New this week becomes a 2 by 2 grid. The story keeps one column and the pull quote. The planner gets a compact tray. Shop by room turns into a sideways swipe row. Small objects drops the feature and shows four pieces. The journal has one lead entry and two compact rows. The newsletter and footer stack.</aside>
-</section>
-
-<section class="slide detp" data-part="5" data-fx="det" data-det="mMenu">
-<div class="dwrap">
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><div class="mv"><img src="img/menu_open.jpg" alt="Mobile menu open"><div class="hl"><span></span></div></div></div></div></div>
-<div class="side"><h2 class="title words" style="font-size:64px">The menu is a page, not a dropdown.</h2><div class="dtext" data-in></div></div>
-</div>
-<aside>When you tap Menu, the whole screen becomes navigation. Search stays where it was and the menu icon turns into a close button in the same spot. The five links are large, full-width rows. Account and Bag each say their state in a second line. At the bottom are the shop’s address and hours, because a lot of people visit in person.</aside>
-</section>
-
-<section class="slide detp" data-part="5" data-fx="det" data-det="mCat">
-<div class="dwrap">
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><div class="mv"><img src="img/mcat_full.jpg" alt="Mobile Furniture category page"><div class="hl"><span></span></div></div></div></div></div>
-<div class="side"><h2 class="title words" style="font-size:64px">Same grid, two across.</h2><div class="dtext" data-in></div></div>
-</div>
-<aside>On mobile the category header stacks and keeps one cover photo. The filter chips scroll sideways, and the count sits in a row with In my room and Sort. The grid goes to two columns with the same card. The editorial tile becomes full width with the photo on top. Load more becomes a full-width button.</aside>
-</section>
-
-<section class="slide detp" data-part="5" data-fx="det" data-det="mProd">
-<div class="dwrap">
-<div data-in><div class="phone"><div class="notch"></div><div class="scr"><div class="mv"><img src="img/mprod_full.jpg" alt="Mobile product page"><div class="hl"><span></span></div></div></div></div></div>
-<div class="side"><h2 class="title words" style="font-size:64px">The decision stays in order.</h2><div class="dtext" data-in></div></div>
-</div>
-<aside>The mobile product page keeps the same order as desktop, just stacked. The gallery shows one photo at a time with a counter. The title, price and a shorter story follow. Color swatches sit inline, and the two buttons stack full width with the stock line below. The planner card stays above the details, which fold delivery into the table. Pair it with becomes a 2 by 2 grid.</aside>
-</section>
-
-<!-- planner -->
-<style>
-.plan .cv{position:absolute;left:120px;top:150px;width:1312px;height:760px;border-radius:6px;overflow:hidden;background:#ddd;touch-action:none}
-.plan .cv>img{position:absolute;inset:0;width:100%;height:100%}
-.plan .cv>img.st{opacity:0;transition:opacity .9s var(--ease)}
-.plan .cv>img.st.on{opacity:1}
-.plan .side{position:absolute;left:1488px;top:150px;width:312px;display:flex;flex-direction:column;gap:22px}
-.plan .dtext{height:520px;margin-top:20px}
-.plan .dtext .blk h3{font-size:30px}.plan .dtext .blk p{font-size:23px}
-.plan .dtext .dots{top:470px}
-</style>
-<section class="slide plan" data-part="6" data-fx="plan">
-<div class="cv" id="cv" data-in>
-<img class="st on" src="img/plan_a.jpg" alt="3D room planner with a floor lamp, a side table and a wall sconce in a photo of a room">
-<img class="st" src="img/plan_b.jpg" alt="The floor lamp selected, with its height tag and the round turn handle">
-<img class="st" src="img/plan_c.jpg" alt="Four pieces placed and turned, the lamp partly hidden behind the table in the photo">
-<div class="hl" id="planHl"><span></span></div>
-</div>
-<div class="side">
-<h2 class="title words" style="font-size:60px">The room planner, in 3D</h2>
-<div class="dtext" data-in></div>
-</div>
-<aside>This is the feature that makes stille different from other shops. Every piece is a 3D model drawn with the same camera as the room photo, at table height, so everything is seen from one point. Drag a piece across the floor and it gets smaller as it moves back; the round handle or Turn sets any angle. Shadows fall away from the window, and the table in the photo hides what stands behind it. The list on the right keeps every piece with a running total.</aside>
+<aside>The same site at 390. Mobile was designed as its own layout: the cover puts the photo first, the menu opens as a full page with Shop unfolding inside it, and every grid keeps the same product card, two across. Buttons go full width at 44 px tall.</aside>
 </section>
 
 <!-- what I learned -->
@@ -485,13 +289,13 @@ body.back{--dir:-1}
 .learn .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px 96px;margin-top:80px}
 .learn .pt h3{font-size:36px}.learn .pt p{font-size:27px}
 </style>
-<section class="slide learn" data-part="7">
+<section class="slide learn" data-part="3">
 <h2 class="title words" style="margin-top:22px">Four things I’d keep doing.</h2>
 <div class="grid">
-<div class="pt" data-in><h3>Build the system before the screens</h3><p>With colors, type and components set as tokens, three templates at two sizes came together from the same parts.</p></div>
-<div class="pt" data-in><h3>Draw every state up front</h3><p>Deciding hover, focus, error and disabled early kept every screen consistent and easy to explain.</p></div>
-<div class="pt" data-in><h3>Treat mobile as its own layout</h3><p>Stacks, swipe rows and the planner tray came from asking what matters on a small screen first.</p></div>
-<div class="pt" data-in><h3>Let one feature carry the idea</h3><p>The room planner shows up on home, category and product, so the one-of-one concept never gets lost.</p></div>
+<div class="pt" data-in><h3>Build the system before the screens</h3><p>Screens were assembled, not redrawn.</p></div>
+<div class="pt" data-in><h3>Draw every state up front</h3><p>Consistency came for free later.</p></div>
+<div class="pt" data-in><h3>Treat mobile as its own layout</h3><p>Not desktop, shrunk.</p></div>
+<div class="pt" data-in><h3>Let one feature carry the idea</h3><p>The planner keeps one of one in view.</p></div>
 </div>
 <aside>To close, four things I learned. Building the design system first meant every new screen was assembled, not redrawn. Drawing all the states early saved me from inconsistent screens later. Designing mobile as its own layout led to better solutions than shrinking desktop. And repeating one signature feature across the site kept the concept clear.</aside>
 </section>
@@ -505,7 +309,7 @@ body.back{--dir:-1}
 .end .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .end.open .ph img{transform:none}
 </style>
-<section class="slide end" data-part="7">
+<section class="slide end" data-part="3">
 <p class="logo" data-in>stille</p>
 <h2 class="words">Thank you.</h2>
 <p class="q words">Questions?</p>
@@ -523,7 +327,7 @@ const fit = () => { const s = Math.min(innerWidth / 1920, innerHeight / 1080); s
 fit(); addEventListener('resize', fit);
 
 const slides = [...document.querySelectorAll('.slide')];
-const PARTS = ['Intro', 'System', 'Home', 'Shop', 'Buy', 'Mobile', 'Planner', 'Close'];
+const PARTS = ['Intro', 'System', 'Live', 'Close'];
 const progress = document.getElementById('progress');
 const segs = PARTS.map((name, p) => {
   const idx = slides.map((s, i) => +s.dataset.part === p ? i : -1).filter(i => i >= 0);
@@ -554,153 +358,6 @@ function wordsIn(sl, delay) {
 let run = 0;
 const alive = t => t === run;
 const FX = {};
-
-// ---------- detail slides ----------
-const DET = {
-  homeCover: { natW: 1440, natH: 6879, intro: ['The first screen', 'A magazine cover: the promise on the left, a lived-in room on the right.'], steps: [
-    [[0, 0, 1440, 65], 'Nav bar', 'Nav bar', 'Logo, Shop with its menu, then Room planner, Stories and Visit as pages; search, account and bag on the right.'],
-    [[64, 129, 542, 265], 'Display Large', 'Headline', 'The largest style in the system. The whole idea of the shop in one line.'],
-    [[64, 812, 542, 172], 'Primary + Secondary', 'Intro and two actions', 'One short paragraph, then one Primary button, “Shop new arrivals”, and one Secondary, “Open room planner”.'],
-    [[654, 129, 722, 855], 'Photo', 'Cover photo', 'Pieces are shot where they live, not on white, so you can judge them in a real room.']] },
-  mega: { natW: 1440, natH: 470, intro: ['The Shop menu', 'Opens on hover or click. Everything in it leads to its own page.'], steps: [
-    [[56, 88, 200, 205], 'Furniture', 'Furniture', 'All furniture, Seating, Tables, Storage and Lighting, each a category page.'],
-    [[285, 88, 200, 170], 'By room', 'By room', 'Living room, Kitchen, Workspace, Bath and entry, with the pieces for each room.'],
-    [[514, 88, 200, 170], 'Edits', 'Edits', 'New this week, Vintage, Under $500 and Small objects.'],
-    [[807, 88, 593, 270], 'Photo tiles', 'Two photo tiles', 'This week’s arrivals and the office steel edit, so the menu also shows what is new.'],
-    [[0, 390, 1440, 48], 'Visit line', 'Visit line', 'The address and hours, and a way to shop everything.']] },
-  homeNew: { natW: 1440, natH: 6879, intro: ['01 · New this week', 'Four new pieces, shown with the product card every grid in the shop reuses.'], steps: [
-    [[64, 1080, 1312, 56], 'Section head', 'Section head', 'Number, title, a hairline rule and “See all”. Every section opens the same way.'],
-    [[64, 1159, 310, 471], 'Product card', 'Product card', 'Photo in a 4:5 frame, then name, maker or material, and price. Nothing else competes.'],
-    [[64, 1159, 310, 44], 'Badge · save', 'Badge and save', 'A badge marks New or One of one; the heart saves the piece to the account.'],
-    [[64, 1159, 1312, 471], 'Four across', 'Four across', 'Four columns on desktop, two on mobile, same card.']] },
-  homeMid: { natW: 1440, natH: 6879, intro: ['02 to 04', 'Between product rows the page slows down for a story, the planner and four ways in by room.'], steps: [
-    [[64, 1806, 1312, 820], '02 The story', 'Essay spread', 'A tall photo beside an essay, “On keeping less, and keeping it longer.”, a six-minute read in two columns.'],
-    [[752, 2101, 624, 26], 'Pull quote', 'Pull quote', '“A room feels finished when nothing in it is asking for attention.” The shop’s voice in one line.'],
-    [[1213, 2580, 163, 46], 'Secondary', 'Read the story', 'A Secondary button, so the story never competes with buying.'],
-    [[64, 2988, 1312, 760], '03 Room planner', 'The planner on home', 'The 3D planner sits in the middle of the page, already holding three pieces.'],
-    [[64, 4004, 1312, 438], '04 Shop by room', 'Shop by room', 'Living room, Kitchen, Workspace, Bath and entry, each opening its own page with a real piece count.']] },
-  homeEnd: { natW: 1440, natH: 6879, intro: ['05 to the footer', 'Small objects, the journal, the newsletter and the footer close the issue.'], steps: [
-    [[64, 4617, 424, 879], 'Feature', 'One maker, featured', 'Fragile Glass from Brooklyn: candles poured into lab glass, in a tall feature column.'],
-    [[512, 4617, 864, 879], '3 × 2 grid', 'Six small objects', 'Sun tray, steel coasters, incense holder, wall vase, oval tray and spoon rest.'],
-    [[64, 5672, 1312, 462], '06 Journal', 'Journal', 'A book, a guide and a note, each with a type label; all of them also live on the Stories page.'],
-    [[0, 6214, 1440, 275], 'Newsletter', 'Newsletter', '“Letters from the shop floor.” New arrivals every Thursday; the Email label stays above the field.'],
-    [[0, 6489, 1440, 390], 'Footer', 'Footer', 'Address and hours, social links, and Shop, Plan and Follow lists that point to real pages.']] },
-  cat: { natW: 1440, natH: 5239, auto: [0, 296, 857, 1446, 3864], intro: ['Category pages', 'Furniture shown here; Seating, Lighting, Living room, Vintage and the rest use the same page.'], steps: [
-    [[0, 65, 1440, 231], 'Header', 'Header', 'Breadcrumb, title, intro and count change with every menu item.'],
-    [[64, 296, 1312, 480], 'Cover pair', 'Cover pair', 'A wide and a narrow photo picked for each category.'],
-    [[64, 857, 220, 592], 'Filters', 'Filters in a column', 'Category, price, condition and “Can be tried in your room”, with live counts. Any box in a group can match; every group must.'],
-    [[332, 857, 1044, 28], 'Count · sort', 'Above the grid', 'The count, Show in my room and Sort.'],
-    [[332, 1446, 688, 612], 'Editorial tile', 'Editorial tile', '“In the shop: office steel from the 1980s and 90s, back in use.” A story breaks the grid like a magazine page.'],
-    [[332, 3714, 1044, 70], 'Load more', 'Load more', '“Showing 12 of 14” and a Load more button instead of page numbers.'],
-    [[64, 3864, 1312, 630], 'Planner banner', 'Planner banner', '“Not sure it fits? Put it in your room first.” with a button to the planner page.']] },
-  prod: { natW: 1440, natH: 3350, auto: [0, 640, 1300, 1672, 1958], intro: ['One piece, one page', 'Modular sideboard, olive, $3,800: everything needed to decide, without a second page.'], steps: [
-    [[64, 127, 804, 1424], 'Gallery', 'Gallery', 'One large photo, then a pair: the sideboard in a room and the beige version. Photos take two thirds of the width.'],
-    [[916, 127, 460, 308], 'Title block', 'Title block', 'Vintage and One of one badges, provenance (No. 0418 · Long Island City, 1990s), the name, $3,800 and a short story.'],
-    [[916, 467, 460, 67], 'Color', 'Color', 'Two swatches, Olive and Beige; the chosen name is written next to the label.'],
-    [[916, 566, 460, 122], 'Actions', 'Actions', 'Add to bag is Primary, See it in your room is Secondary, and “In stock · only 1 available” sits right under them.'],
-    [[916, 720, 460, 394], 'Planner card', 'Will it fit your space?', 'A preview of the sideboard in a room, with a button that opens the planner with this piece placed.'],
-    [[916, 1146, 460, 143], 'Pickup · delivery', 'Pickup and delivery', 'Free pickup in Ridgewood, ready in 2 days; NYC delivery from $80; outside NYC, a quote by email.'],
-    [[916, 1321, 460, 271], 'Details', 'Details', 'Dimensions 59 W × 15 D × 29 H in, materials, era, condition and care, as label and value rows.'],
-    [[0, 1672, 1440, 286], 'Notes', 'Notes from the shop', '“It came out of an office that was closing. We kept every bolt.” The seller’s voice, like a note on a tag.'],
-    [[64, 2038, 1312, 627], 'Pair it with', 'Pair it with', 'A block table lamp, a footed fruit bowl, a candle sconce and a drawer pedestal.']] },
-  bag: { natW: 1440, natH: 2451, intro: ['Bag', 'Three pieces in the bag, two saved for later.'], steps: [
-    [[64, 297, 884, 191], 'Line item', 'Line item', 'Photo, name, maker, badge, quantity and price. Quantity uses one small stepper.'],
-    [[204, 401, 496, 23], 'Actions', 'Quiet actions', 'Save for later, Remove, and Try in your room for anything the planner can show.'],
-    [[64, 870, 884, 401], 'Saved for later', 'Saved for later', 'Hearts and saved pieces wait here, one tap from the bag.'],
-    [[996, 296, 380, 397], 'Summary', 'Summary', 'Subtotal, how pickup and delivery are charged, Check out, and See them in your room.']] },
-  checkout: { natW: 1440, natH: 1850, intro: ['Checkout', 'One page, four numbered steps, the order always in view.'], steps: [
-    [[64, 239, 884, 295], '1 Contact', 'Contact', 'Name, email and an optional phone. Labels stay above the fields; errors appear under them in red.'],
-    [[64, 605, 884, 75], '2 Pickup or delivery', 'Pickup or delivery', 'Three cards: pickup in Ridgewood, delivery in NYC, shipping outside NYC. The steps after change with the choice.'],
-    [[64, 700, 884, 93], 'Delivery date', 'Delivery date', 'Only Thursday to Sunday, the days the shop delivers.'],
-    [[64, 825, 884, 393], '3 Address', 'Address', 'Shown only when it is needed; hidden for pickup.'],
-    [[64, 1218, 884, 178], '4 Payment', 'Payment', 'Card or pay in the shop. Paying in the shop only opens up with pickup.'],
-    [[996, 239, 380, 486], 'Summary', 'Your order', 'Pieces, subtotal, delivery and total, with Place order.']] },
-  order: { natW: 1440, natH: 1273, intro: ['Order placed', 'The confirmation answers “what happens now?” first.'], steps: [
-    [[64, 129, 760, 128], 'Thank you', 'Thank you', 'Order number, date, the person’s name and where the receipt went.'],
-    [[64, 289, 884, 144], 'Next steps', 'What happens next', 'For delivery: the date and that we email the day before. For pickup: when and where it is ready.'],
-    [[996, 289, 380, 424], 'Summary', 'Order summary', 'What was bought, the delivery charge and the total.'],
-    [[64, 757, 1312, 46], 'Actions', 'Where to go next', 'Keep shopping, or see the order in the account.']] },
-  account: { natW: 1440, natH: 2365, intro: ['Account', 'Signed in. Signed out, sign in and create account sit side by side.'], steps: [
-    [[64, 296, 220, 239], 'Account nav', 'A column of sections', 'Orders, Saved pieces, Saved room, Details and Sign out, with counts.'],
-    [[332, 296, 1044, 194], 'Orders', 'Orders', 'Each order with its number, date, pieces, delivery type and total; it opens the confirmation again.'],
-    [[332, 490, 1044, 610], 'Saved pieces', 'Saved pieces', 'Every heart from the shop, as the same product cards.'],
-    [[332, 1100, 1044, 306], 'Saved room', 'Saved room', 'The pieces placed in the room planner, with Add all to bag.'],
-    [[332, 1406, 1044, 489], 'Details', 'Details', 'Name, email, phone and address. Saved details fill in checkout.']] },
-  mHome: { natW: 390, natH: 8485, phone: true, intro: ['Home at 390', 'The same issue, restructured for one column and a thumb.'], steps: [
-    [[0, 57, 390, 980], 'Cover', 'Cover', 'Photo first, then the headline, intro and two full-width buttons.'],
-    [[0, 1037, 390, 767], '01', 'New this week', 'Four cards become a 2 × 2 grid.'],
-    [[0, 1803, 390, 981], '02', 'The story', 'Photo, essay and pull quote in one column.'],
-    [[0, 2784, 390, 1219], '03', 'Room planner', 'The 3D planner fits the column, with the list under the canvas.'],
-    [[0, 4003, 390, 476], '04', 'Shop by room', 'Room tiles in a sideways row, each with its count.'],
-    [[0, 4479, 390, 1581], '05', 'Small objects', 'The feature on top, then the objects two across.'],
-    [[0, 6060, 390, 1428], '06', 'Journal', 'The three entries stack in one column.'],
-    [[0, 7488, 390, 997], 'End', 'Newsletter and footer', 'Field and Subscribe stack full width; the footer lists stack too.']] },
-  mMenu: { natW: 390, natH: 844, phone: true, intro: ['Menu open', 'Tapping Menu turns the whole screen into navigation.'], steps: [
-    [[0, 0, 390, 57], 'Top bar', 'Top bar', 'The bag stays; the menu icon becomes a close X in the same place.'],
-    [[0, 56, 390, 320], 'Links', 'Big links', 'Shop unfolds its list in place; Room planner, Stories and Visit open their pages.'],
-    [[0, 574, 390, 166], 'Account · Bag', 'Account and bag', 'Each says its state in a second line, and both lead to their pages.'],
-    [[0, 740, 390, 104], 'Visit', 'Visit the shop', 'Address and opening hours, Thursday to Sunday, 12 to 7.']] },
-  mCat: { natW: 390, natH: 3062, phone: true, intro: ['Tables at 390', 'The category page keeps every part, in one column.'], steps: [
-    [[0, 57, 390, 240], 'Header', 'Header', 'Breadcrumb, title, intro and count stack.'],
-    [[0, 297, 390, 288], 'Cover', 'One cover photo', 'The narrow photo drops; the wide one stays.'],
-    [[0, 590, 390, 112], 'Filter · sort', 'Filter and sort', 'Filter opens the list in place; the count, Show in my room and Sort sit below it.'],
-    [[20, 721, 350, 648], 'Grid', 'Two-column grid', 'The same product card, two across.']] },
-  mProd: { natW: 390, natH: 4273, phone: true, intro: ['Product at 390', 'Same order as desktop, stacked.'], steps: [
-    [[0, 95, 390, 480], 'Gallery', 'Gallery', 'One photo at a time, full width.'],
-    [[20, 599, 350, 270], 'Title', 'Title, price, story', 'Badges, provenance, name, $3,800 and the story.'],
-    [[20, 893, 350, 212], 'Actions', 'Color and actions', 'Swatches, then Add to bag and See it in your room at full width, stock line below.'],
-    [[20, 1130, 350, 413], 'Planner card', 'Planner card', '“Will it fit your space?” stays above the details.'],
-    [[20, 1778, 350, 294], 'Details', 'Details', 'Label and value rows.'],
-    [[0, 2500, 390, 776], 'Pair it with', 'Pair it with', 'Four pieces in a 2 × 2 grid.']] },
-  plan: { natW: 1312, natH: 760, intro: ['Try it in your room', 'Upload a photo, drop in any piece, move it and turn it. Every piece is a 3D model at true scale.'], steps: [
-    [[94, 111, 160, 418], 'Object', 'The piece is the control', 'Drag it across the floor; it gets smaller as it moves back. The round handle turns it to any angle.'],
-    [[471, 684, 369, 52], 'Toolbar', 'Toolbar', 'Turn by 45°, swap for another piece, delete, with the gestures written out.'],
-    [[988, 24, 300, 412], 'In this room', 'In this room', 'Every piece placed, with its price, a running total and Add all to bag.'],
-    [[20, 20, 258, 46], 'Upload', 'Upload a photo of your room', 'Start from your own space. The planner also opens from category and product pages.']] },
-};
-
-const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-slides.forEach(sl => {
-  const key = sl.dataset.det || (sl.dataset.fx === 'plan' ? 'plan' : null); if (!key) return;
-  const c = DET[key]; sl.dataset.steps = c.steps.length;
-  const blk = (k, h, p) => `<div class="blk" data-only="${k}"><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`;
-  sl.querySelector('.dtext').innerHTML = blk(0, c.intro[0], c.intro[1]) + c.steps.map((s, i) => blk(i + 1, s[2], s[3])).join('') +
-    `<div class="dots">${c.steps.map(() => '<i></i>').join('')}</div>`;
-});
-function geo(sl) {
-  const c = DET[sl.dataset.det], vp = c.phone ? sl.querySelector('.scr') : sl.querySelector('.vp');
-  const s = +stage.dataset.s, W = vp.getBoundingClientRect().width / s, H = vp.getBoundingClientRect().height / s;
-  return { c, k: W / c.natW, view: H / (W / c.natW), mv: sl.querySelector('.mv'), hl: sl.querySelector('.hl') };
-}
-function place(hl, k, box, label, topY) {
-  const [x, y, w, h] = box, pd = 8 / k;
-  Object.assign(hl.style, { left: (x - pd) * k + 'px', top: (y - pd) * k + 'px', width: (w + 2 * pd) * k + 'px', height: (h + 2 * pd) * k + 'px' });
-  hl.querySelector('span').textContent = label;
-  hl.classList.toggle('in', (y - pd - topY) * k < 40);
-  hl.classList.add('on');
-}
-FX.det = {
-  start(t, sl) {},
-  step(k, sl) {
-    const g = geo(sl), c = g.c;
-    sl.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === k - 1));
-    sl._auto = (sl._auto || 0) + 1; const mine = sl._auto;
-    g.mv.style.transition = 'transform 1.1s cubic-bezier(.65,0,.35,1)';
-    if (k === 0) {
-      g.hl.classList.remove('on');
-      const [b0] = c.steps[0]; let y0 = c.auto ? 0 : (b0[3] > g.view - 60 ? b0[1] - 30 : b0[1] + b0[3] / 2 - g.view / 2);
-      g.mv.style.transform = `translateY(${-Math.max(0, Math.min(c.natH - g.view, y0)) * g.k}px)`;
-      if (c.auto && !reduce) (async () => { await sleep(1500); let i = 1;
-        while (alive(sl._t) && sl._auto === mine) { const y = Math.min(c.natH - g.view, c.auto[i]); g.mv.style.transform = `translateY(${-y * g.k}px)`; await sleep(2700); i = (i + 1) % c.auto.length; } })();
-      return;
-    }
-    const [box, label] = c.steps[k - 1], [, by, , bh] = box;
-    let y = bh > g.view - 60 ? by - 30 : by + bh / 2 - g.view / 2;
-    y = Math.max(0, Math.min(c.natH - g.view, y));
-    g.mv.style.transform = `translateY(${-y * g.k}px)`;
-    place(g.hl, g.k, box, label, y);
-  }
-};
 
 // count-up numbers
 FX.brief = { start(t) { document.querySelectorAll('[data-count]').forEach((el, i) => {
@@ -744,47 +401,23 @@ FX.comp = { start(t) {
   })();
 } };
 
-// auto-scrolling image with a synced list
-function scroller(t, img, vpH, stops, toc, holdMs = 1700) {
-  const W = img.getBoundingClientRect().width / +stage.dataset.s, k = W / img.naturalWidth, max = img.naturalHeight * k - vpH;
-  const lis = toc ? [...toc.children] : [];
-  (async () => {
-    let i = 0; img.style.transition = 'none'; img.style.transform = 'none'; await sleep(1300);
-    while (alive(t)) {
-      const y = Math.min(max, Math.max(0, stops[i] * k - 24));
-      img.style.transition = 'transform 1.15s cubic-bezier(.65,0,.35,1)';
-      img.style.transform = `translateY(${-y}px)`;
-      lis.forEach((li, j) => li.classList.toggle('on', j === i));
-      await sleep(holdMs + 1150);
-      i = (i + 1) % stops.length;
-    }
-  })();
+// live slides: the real site in a frame; load it a slide early
+const SITE = /github\.io$|^localhost$|^127\./.test(location.hostname) ? '../' : 'site/';
+function loadLive(sl) {
+  const f = sl && sl.querySelector('iframe[data-src]'); if (!f || f.src) return;
+  f.src = SITE + f.dataset.src;
+  f.addEventListener('load', () => {
+    try {
+      const w = f.contentWindow, url = sl.querySelector('[data-url]');
+      if (url) url.textContent = 'stille.shop/' + (w.location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') + w.location.search);
+      w.addEventListener('keydown', e => {
+        const field = e.target.closest && e.target.closest('input, textarea, select, canvas, [contenteditable]');
+        if (e.key === 'PageDown' || (!field && e.key === 'ArrowRight')) { e.preventDefault(); nextK(); }
+        else if (e.key === 'PageUp' || (!field && e.key === 'ArrowLeft')) { e.preventDefault(); prevK(); }
+      });
+    } catch (_) {}
+  });
 }
-const ready = (img, f) => img.complete && img.naturalWidth ? f() : img.addEventListener('load', f, { once: true });
-FX.home = { start(t) { const img = document.getElementById('homeImg'); ready(img, () => scroller(t, img, 640, [0, 1064, 1710, 2706, 3828, 4522, 5576, 6214], document.getElementById('homeToc'))); } };
-FX.mob = { start(t) {
-  const img = document.getElementById('mobImg');
-  ready(img, () => scroller(t, img, 757, [0, 1037, 1803, 2784, 4003, 4479, 6060, 7488], null, 1300));
-  const ov = document.getElementById('menuOv'), tap = document.getElementById('tap');
-  (async () => { await sleep(1800); while (alive(t)) { tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); await sleep(300); ov.classList.add('on'); await sleep(2800); if (!alive(t)) break; tap.classList.remove('go'); void tap.offsetWidth; tap.classList.add('go'); await sleep(300); ov.classList.remove('on'); await sleep(2200); } ov.classList.remove('on'); })();
-} };
-
-// planner: three captured states of the 3D planner fade into each other; steps point at its parts
-const planHl = document.getElementById('planHl'), planImgs = [...document.querySelectorAll('.plan .cv>img.st')];
-const showPlan = i => planImgs.forEach((im, j) => im.classList.toggle('on', j === i));
-FX.plan = {
-  start(t) {
-    showPlan(0);
-    (async () => { let i = 0; await sleep(2200); while (alive(t) && +slides[cur].dataset.at === 0) { i = (i + 1) % planImgs.length; showPlan(i); await sleep(2600); } })();
-  },
-  step(k, sl) {
-    sl.querySelectorAll('.dots i').forEach((d, i) => d.classList.toggle('on', i === k - 1));
-    if (k === 0) { planHl.classList.remove('on'); return; }
-    showPlan(k === 3 ? 0 : 1);
-    const [box, label] = DET.plan.steps[k - 1];
-    place(planHl, 1, box, label, 0);
-  }
-};
 
 // steps and progress
 const stepsOf = sl => +(sl.dataset.steps || 0);
@@ -819,6 +452,7 @@ function go(i, atEnd = false) {
   wordsIn(next, prev ? 420 : 250);
   document.body.classList.toggle('on-cover', i === 0);
   document.body.classList.toggle('on-end', i === slides.length - 1);
+  loadLive(next); loadLive(slides[i + 1]);
   const fx = FX[next.dataset.fx]; if (fx && fx.start && !reduce) fx.start(run, next);
   setStep(next, atEnd ? stepsOf(next) : 0);
   notes.querySelector('span').textContent = next.querySelector('aside')?.textContent || '';
@@ -834,8 +468,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'n' || e.key === 'N') notes.classList.toggle('on');
   else if (e.key === 'f' || e.key === 'F') { try { document.documentElement.requestFullscreen(); } catch (_) {} }
 });
-addEventListener('click', e => { if (e.target.closest('button, a')) return; e.clientX > innerWidth / 3 ? nextK() : prevK(); });
-let wheelT = 0; addEventListener('wheel', e => { if (Date.now() - wheelT < 700 || Math.abs(e.deltaY) < 20) return; wheelT = Date.now(); e.deltaY > 0 ? nextK() : prevK(); }, { passive: true });
+addEventListener('click', e => { if (e.target.closest('button, a') || slides[cur].hasAttribute('data-live')) return; e.clientX > innerWidth / 3 ? nextK() : prevK(); });
+let wheelT = 0; addEventListener('wheel', e => { if (slides[cur].hasAttribute('data-live')) return; if (Date.now() - wheelT < 700 || Math.abs(e.deltaY) < 20) return; wheelT = Date.now(); e.deltaY > 0 ? nextK() : prevK(); }, { passive: true });
 let tx = null; addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { passive: true });
 addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) dx < 0 ? nextK() : prevK(); tx = null; }, { passive: true });
 const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
