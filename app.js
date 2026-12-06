@@ -89,7 +89,7 @@
   var MENU = {
     furniture: [["All furniture", "furniture.html"], ["Seating", "furniture.html?c=Seating"], ["Tables", "furniture.html?c=Tables"], ["Storage", "furniture.html?c=Storage"], ["Lighting", "furniture.html?c=Lighting"]],
     rooms: [["Living room", "furniture.html?c=living"], ["Kitchen", "furniture.html?c=kitchen"], ["Workspace", "furniture.html?c=workspace"], ["Bath and entry", "furniture.html?c=bath"]],
-    edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?c=Vintage"], ["Under $500", "furniture.html?c=Under500"], ["Small objects", "furniture.html?c=Objects"], ["The gift shop", "furniture.html?c=Gifts"]],
+    edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?c=Vintage"], ["Under $500", "furniture.html?c=Under500"], ["Small objects", "furniture.html?c=Objects"]],
   };
   function linkList(items) { return items.map(function (x) { return '<a class="dd-link body-m" href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(""); }
   function megaMenu() {
@@ -117,9 +117,9 @@
       '<a class="account-row body-m" href="visit.html#delivery">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
   }
   function nav() {
-    var links = [["furniture.html", "Shop", "shop"], ["planner.html", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["visit.html", "Visit", "visit"], ["furniture.html?c=Gifts", "The gift shop", "gift"]];
+    var links = [["furniture.html", "Shop", "shop"], ["planner.html", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["visit.html", "Visit", "visit"]];
     var l = links.map(function (x) {
-      var cur = (page === "category" && x[2] === "shop" && !/c=Gifts/.test(location.search)) || (page === "category" && x[2] === "gift" && /c=Gifts/.test(location.search)) || (page === "stories" && x[2] === "stories") || (page === "planner" && x[2] === "planner") || (page === "visit" && x[2] === "visit") ? ' aria-current="page"' : "";
+      var cur = (page === "category" && x[2] === "shop") || (page === "stories" && x[2] === "stories") || (page === "planner" && x[2] === "planner") || (page === "visit" && x[2] === "visit") ? ' aria-current="page"' : "";
       if (x[2] === "shop") {
         return '<div class="dd" data-dd="shop"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-shop"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button></div>";
       }

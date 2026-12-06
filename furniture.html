@@ -97,7 +97,6 @@ document.addEventListener("stille:ready", function () {
     Objects: { title: "Small objects", intro: "Things for the table and the wall: trays, vases, candles and hooks.", cover: ["feature-candle", "sun-tray"], cat: "Objects" },
     Vintage: { title: "Vintage", intro: "Pieces with a past. We clean them, fix what needs fixing, and leave the rest as it is.", cover: ["sideboard-3", "walnut-bench"], test: function (p) { return p.badge === "Vintage"; }, facetCat: true },
     Under500: { title: "Under $500", intro: "Good pieces that do not cost much. Lamps, small tables, shelves and objects.", cover: ["side-table", "paper-lamp"], test: function (p) { return p.price < 500; }, facetCat: true },
-    Gifts: { title: "The gift shop", intro: "Small things under $150 that are easy to wrap and easy to love.", cover: ["glass-candle", "fruit-bowl"], test: function (p) { return p.price < 150; }, facetCat: true },
     living: { title: "Living room", intro: "Seating, low tables, storage and light for the room you spend the most time in.", cover: ["room-living", "totem-lamp"], ids: ROOMS.living, facetCat: true, room: true },
     kitchen: { title: "Kitchen", intro: "Bowls, trays and rails that make a small kitchen work a little better.", cover: ["room-kitchen", "fruit-bowl"], ids: ROOMS.kitchen, facetCat: true, room: true },
     workspace: { title: "Workspace", intro: "A good table, a lamp and somewhere to put things.", cover: ["room-workspace", "birch-table"], ids: ROOMS.workspace, facetCat: true, room: true },
