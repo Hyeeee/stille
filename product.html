@@ -50,7 +50,7 @@
       <div class="planner-card">
         <div class="preview">
           <div data-photo="planner-room" data-label="Sample room" style="position:absolute;inset:0"></div>
-          <div class="placed" id="preview-piece"><div data-photo="sideboard-olive" data-label="" style="position:absolute;inset:0"></div><span class="placed-tag caption" id="fit">59 IN  ·  FITS</span></div>
+          <div class="placed on-floor" id="preview-piece"><span class="contact" aria-hidden="true"></span><span class="obj"><img src="assets/img/cut/sideboard-olive.png" alt=""></span><span class="sel" aria-hidden="true"></span><span class="placed-tag caption" id="fit">59 IN  ·  FITS</span></div>
         </div>
         <p class="title-m">Will it fit your space?</p>
         <p class="body-s muted" id="fit-copy">Upload a photo of your room and place this sideboard at true scale. Measure walls, swap colors, and save the room for later.</p>
@@ -121,7 +121,7 @@ document.addEventListener("stille:ready", function () {
     $("#era-row").remove(); $("#cond-row").remove(); $("#notes").remove();
     $("#fit-copy").textContent = "Upload a photo of your room and place this piece at true scale.";
     var piece = $("#preview-piece");
-    piece.querySelector(".photo").outerHTML = photo(p.id, "");
+    piece.querySelector(".obj img").src = "assets/img/cut/" + p.id + ".png";
     $("#fit").textContent = p.w ? p.w + " IN  ·  FITS" : "FITS";
     if (p.w) { $("#see").href = $("#open-planner").href = "index.html?place=" + p.id + "#planner"; }
     else { $("#see").remove(); document.querySelector(".planner-card").remove(); }

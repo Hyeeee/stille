@@ -250,18 +250,34 @@ a.account-row:hover { text-decoration: underline; text-underline-offset: 3px; }
   user-select: none; touch-action: none;
 }
 .planner-bg { position: absolute; inset: 0; }
-.planner-bg img { width: 100%; height: 100%; object-fit: cover; }
+.planner-bg .photo { position: absolute; inset: 0; }
+.planner-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .planner-upload { position: absolute; top: 20px; left: 20px; z-index: 5; }
-.placed {
-  position: absolute; border: 2px dashed var(--color-border-accent); cursor: grab; z-index: 2;
-  background: rgba(255,255,255,.35);
-}
+.planner-light { position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 90% at 8% 10%, rgba(255,244,222,.16), rgba(255,244,222,0) 55%); }
+.placed { position: absolute; cursor: grab; z-index: 2; touch-action: none; }
 .placed:active { cursor: grabbing; }
-.placed .photo { position: absolute; inset: 0; background: rgba(229,229,234,.85); }
-.placed .handle { position: absolute; width: 8px; height: 8px; background: #fff; border: 2px solid var(--color-border-accent); }
-.placed .h-tl { left: -5px; top: -5px; } .placed .h-tr { right: -5px; top: -5px; }
-.placed .h-bl { left: -5px; bottom: -5px; } .placed .h-br { right: -5px; bottom: -5px; }
-.placed.is-selected { border-style: solid; z-index: 3; }
+.placed .obj, .placed .cast { position: absolute; inset: 0; display: block; transition: transform .45s cubic-bezier(.2,.75,.2,1); }
+.placed .obj img, .placed .cast img { width: 100%; height: 100%; object-fit: contain; object-position: center bottom; display: block; pointer-events: none; user-select: none; }
+/* match the photo: a touch warmer and softer, light from the window on the left */
+.placed .obj img { filter: saturate(.9) sepia(.07) contrast(.96) brightness(1.03); }
+.placed.on-wall .obj img { filter: saturate(.9) sepia(.07) contrast(.96) brightness(1.03) drop-shadow(10px 12px 10px rgba(60,45,30,.28)); }
+/* cast shadow: the silhouette laid on the floor, falling away from the window */
+.placed .cast { transform-origin: 50% 100%; transform: scaleY(-.16) skewX(-40deg); opacity: .22; }
+.placed .cast img { filter: brightness(0) blur(5px); }
+.placed.is-turned .cast { transform: scaleX(-1) scaleY(-.16) skewX(40deg); }
+.placed .contact { position: absolute; left: 6%; right: 6%; bottom: -6px; height: 14px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40,30,20,.55), rgba(40,30,20,0)); filter: blur(2px); }
+.placed.is-turned .obj { transform: scaleX(-1); }
+.placed:hover .obj img { filter: saturate(.9) sepia(.07) contrast(.96) brightness(1.08); }
+.placed .sel { position: absolute; inset: -6px; border: 1.5px dashed var(--color-border-accent); pointer-events: none; }
+.placed .sel i { position: absolute; width: 8px; height: 8px; background: #fff; border: 1.5px solid var(--color-border-accent); }
+.placed .sel i:nth-child(1) { left: -5px; top: -5px; } .placed .sel i:nth-child(2) { right: -5px; top: -5px; }
+.placed .sel i:nth-child(3) { left: -5px; bottom: -5px; } .placed .sel i:nth-child(4) { right: -5px; bottom: -5px; }
+.placed:focus-visible { outline: none; }
+.placed:focus-visible .obj { outline: 2px solid var(--color-border-accent); outline-offset: 6px; }
+.cut-thumb { width: 48px; height: 60px; flex: none; background: var(--color-bg-subtle); display: flex; align-items: center; justify-content: center; padding: 4px; }
+.cut-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
 .placed-tag {
   position: absolute; left: -2px; bottom: calc(100% + 8px); display: flex; gap: 8px; align-items: center;
   padding: 8px 12px; background: #fff; white-space: nowrap; pointer-events: none;
@@ -391,7 +407,8 @@ a.account-row:hover { text-decoration: underline; text-underline-offset: 3px; }
 .stack { display: flex; flex-direction: column; gap: var(--space-sm); }
 .planner-card { background: var(--color-bg-subtle); padding: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg); align-items: flex-start; }
 .planner-card .preview { position: relative; width: 100%; height: 220px; }
-.planner-card .preview .placed { left: 40px; top: 100px; width: 150px; height: 104px; cursor: default; }
+.planner-card .preview .placed { left: 40px; top: 96px; width: 160px; height: 104px; cursor: default; }
+.planner-card .preview .placed .sel { inset: -6px; }
 .planner-card .preview .placed-tag { padding: 4px 8px; bottom: calc(100% + 4px); }
 .spec { display: flex; flex-direction: column; }
 .spec-row { display: flex; gap: var(--space-lg); padding: var(--space-md) 0; border-top: 1px solid var(--color-border-default); }
