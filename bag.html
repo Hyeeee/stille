@@ -60,7 +60,7 @@ document.addEventListener("stille:ready", function () {
     var saved = store.get("saved", []).filter(function (id) { return P[id] && !items[id]; });
     $("#lines").innerHTML = ids.length ? ids.map(function (id) {
       var p = P[id];
-      return '<article class="line" data-id="' + id + '"><a class="line-photo" href="' + link(p) + '">' + photo(id, p.name) + '</a>' +
+      return '<article class="bag-line" data-id="' + id + '"><a class="line-photo" href="' + link(p) + '">' + photo(id, p.name) + '</a>' +
         '<div class="line-text"><a class="title-m" href="' + link(p) + '">' + esc(p.name) + '</a><p class="body-m muted">' + esc(p.detail) + '</p>' +
         (p.badge ? '<p class="caption">' + esc(p.badge.toUpperCase()) + '</p>' : '') +
         '<div class="line-actions"><button class="link-btn body-s" type="button" data-later>Save for later</button><button class="link-btn body-s" type="button" data-remove>Remove</button>' +
@@ -74,7 +74,7 @@ document.addEventListener("stille:ready", function () {
     var first = ids.filter(function (id) { return P[id].w; })[0]; $("#try").href = first ? "planner.html?place=" + first : "planner.html";
   }
   document.addEventListener("click", function (e) {
-    var line = e.target.closest(".line"), id = line && line.getAttribute("data-id"), items = bag.items();
+    var line = e.target.closest(".bag-line"), id = line && line.getAttribute("data-id"), items = bag.items();
     if (e.target.closest("[data-step]") && id) { bag.set(id, items[id] + +e.target.closest("[data-step]").getAttribute("data-step")); render(); }
     if (e.target.closest("[data-remove]") && id) { bag.set(id, 0); toast("Removed " + P[id].name); render(); }
     if (e.target.closest("[data-later]") && id) { var s = store.get("saved", []); if (s.indexOf(id) < 0) s.push(id); store.set("saved", s); bag.set(id, 0); toast("Saved " + P[id].name + " for later"); render(); }

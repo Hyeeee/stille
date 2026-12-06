@@ -140,8 +140,8 @@ document.addEventListener("stille:ready", function () {
     }
     var wood = function (light, dark, grain, seed, rough) { return new THREE.MeshStandardMaterial({ map: woodTexture(light, dark, grain, seed), roughness: rough }); };
     var M = {
-      walnut: wood("#7a4428", "#3a1a0c", 3, 3, 0.55), oak: wood("#b98a5a", "#6e4a2a", 2.4, 5, 0.6), birch: wood("#e2cfae", "#b7976c", 1.6, 9, 0.7),
-      maple: wood("#e7c79a", "#b88d5b", 1.8, 11, 0.55), ash: wood("#d9bd91", "#9c7a50", 2, 13, 0.6), totem: wood("#7c3a20", "#341208", 3.2, 17, 0.5),
+      walnut: wood("#5a3220", "#24100a", 3, 3, 0.55), oak: wood("#b98a5a", "#6e4a2a", 2.4, 5, 0.6), birch: wood("#e2cfae", "#b7976c", 1.6, 9, 0.7),
+      maple: wood("#e7c79a", "#b88d5b", 1.8, 11, 0.55), ash: wood("#d9bd91", "#9c7a50", 2, 13, 0.6), totem: wood("#6a3020", "#2a0e06", 3.2, 17, 0.5),
       alu: new THREE.MeshStandardMaterial({ color: 0xa9adb2, metalness: 0.9, roughness: 0.38 }),
       aluSheet: new THREE.MeshStandardMaterial({ color: 0xd8dbde, metalness: 0.6, roughness: 0.42 }),
       chrome: new THREE.MeshStandardMaterial({ color: 0xf2f2f2, metalness: 1, roughness: 0.12 }),
