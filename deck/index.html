@@ -112,21 +112,23 @@ body.back{--dir:-1}
 <aside>Hi, I’m Marin. My final is stille, a website for a small home goods shop in Ridgewood, Queens. It sells furniture, lighting and small objects, and most pieces are one of one. I’ll show the design system first, then the responsive screens, then explain my choices using what we learned this semester.</aside>
 </section>
 
-<!-- 2 brief -->
+<!-- 2 contents -->
 <style>
-.brief .nums{display:flex;gap:56px;margin-top:80px}
-.brief .nums .pt{flex:1}
-.brief .big{font-size:180px;line-height:.9;font-weight:400;letter-spacing:-.05em;color:var(--ink)!important;font-variant-numeric:tabular-nums}
-.brief .concept{margin-top:72px;width:1300px}
+.toc2 ol{margin:96px 0 0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.toc2 li{display:grid;grid-template-columns:140px 1fr auto;align-items:baseline;padding:34px 0;border-top:1px solid var(--line);cursor:pointer}
+.toc2 li span{font-size:30px;color:var(--mute2);font-variant-numeric:tabular-nums}
+.toc2 li b{font-size:64px;font-weight:500;letter-spacing:-.035em;line-height:1}
+.toc2 li em{font-style:normal;font-size:28px;color:var(--mute)}
+.toc2 li:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 </style>
-<section class="slide brief" data-part="0" data-fx="brief">
-<h2 class="title words" style="margin-top:22px;width:1500px">Take the mini design system to a modern, responsive, high-fidelity mockup.</h2>
-<div class="nums">
-<div class="pt" data-in><p class="big" data-count="10">0</p><h3>pages</h3><p>From home to checkout and account.</p></div>
-<div class="pt" data-in><p class="big" data-count="2">0</p><h3>breakpoints</h3><p>Desktop 1440, mobile 390.</p></div>
-<div class="pt" data-in><p class="big" data-count="1">0</p><h3>signature feature</h3><p>A 3D room planner.</p></div>
-</div>
-<aside>The final asks us to use our design system to build a high-fidelity, responsive mockup and then defend the choices. It grew into ten pages, each at two sizes, from browsing to checkout. The concept matters for the design: because most pieces are unique, people need to trust one object enough to buy it without seeing it in person. That is where the 3D room planner comes from.</aside>
+<section class="slide toc2" data-part="0">
+<h2 class="title words" style="margin-top:22px">Contents</h2>
+<ol>
+<li data-in data-jump="3"><span>01</span><b>Design system</b><em>Color, type, components</em></li>
+<li data-in data-jump="6"><span>02</span><b>Live site</b><em>Desktop and mobile</em></li>
+<li data-in data-jump="8"><span>03</span><b>What I learned</b><em></em></li>
+</ol>
+<aside>The final asks us to take our mini design system to a modern, responsive, high-fidelity mockup. I’ll go through the system first, then use the live site on desktop and mobile, and finish with what I learned.</aside>
 </section>
 
 <!-- 3 color -->
@@ -177,18 +179,15 @@ body.back{--dir:-1}
 .type .ln{display:flex;align-items:baseline;gap:32px;padding:18px 0;border-bottom:1px solid var(--line)}
 .type .ln .mono{width:230px;flex:none;font-size:20px;color:var(--mute2);text-transform:none;letter-spacing:-.01em}
 .type .disp{font-size:96px;line-height:.98;font-weight:500;letter-spacing:-.05em;white-space:nowrap;overflow:hidden;position:relative}
-.type .disp .tw{display:inline-block;clip-path:inset(0 100% 0 0)}
-.type.open .disp .tw{animation:type 1.3s steps(18) .9s forwards}
 .type .disp::after{content:"";display:inline-block;width:5px;height:.82em;background:var(--g);margin-left:6px;vertical-align:-.06em;animation:blink 1s steps(1) infinite}
-@keyframes type{to{clip-path:inset(0 0 0 0)}}
 @keyframes blink{50%{opacity:0}}
 .type .side{flex:1;display:flex;flex-direction:column;gap:36px}
 </style>
-<section class="slide type" data-part="1">
+<section class="slide type" data-part="1" data-fx="type">
 <h2 class="title words" style="margin-top:22px">One family, a clear scale, a 4-point grid.</h2>
 <div class="wrap">
 <div class="spec">
-<div class="ln" data-in><p class="mono">Display 96</p><p class="disp"><span class="tw">Your room, edited.</span></p></div>
+<div class="ln" data-in><p class="mono">Display 96</p><p class="disp"><span class="tw" data-text="Your room, edited.">Your room, edited.</span></p></div>
 <div class="ln" data-in><p class="mono">Headline 36</p><p style="font-size:44px;font-weight:500">Good design for real apartments</p></div>
 <div class="ln" data-in><p class="mono">Title 20</p><p style="font-size:30px;font-weight:500">Good design for real apartments</p></div>
 <div class="ln" data-in><p class="mono">Body 15</p><p style="font-size:26px;color:var(--mute)">Good design for real apartments</p></div>
@@ -447,7 +446,14 @@ FX.live = {
     } catch (_) { f.src = SITE + li.dataset.go; }
   }
 };
+document.querySelectorAll('[data-jump]').forEach(li => li.addEventListener('click', e => { e.stopPropagation(); go(+li.dataset.jump - 1); }));
 document.querySelectorAll('.lv').forEach(sl => sl.querySelectorAll('li[data-go]').forEach((li, j) => li.addEventListener('click', e => { e.stopPropagation(); setStep(sl, j); })));
+
+// typewriter: the caret follows the letters
+FX.type = { start(t, sl) {
+  const el = sl.querySelector('.tw'), full = el.dataset.text; el.textContent = '';
+  (async () => { await sleep(1100); for (let i = 1; i <= full.length && alive(t); i++) { el.textContent = full.slice(0, i); await sleep(70); } })();
+} };
 
 // steps and progress
 const stepsOf = sl => +(sl.dataset.steps || 0);
