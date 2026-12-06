@@ -29,7 +29,7 @@ document.addEventListener("stille:ready", function () {
   var acct = store.get("account", null), root = $("#acct");
   if (!acct) {
     root.innerHTML = '<header class="cat-header"><p class="caption muted"><a href="index.html">HOME</a>  /  ACCOUNT</p><div class="title-row"><h1 class="display-l">Account</h1>' +
-      '<div class="intro"><p class="body-l muted">Keep your orders, saved pieces and planned rooms in one place.</p><p class="caption faint">DEMO ACCOUNT  ·  SAVED IN THIS BROWSER ONLY</p></div></div></header>' +
+      '<div class="intro"><p class="body-l muted">Keep your orders, saved pieces and planned rooms in one place.</p></div></div></header>' +
       '<section class="auth">' +
       '<form class="auth-card" id="signin" novalidate><h2 class="headline-s">Sign in</h2>' +
         '<div class="field"><label class="label-m" for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required><p class="helper"></p></div>' +
@@ -64,7 +64,7 @@ document.addEventListener("stille:ready", function () {
   var roomIds = room && room.items ? room.items.map(function (x) { return x.id; }).filter(function (id) { return P[id]; }) : [];
   var when = function (iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }); };
   root.innerHTML = '<header class="cat-header"><p class="caption muted"><a href="index.html">HOME</a>  /  ACCOUNT</p><div class="title-row"><h1 class="display-l">Hi, ' + esc(acct.name.split(" ")[0]) + '</h1>' +
-    '<div class="intro"><p class="body-l muted">' + esc(acct.email) + '</p><p class="caption faint">DEMO ACCOUNT  ·  SAVED IN THIS BROWSER ONLY</p></div></div></header>' +
+    '<div class="intro"><p class="body-l muted">' + esc(acct.email) + '</p></div></div></header>' +
     '<div class="acct-layout"><nav class="acct-nav" aria-label="Account"><a href="#orders" class="body-m">Orders<span class="caption muted">' + orders.length + '</span></a><a href="#saved" class="body-m">Saved pieces<span class="caption muted">' + saved.length + '</span></a>' +
     '<a href="#room" class="body-m">Saved room<span class="caption muted">' + roomIds.length + '</span></a><a href="#details" class="body-m">Details</a><button class="link-btn body-m" type="button" data-sign-out>Sign out</button></nav>' +
     '<div class="acct-main">' +

@@ -380,7 +380,7 @@ body.back{--dir:-1}
 <section class="slide det" data-part="4" data-fx="det" data-det="checkout">
 <h2 class="title words" style="margin-top:22px">Checkout on one page, in four steps.</h2>
 <div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/checkout</span></div><div class="vp"><div class="mv"><img src="img/checkout_full.jpg" alt="Checkout page with contact, delivery choice, address and payment steps"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Checkout is one page with four numbered steps. Pickup, delivery and shipping are three cards, and the steps after them change with the choice: the address only appears when it is needed, and delivery dates only run Thursday to Sunday. Errors show under the field in red, with the label still visible. Because this is a class project, the payment step says plainly that no card is asked for.</aside>
+<aside>Checkout is one page with four numbered steps. Pickup, delivery and shipping are three cards, and the steps after them change with the choice: the address only appears when it is needed, and delivery dates only run Thursday to Sunday. Errors show under the field in red, with the label still visible. Payment is a card or, with pickup, paying in the shop.</aside>
 </section>
 
 <section class="slide det" data-part="4" data-fx="det" data-det="order">
@@ -392,7 +392,7 @@ body.back{--dir:-1}
 <section class="slide det" data-part="4" data-fx="det" data-det="account">
 <h2 class="title words" style="margin-top:22px">The account keeps what you chose.</h2>
 <div class="dwrap"><div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span>stille.shop/account</span></div><div class="vp"><div class="mv"><img src="img/account_full.jpg" alt="Account page with orders, saved pieces, saved room and details"><div class="hl"><span></span></div></div></div></div><div class="dtext" data-in></div></div>
-<aside>Signed out, the account page shows sign in and create account side by side. Signed in, a column on the left jumps between orders, saved pieces, the saved room from the planner and personal details. Saved details fill in checkout next time. Everything is kept in the browser, since this is a demo.</aside>
+<aside>Signed out, the account page shows sign in and create account side by side. Signed in, a column on the left jumps between orders, saved pieces, the saved room from the planner and personal details. Saved details fill in checkout next time.</aside>
 </section>
 
 <!-- mobile overview -->
@@ -609,20 +609,20 @@ const DET = {
     [[64, 297, 884, 191], 'Line item', 'Line item', 'Photo, name, maker, badge, quantity and price. Quantity uses one small stepper.'],
     [[204, 401, 496, 23], 'Actions', 'Quiet actions', 'Save for later, Remove, and Try in your room for anything the planner can show.'],
     [[64, 870, 884, 401], 'Saved for later', 'Saved for later', 'Hearts and saved pieces wait here, one tap from the bag.'],
-    [[996, 296, 380, 427], 'Summary', 'Summary', 'Subtotal, how pickup and delivery are charged, Check out, and See them in your room.']] },
-  checkout: { natW: 1440, natH: 1888, intro: ['Checkout', 'One page, four numbered steps, the order always in view.'], steps: [
+    [[996, 296, 380, 397], 'Summary', 'Summary', 'Subtotal, how pickup and delivery are charged, Check out, and See them in your room.']] },
+  checkout: { natW: 1440, natH: 1850, intro: ['Checkout', 'One page, four numbered steps, the order always in view.'], steps: [
     [[64, 239, 884, 295], '1 Contact', 'Contact', 'Name, email and an optional phone. Labels stay above the fields; errors appear under them in red.'],
     [[64, 605, 884, 75], '2 Pickup or delivery', 'Pickup or delivery', 'Three cards: pickup in Ridgewood, delivery in NYC, shipping outside NYC. The steps after change with the choice.'],
     [[64, 700, 884, 93], 'Delivery date', 'Delivery date', 'Only Thursday to Sunday, the days the shop delivers.'],
     [[64, 825, 884, 393], '3 Address', 'Address', 'Shown only when it is needed; hidden for pickup.'],
-    [[64, 1218, 884, 216], '4 Payment', 'Payment', 'No card form: it is a class project, and the page says so. Pay in the shop only works with pickup.'],
-    [[996, 239, 380, 516], 'Summary', 'Your order', 'Pieces, subtotal, delivery and total, with Place order.']] },
+    [[64, 1218, 884, 178], '4 Payment', 'Payment', 'Card or pay in the shop. Paying in the shop only opens up with pickup.'],
+    [[996, 239, 380, 486], 'Summary', 'Your order', 'Pieces, subtotal, delivery and total, with Place order.']] },
   order: { natW: 1440, natH: 1273, intro: ['Order placed', 'The confirmation answers “what happens now?” first.'], steps: [
     [[64, 129, 760, 128], 'Thank you', 'Thank you', 'Order number, date, the person’s name and where the receipt went.'],
     [[64, 289, 884, 144], 'Next steps', 'What happens next', 'For delivery: the date and that we email the day before. For pickup: when and where it is ready.'],
     [[996, 289, 380, 424], 'Summary', 'Order summary', 'What was bought, the delivery charge and the total.'],
     [[64, 757, 1312, 46], 'Actions', 'Where to go next', 'Keep shopping, or see the order in the account.']] },
-  account: { natW: 1440, natH: 2365, intro: ['Account', 'Signed in as a demo user. Signed out, sign in and create account sit side by side.'], steps: [
+  account: { natW: 1440, natH: 2365, intro: ['Account', 'Signed in. Signed out, sign in and create account sit side by side.'], steps: [
     [[64, 296, 220, 239], 'Account nav', 'A column of sections', 'Orders, Saved pieces, Saved room, Details and Sign out, with counts.'],
     [[332, 296, 1044, 194], 'Orders', 'Orders', 'Each order with its number, date, pieces, delivery type and total; it opens the confirmation again.'],
     [[332, 490, 1044, 610], 'Saved pieces', 'Saved pieces', 'Every heart from the shop, as the same product cards.'],

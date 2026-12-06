@@ -150,7 +150,7 @@
       col("SHOP", [["Furniture", "furniture.html"], ["Lighting", "furniture.html?c=Lighting"], ["Objects", "furniture.html?c=Objects"], ["Kitchen", "furniture.html?c=kitchen"], ["Vintage", "furniture.html?c=Vintage"]]) +
       col("PLAN", [["Room planner", "planner.html"], ["Delivery", "visit.html#delivery"], ["Pickup", "visit.html#delivery"], ["Returns", "visit.html#delivery"]]) +
       col("FOLLOW", [["Instagram", "#"], ["Journal", "stories.html#journal"], ["Newsletter", "#newsletter"]]) +
-      '</div></div><div class="footer-bottom caption"><span>© 2026  ·  CLASS PROJECT, UI/UX FUNDAMENTALS</span><span>PHOTOS  LICHEN NYC</span></div></div></footer>';
+      '</div></div><div class="footer-bottom caption"><span>© 2026  STILLE, RIDGEWOOD NY</span><span>PHOTOS  LICHEN NYC</span></div></div></footer>';
   }
   function newsletter() {
     return '<section class="newsletter" id="newsletter"><div class="newsletter-inner"><div class="newsletter-text"><h2 class="display-s">Letters from the shop floor.</h2>' +
@@ -165,7 +165,7 @@
     '<div class="drawer-backdrop" hidden></div><aside class="drawer" hidden aria-label="Bag" role="dialog" aria-modal="true"><div class="drawer-head"><h2 class="headline-s">Bag</h2>' +
     '<button class="icon-btn" type="button" aria-label="Close bag" data-close-bag>' + icon("close") + '</button></div><div class="drawer-list"></div>' +
     '<div class="drawer-foot"><div class="room-total title-s"><span>Total</span><span data-bag-total>$0</span></div>' +
-    '<button class="btn btn-primary btn-block" type="button" data-checkout>Check out</button><a class="btn btn-secondary btn-block" href="bag.html">View bag</a><p class="body-s muted">Class project demo. No payment is taken.</p></div></aside><div class="toast" role="status" aria-live="polite"></div>');
+    '<button class="btn btn-primary btn-block" type="button" data-checkout>Check out</button><a class="btn btn-secondary btn-block" href="bag.html">View bag</a></div></aside><div class="toast" role="status" aria-live="polite"></div>');
 
   /* mobile menu */
   var mb = $(".menu-btn"), mm = $("#mobile-menu");
