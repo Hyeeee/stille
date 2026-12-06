@@ -110,10 +110,9 @@
       ["Lighting", "Vintage", "Candle", "Side table"].map(function (q) { return '<button class="chip" type="button" data-search-q="' + q + '">' + q + "</button>"; }).join("") + "</div></div></div>";
   }
   function accountMenu() {
-    return '<div class="dd-panel pop pop-right account-pop" id="dd-account" role="dialog" aria-label="Account"><div data-account-head></div>' +
-      ''+
-      '<div class="account-saved" data-account-saved></div>' +
-      '<a class="account-row body-m" href="visit.html#delivery">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
+    return '<div class="dd-panel pop pop-right account-pop" id="dd-account" role="dialog" aria-label="Account"><div class="account-head" data-account-head></div>' +
+      '<div class="account-sec" data-account-saved></div>' +
+      '<div class="account-sec account-links" data-account-links></div></div>';
   }
   function nav() {
     var links = [["furniture.html", "Shop", "shop"], ["planner.html", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["visit.html", "Visit", "visit"]];
@@ -245,17 +244,19 @@
   /* account: guest state, saved pieces come from the hearts on product cards */
   function renderAccount() {
     var head = $("[data-account-head]"), acct = store.get("account", null);
+    function row(href, ic, label, count) { return '<a class="account-row body-m" href="' + href + '">' + icon(ic, "sm") + '<span>' + label + "</span>" + (count == null ? "" : '<span class="label-m muted">' + count + "</span>") + "</a>"; }
     if (head) head.innerHTML = acct
-      ? '<div><p class="title-m">Hi, ' + esc(acct.name.split(" ")[0]) + '</p><p class="body-s muted">' + esc(acct.email) + '</p></div>' +
-        '<div class="account-actions"><a class="btn btn-primary btn-sm" href="account.html">My account</a><button class="btn btn-secondary btn-sm" type="button" data-sign-out>Sign out</button></div>' +
-        '<a class="account-row body-m" href="account.html#orders">' + icon("bag", "sm") + 'Orders<span class="label-m muted">' + store.get("orders", []).length + "</span></a>"
-      : '<div><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
+      ? '<div class="account-hello"><p class="title-m">Hi, ' + esc(acct.name.split(" ")[0]) + '</p><p class="body-s muted">' + esc(acct.email) + '</p></div>' +
+        '<div class="account-actions"><a class="btn btn-primary btn-sm" href="account.html">My account</a><button class="btn btn-secondary btn-sm" type="button" data-sign-out>Sign out</button></div>'
+      : '<div class="account-hello"><p class="title-m">Welcome</p><p class="body-s muted">Sign in to see saved pieces and orders.</p></div>' +
         '<div class="account-actions"><a class="btn btn-primary btn-sm" href="account.html#signin">Sign in</a><a class="btn btn-secondary btn-sm" href="account.html#create">Create account</a></div>';
+    var links = $("[data-account-links]");
+    if (links) links.innerHTML = (acct ? row("account.html#orders", "bag", "Orders", store.get("orders", []).length) : "") + row("visit.html#delivery", "arrow", "Delivery and returns");
     var box = $("[data-account-saved]"); if (!box) return;
     var ids = store.get("saved", []).filter(function (id) { return byId[id]; });
-    box.innerHTML = '<p class="account-row body-m">' + icon("heart", "sm") + 'Saved pieces<span class="label-m muted">' + ids.length + "</span></p>" +
+    box.innerHTML = row(acct ? "account.html#saved" : "account.html#signin", "heart", "Saved pieces", ids.length) +
       (ids.length ? '<div class="saved-thumbs">' + ids.slice(0, 4).map(function (id) { var p = byId[id]; return '<a href="' + (p.page || "product.html?item=" + id) + '" title="' + esc(p.name) + '">' + photo(id, p.name) + "</a>"; }).join("") + "</div>"
-        : '<p class="body-s muted">Tap the heart on any piece to save it here.</p>');
+        : '<p class="account-hint body-s muted">Pieces you heart show up here.</p>');
   }
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-sign-out]")) { store.set("account", null); toast("Signed out"); if (page === "account") location.reload(); else renderAccount(); }

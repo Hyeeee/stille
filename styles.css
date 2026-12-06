@@ -166,13 +166,18 @@ ul { list-style: none; }
 .search-hit .body-m { flex: 1; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
 
-.account-pop { width: 280px; min-width: 0; padding: 16px; gap: 12px; }
-.account-actions { display: flex; gap: 8px; }
-.account-actions .btn { flex: 1; justify-content: center; }
-.account-saved { border-top: 1px solid var(--color-border-subtle); padding-top: 4px; display: flex; flex-direction: column; gap: 6px; }
-.account-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
-.account-row .icon.sm { width: 18px; height: 18px; }
-.account-row .label-m { margin-left: auto; }
+.account-pop { width: 320px; min-width: 0; padding: 0; gap: 0; }
+.account-head { display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-2xl) var(--space-2xl) var(--space-xl); }
+.account-hello { display: flex; flex-direction: column; gap: var(--space-xs); }
+.account-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-sm); }
+.account-actions .btn { justify-content: center; padding-top: 10px; padding-bottom: 10px; }
+.account-sec { border-top: 1px solid var(--color-border-subtle); padding: var(--space-sm) var(--space-2xl); display: flex; flex-direction: column; }
+.account-sec[data-account-saved] { padding-bottom: var(--space-lg); }
+.account-row { display: flex; align-items: center; gap: var(--space-md); min-height: 44px; }
+.account-row .icon.sm { width: 18px; height: 18px; flex: none; }
+.account-row .label-m { margin-left: auto; font-size: 14px; line-height: 1; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; }
+.account-hint { padding-left: 30px; margin-top: -6px; }
+.account-sec .saved-thumbs { margin-top: var(--space-xs); }
 a.account-row:hover { text-decoration: underline; text-underline-offset: 3px; }
 .saved-thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 6px; }
 .saved-thumbs .photo { aspect-ratio: 4 / 5; border-radius: 2px; }
