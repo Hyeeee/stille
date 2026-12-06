@@ -87,9 +87,9 @@
   var page = document.body.getAttribute("data-page");
   /* menu content, shared by the desktop dropdowns and the mobile menu */
   var MENU = {
-    furniture: [["All furniture", "furniture.html"], ["Seating", "furniture.html?f=Seating"], ["Tables", "furniture.html?f=Tables"], ["Storage", "furniture.html?f=Storage"], ["Lighting", "furniture.html?f=Lighting"]],
-    rooms: [["Living room", "furniture.html"], ["Kitchen", "furniture.html"], ["Workspace", "furniture.html"], ["Bath and entry", "furniture.html"]],
-    edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?f=Vintage"], ["Under $500", "furniture.html?f=" + encodeURIComponent("Under $500")], ["Small objects", "index.html#objects"], ["The gift shop", "furniture.html"]],
+    furniture: [["All furniture", "furniture.html"], ["Seating", "furniture.html?c=Seating"], ["Tables", "furniture.html?c=Tables"], ["Storage", "furniture.html?c=Storage"], ["Lighting", "furniture.html?c=Lighting"]],
+    rooms: [["Living room", "furniture.html?c=living"], ["Kitchen", "furniture.html?c=kitchen"], ["Workspace", "furniture.html?c=workspace"], ["Bath and entry", "furniture.html?c=bath"]],
+    edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?c=Vintage"], ["Under $500", "furniture.html?c=Under500"], ["Small objects", "furniture.html?c=Objects"], ["The gift shop", "furniture.html?c=Gifts"]],
   };
   function linkList(items) { return items.map(function (x) { return '<a class="dd-link body-m" href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(""); }
   function megaMenu() {
@@ -98,7 +98,7 @@
     return '<div class="dd-panel mega" id="dd-shop" role="region" aria-label="Shop"><div class="mega-body">' +
       col("FURNITURE", MENU.furniture) + col("BY ROOM", MENU.rooms) + col("EDITS", MENU.edits) + '<span class="mega-spacer"></span>' +
       tile("index.html#new-title", "cat-cover-1", "New this week", "Pieces in the shop this Thursday") +
-      tile("furniture.html?f=Storage", "editorial-steel", "The office steel edit", "Cabinets and sideboards, 1980s and 90s") +
+      tile("furniture.html?c=Storage", "editorial-steel", "The office steel edit", "Cabinets and sideboards, 1980s and 90s") +
       '</div><div class="mega-foot"><span class="body-s muted">Visit the shop  ·  564 Woodward Ave, Ridgewood  ·  Thursday to Sunday, 12 to 7</span>' +
       '<a class="label-m" href="furniture.html">Shop everything ' + icon("arrow", "sm") + "</a></div></div>";
   }
@@ -117,9 +117,9 @@
       '<a class="account-row body-m" href="#visit">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
   }
   function nav() {
-    var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html", "The gift shop", "gift"]];
+    var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html?c=Gifts", "The gift shop", "gift"]];
     var l = links.map(function (x) {
-      var cur = (page === "category" && x[2] === "shop") || (page === "stories" && x[2] === "stories") ? ' aria-current="page"' : "";
+      var cur = (page === "category" && x[2] === "shop" && !/c=Gifts/.test(location.search)) || (page === "category" && x[2] === "gift" && /c=Gifts/.test(location.search)) || (page === "stories" && x[2] === "stories") ? ' aria-current="page"' : "";
       if (x[2] === "shop") {
         return '<div class="dd" data-dd="shop"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-shop"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button></div>";
       }
@@ -149,7 +149,7 @@
       '<p class="body-m addr">564 Woodward Ave, Ridgewood, Queens NY 11385<br>Thursday to Sunday, 12 to 7</p><div class="social">' +
       ["instagram", "facebook", "youtube", "mail"].map(function (s) { return '<a href="#" aria-label="' + s + '">' + icon(s) + "</a>"; }).join("") + "</div></div>" +
       '<div class="footer-cols">' +
-      col("SHOP", [["Furniture", "furniture.html"], ["Lighting", "furniture.html?f=Lighting"], ["Objects", "index.html#objects"], ["Kitchen", "#"], ["Vintage", "furniture.html?f=Vintage"]]) +
+      col("SHOP", [["Furniture", "furniture.html"], ["Lighting", "furniture.html?c=Lighting"], ["Objects", "furniture.html?c=Objects"], ["Kitchen", "furniture.html?c=kitchen"], ["Vintage", "furniture.html?c=Vintage"]]) +
       col("PLAN", [["Room planner", "index.html#planner"], ["Delivery", "#"], ["Pickup", "#"], ["Returns", "#"]]) +
       col("FOLLOW", [["Instagram", "#"], ["Journal", "stories.html#journal"], ["Newsletter", "#newsletter"]]) +
       '</div></div><div class="footer-bottom caption"><span>© 2026  ·  CLASS PROJECT, UI/UX FUNDAMENTALS</span><span>PHOTOS  LICHEN NYC</span></div></div></footer>';
