@@ -90,7 +90,6 @@
     furniture: [["All furniture", "furniture.html"], ["Seating", "furniture.html?f=Seating"], ["Tables", "furniture.html?f=Tables"], ["Storage", "furniture.html?f=Storage"], ["Lighting", "furniture.html?f=Lighting"]],
     rooms: [["Living room", "furniture.html"], ["Kitchen", "furniture.html"], ["Workspace", "furniture.html"], ["Bath and entry", "furniture.html"]],
     edits: [["New this week", "index.html#new-title"], ["Vintage", "furniture.html?f=Vintage"], ["Under $500", "furniture.html?f=" + encodeURIComponent("Under $500")], ["Small objects", "index.html#objects"], ["The gift shop", "furniture.html"]],
-    stories: [["The story", "index.html#story", "Why we only sell what we would keep"], ["Journal", "index.html#journal", "Notes from the shop floor"]]
   };
   function linkList(items) { return items.map(function (x) { return '<a class="dd-link body-m" href="' + x[1] + '">' + esc(x[0]) + "</a>"; }).join(""); }
   function megaMenu() {
@@ -102,11 +101,6 @@
       tile("furniture.html?f=Storage", "editorial-steel", "The office steel edit", "Cabinets and sideboards, 1980s and 90s") +
       '</div><div class="mega-foot"><span class="body-s muted">Visit the shop  ·  564 Woodward Ave, Ridgewood  ·  Thursday to Sunday, 12 to 7</span>' +
       '<a class="label-m" href="furniture.html">Shop everything ' + icon("arrow", "sm") + "</a></div></div>";
-  }
-  function storiesMenu() {
-    return '<div class="dd-panel pop" id="dd-stories" role="region" aria-label="Stories">' + MENU.stories.map(function (x) {
-      return '<a class="dd-item" href="' + x[1] + '"><span class="title-s">' + x[0] + '</span><span class="body-s muted">' + x[2] + "</span></a>";
-    }).join("") + "</div>";
   }
   function searchMenu() {
     return '<div class="dd-panel pop pop-right search-pop" id="dd-search" role="dialog" aria-label="Search">' +
@@ -123,12 +117,11 @@
       '<a class="account-row body-m" href="#visit">' + icon("arrow", "sm") + "Delivery and returns</a></div>";
   }
   function nav() {
-    var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["index.html#story", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html", "The gift shop", "gift"]];
+    var links = [["furniture.html", "Shop", "shop"], ["index.html#planner", "Room planner", "planner"], ["stories.html", "Stories", "stories"], ["#visit", "Visit", "visit"], ["furniture.html", "The gift shop", "gift"]];
     var l = links.map(function (x) {
-      var cur = page === "category" && x[2] === "shop" ? ' aria-current="page"' : "";
-      if (x[2] === "shop" || x[2] === "stories") {
-        return '<div class="dd" data-dd="' + x[2] + '"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-' + x[2] + '"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button>" +
-          (x[2] === "stories" ? storiesMenu() : "") + "</div>";
+      var cur = (page === "category" && x[2] === "shop") || (page === "stories" && x[2] === "stories") ? ' aria-current="page"' : "";
+      if (x[2] === "shop") {
+        return '<div class="dd" data-dd="shop"><button class="dd-trigger" type="button" aria-expanded="false" aria-controls="dd-shop"' + cur + ">" + x[1] + icon("chevron", "sm") + "</button></div>";
       }
       return '<a href="' + x[0] + '"' + cur + ">" + x[1] + "</a>";
     }).join("");
@@ -158,7 +151,7 @@
       '<div class="footer-cols">' +
       col("SHOP", [["Furniture", "furniture.html"], ["Lighting", "furniture.html?f=Lighting"], ["Objects", "index.html#objects"], ["Kitchen", "#"], ["Vintage", "furniture.html?f=Vintage"]]) +
       col("PLAN", [["Room planner", "index.html#planner"], ["Delivery", "#"], ["Pickup", "#"], ["Returns", "#"]]) +
-      col("FOLLOW", [["Instagram", "#"], ["Journal", "index.html#journal"], ["Newsletter", "#newsletter"]]) +
+      col("FOLLOW", [["Instagram", "#"], ["Journal", "stories.html#journal"], ["Newsletter", "#newsletter"]]) +
       '</div></div><div class="footer-bottom caption"><span>© 2026  ·  CLASS PROJECT, UI/UX FUNDAMENTALS</span><span>PHOTOS  LICHEN NYC</span></div></div></footer>';
   }
   function newsletter() {
@@ -217,7 +210,7 @@
       if (openDd === dd && hoverOpened) { hoverOpened = false; return; }
       openDd === dd ? closeDd() : openMenu(dd);
     });
-    if (name === "shop" || name === "stories") {
+    if (name === "shop") {
       /* hover opens the editorial menus on desktop; a short delay stops it flickering when the pointer passes over */
       [dd, panel].forEach(function (el) {
         el.addEventListener("pointerenter", function (e) { if (e.pointerType !== "mouse" || !canHover.matches) return; clearTimeout(hoverTimer); hoverTimer = setTimeout(function () { if (openDd !== dd) { openMenu(dd); hoverOpened = true; } }, openDd ? 0 : 120); });

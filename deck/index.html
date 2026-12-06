@@ -244,7 +244,7 @@ body.back{--dir:-1}
 <div class="wrap">
 <div class="board" id="board" data-in>
 <div style="grid-column:1/3"><p class="lb">Button</p>
-<div class="btns"><span class="btn p" id="bP"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop the issue</span><span class="btn s" id="bS"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open room planner</span><span class="btn x">Disabled</span></div></div>
+<div class="btns"><span class="btn p" id="bP"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop new arrivals</span><span class="btn s" id="bS"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open room planner</span><span class="btn x">Disabled</span></div></div>
 <div class="field"><p class="lb">Text field</p><label>Email</label><div class="in" id="fIn"><span id="fTx"><span class="ph">name@email.com</span></span><span><svg class="ico e" viewBox="0 0 24 24" fill="none" stroke="#D70015" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><svg class="ico k" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2.2" style="margin-left:-22px"><path d="M5 12l5 5 9-10"/></svg></span></div><p class="help" id="fHelp">We only send new drops, once a week</p></div>
 <div><p class="lb">Filter chip</p><div class="chips" id="chips"><span class="chip on"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>All</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Seating</span><span class="chip" id="cT"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Tables</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Storage</span></div></div>
 <div><p class="lb">Badge</p><div class="badges"><span class="badge" style="background:var(--ink);color:#fff">Vintage</span><span class="badge" style="background:var(--ink);color:#fff">New</span><span class="badge" style="background:var(--line2)">One of one</span></div></div>
@@ -280,7 +280,7 @@ body.back{--dir:-1}
 <div class="toc" data-in><ul id="homeToc">
 <li><span class="mono">—</span>Cover</li><li><span class="mono">01</span>New this week</li><li><span class="mono">02</span>The story</li><li><span class="mono">03</span>Room planner</li><li><span class="mono">04</span>Shop by room</li><li><span class="mono">05</span>Small objects</li><li><span class="mono">06</span>Journal</li><li><span class="mono">—</span>Newsletter, footer</li></ul></div>
 </div>
-<aside>The home page reads like a magazine issue, and you can watch it scroll here. Sections are numbered from 01 to 06 with a rule above each heading, so a long page has a clear structure, and the list on the right follows along. On the cover there is exactly one Primary button, Shop the issue, so the main path is obvious. Product cards follow one pattern everywhere: photo in a 4 by 5 frame, then name, maker and price.</aside>
+<aside>The home page reads like a magazine issue, and you can watch it scroll here. Sections are numbered from 01 to 06 with a rule above each heading, so a long page has a clear structure, and the list on the right follows along. On the cover there is exactly one Primary button, Shop new arrivals, so the main path is obvious. Product cards follow one pattern everywhere: photo in a 4 by 5 frame, then name, maker and price.</aside>
 </section>
 
 <!-- detail slides: a screen on the left, its parts explained one press at a time -->
@@ -523,7 +523,7 @@ const DET = {
   homeCover: { natW: 1440, natH: 6930, intro: ['The first screen', 'A magazine cover: the promise on the left, a lived-in room on the right.'], steps: [
     [[0, 0, 1440, 64], 'Nav bar', 'Nav bar', 'Logo, five links (Shop, Room planner, Stories, Visit, The gift shop), then search, account and bag as icon buttons.'],
     [[64, 128, 504, 352], 'Display Large', 'Headline', 'The largest style in the system, 96 px. The whole idea of the shop in one line.'],
-    [[64, 856, 504, 172], 'Primary + Secondary', 'Intro and two actions', 'One short paragraph, then one Primary button, “Shop the issue”, and one Secondary, “Open room planner”.'],
+    [[64, 856, 504, 172], 'Primary + Secondary', 'Intro and two actions', 'One short paragraph, then one Primary button, “Shop new arrivals”, and one Secondary, “Open room planner”.'],
     [[616, 128, 760, 900], 'Photo', 'Cover photo', 'Pieces are shot where they live, not on white, so you can judge them in a real room.']] },
   homeNew: { natW: 1440, natH: 6930, intro: ['01 · New this week', 'Four new pieces, shown with the product card every grid in the shop reuses.'], steps: [
     [[64, 1108, 1312, 64], 'Section head', 'Section head', 'Number, title, a hairline rule and “See all 24”. Every section opens the same way.'],
