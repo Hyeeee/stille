@@ -14,8 +14,8 @@
    PICTURE the screens themselves: scrolling browser and phone frames, live components, a planner you can drag
    COLOUR  white #FFFFFF, ink #1D1D1F and Apple grays only; monotone
    TYPE    Jost only, one family for the whole deck
-   LAYOUT  fixed 1920x1080 stage scaled to fit; 120px margins; segmented progress on top */
-:root{--paper:#FFFFFF;--sub:#F1F1EF;--ink:#1D1D1F;--ink2:#48484A;--mute:#6E6E73;--mute2:#86868B;--line:#D2D2D7;--line2:#E5E5EA;--g:#1D1D1F;--g50:#F5F5F7;--g3:#AEAEB2;--r:#D70015;--r50:#FDECEC;--ease:cubic-bezier(.2,.75,.2,1);--swoop:cubic-bezier(.7,0,.2,1)}
+   LAYOUT  1920x1080 design px, stretched to fill the window; 96px content padding all round; progress 28px from the edges */
+:root{--p:96px;--paper:#FFFFFF;--sub:#F1F1EF;--ink:#1D1D1F;--ink2:#48484A;--mute:#6E6E73;--mute2:#86868B;--line:#D2D2D7;--line2:#E5E5EA;--g:#1D1D1F;--g50:#F5F5F7;--g3:#AEAEB2;--r:#D70015;--r50:#FDECEC;--ease:cubic-bezier(.2,.75,.2,1);--swoop:cubic-bezier(.7,0,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--paper);color:var(--ink);font-family:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
 body{transition:background .9s var(--swoop)}
@@ -43,24 +43,28 @@ x-w{display:inline-block;white-space:pre}
 
 <style>
 /* chrome: progress, counter, footer */
-.progress{position:absolute;z-index:30;left:120px;right:120px;top:40px;display:flex;gap:12px;transition:opacity .6s var(--ease)}
+.progress{position:absolute;z-index:30;left:28px;right:28px;top:28px;display:flex;gap:12px;transition:opacity .6s var(--ease)}
 .seg{flex:1;display:flex;flex-direction:column-reverse;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--mute2)}
 .seg i{display:block;height:3px;border-radius:9px;background:rgba(29,29,31,.1);overflow:hidden}
 .seg b{display:block;height:100%;width:0;background:var(--ink);transition:width .6s var(--ease)}
-.seg span{font-size:17px;font-weight:500;letter-spacing:-.01em;transition:color .4s}
+.seg span{font-size:15px;font-weight:500;letter-spacing:-.01em;transition:color .4s}
 .seg.now span{color:var(--ink)}
 .night .seg i{background:rgba(245,245,247,.16)}.night .seg b{background:#F5F5F7}.night .seg.now span{color:#F5F5F7}
 .on-cover .progress,.on-end .progress{opacity:0;pointer-events:none}
-.foot{position:absolute;z-index:30;left:120px;right:120px;bottom:44px;display:flex;justify-content:space-between;color:var(--mute2);font-family:'Jost',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;transition:color .6s}
+.foot{position:absolute;z-index:30;left:var(--p);right:var(--p);bottom:44px;display:flex;justify-content:space-between;color:var(--mute2);font-family:'Jost',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none;transition:color .6s}
 .night .foot{color:#86868B}
 .hint{position:absolute;z-index:30;right:120px;top:40px;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute2);opacity:0;transition:opacity .6s}
 .on-cover .hint{opacity:1}
-.notes{position:absolute;z-index:40;left:120px;right:120px;bottom:90px;background:rgba(29,29,31,.94);color:#F5F5F7;font-size:24px;line-height:1.5;padding:28px 36px;border-radius:6px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s var(--ease)}
+.notes{position:absolute;z-index:40;left:var(--p);right:var(--p);bottom:90px;background:rgba(29,29,31,.94);color:#F5F5F7;font-size:24px;line-height:1.5;padding:28px 36px;border-radius:6px;transform:translateY(20px);opacity:0;pointer-events:none;transition:.35s var(--ease)}
 .notes.on{opacity:1;transform:none}
 .notes b{display:block;font-family:'Jost',sans-serif;font-weight:400;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#AEAEB2;margin-bottom:8px}
 
 /* slides and motion */
-.slide{position:absolute;inset:0;padding:150px 120px 110px;opacity:0;pointer-events:none}
+/* content slides: title on top, then a body that keeps the same padding on all four sides */
+.slide.body-sl{display:flex;flex-direction:column}
+.slide.body-sl>.title{margin-top:0!important;flex:none}
+.slide.body-sl>.title+*{margin-top:var(--p)!important;flex:1;min-height:0}
+.slide{position:absolute;inset:0;padding:var(--p);opacity:0;pointer-events:none}
 .slide.open{opacity:1;pointer-events:auto;transition:opacity .35s ease .28s}
 .slide.leaving{opacity:0;transition:opacity .3s ease}
 .slide aside{display:none}
@@ -93,13 +97,13 @@ body.back{--dir:-1}
 
 <!-- 1 cover -->
 <style>
-.cover{padding:120px}
+.cover{padding:var(--p)}
 .cover .logo{font-size:44px;font-weight:500;letter-spacing:-.04em}
-.cover h1{position:absolute;left:120px;top:250px;width:820px;font-size:124px;line-height:.94;font-weight:500;letter-spacing:-.05em}
-.cover .sub{position:absolute;left:120px;top:770px;width:720px}
-.cover .meta{position:absolute;left:120px;bottom:117px;display:flex;gap:72px}
+.cover h1{position:absolute;left:var(--p);top:250px;width:820px;font-size:124px;line-height:.94;font-weight:500;letter-spacing:-.05em}
+.cover .sub{position:absolute;left:var(--p);top:770px;width:720px}
+.cover .meta{position:absolute;left:var(--p);bottom:var(--p);display:flex;gap:72px}
 .cover .meta p{font-size:22px;color:var(--ink)}.cover .meta p span{display:block;font-family:'Jost',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute2);margin-bottom:6px}
-.cover .ph{position:absolute;right:120px;top:120px;width:712px;height:843px;overflow:hidden;border-radius:4px;background:var(--line2)}
+.cover .ph{position:absolute;right:var(--p);top:var(--p);bottom:var(--p);width:720px;overflow:hidden;border-radius:4px;background:var(--line2)}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
 .cover .ph figcaption{position:absolute;left:20px;bottom:18px;color:#fff;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
@@ -122,7 +126,7 @@ body.back{--dir:-1}
 .toc2 li span{text-align:left}
 .toc2 li:hover b{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:2px}
 </style>
-<section class="slide toc2" data-part="0">
+<section class="slide toc2 body-sl" data-part="0">
 <h2 class="title words" style="margin-top:22px">Contents</h2>
 <ol>
 <li data-in data-jump="3"><span>01</span><b>Design system</b><em>Color, type, components</em></li>
@@ -159,7 +163,7 @@ body.back{--dir:-1}
 .demo p{font-size:18px;color:var(--t2);transition:color .8s}
 .demo .b{margin-top:18px;height:48px;border-radius:4px;background:var(--btn);color:var(--on);display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:500;transition:background .8s,color .8s}
 </style>
-<section class="slide color" data-part="1" data-fx="color">
+<section class="slide color body-sl" data-part="1" data-fx="color">
 <h2 class="title words" style="margin-top:22px">Two layers of color: raw values, then roles.</h2>
 <div class="cwrap">
 <div>
@@ -187,7 +191,7 @@ body.back{--dir:-1}
 @keyframes blink{50%{opacity:0}}
 .type .side{flex:1;display:flex;flex-direction:column;gap:36px}
 </style>
-<section class="slide type" data-part="1" data-fx="type">
+<section class="slide type body-sl" data-part="1" data-fx="type">
 <h2 class="title words" style="margin-top:22px">One family, a clear scale, a 4-point grid.</h2>
 <div class="wrap">
 <div class="spec">
@@ -209,7 +213,7 @@ body.back{--dir:-1}
 <!-- 5 components -->
 <style>
 .comp .wrap{display:flex;gap:72px;margin-top:48px}
-.board{position:relative;flex:0 0 1100px;height:700px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line2);padding:48px 56px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:44px 56px}
+.board{position:relative;flex:0 0 1100px;height:100%;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line2);padding:48px 56px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:44px 56px}
 .board .lb{font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--mute);margin-bottom:14px}
 .btns{display:flex;gap:14px;flex-wrap:wrap}
 .btn{height:52px;padding:0 26px;border-radius:4px;display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:500;transition:background .25s,transform .12s,box-shadow .25s,color .25s}
@@ -240,7 +244,7 @@ body.back{--dir:-1}
 .card h4{margin:0;font-size:22px;font-weight:500}.card p{font-size:17px;color:var(--mute)}
 .comp .side{flex:1;display:flex;flex-direction:column;gap:32px}
 </style>
-<section class="slide comp" data-part="1" data-fx="comp">
+<section class="slide comp body-sl" data-part="1" data-fx="comp">
 <h2 class="title words" style="margin-top:22px">12 components, every state drawn.</h2>
 <div class="wrap">
 <div class="board" id="board" data-in>
@@ -263,7 +267,7 @@ body.back{--dir:-1}
 
 <!-- live demo: the real site on the left, talking points on the right; each press moves to the next point -->
 <style>
-.lv{display:flex;gap:72px;padding:110px 120px 64px}
+.lv{display:flex;gap:72px;padding:var(--p)}
 .lv .browser{flex:1;display:flex;flex-direction:column}
 .lv:not(.lvm) .side{flex:0 0 520px}
 .lv .browser iframe{flex:1;width:100%;border:0;display:block;background:#fff}
@@ -276,7 +280,8 @@ body.back{--dir:-1}
 .lv .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
 .lv .side .title{font-size:60px}
 .lv ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
-.lv li{padding:16px 0;cursor:pointer;opacity:.32;transition:opacity .5s var(--ease)}
+.lv li{padding:20px 0 22px;border-top:1px solid var(--line);cursor:pointer;opacity:.32;transition:opacity .5s var(--ease)}
+.lv li:last-child{border-bottom:1px solid var(--line)}
 .lv li h3{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
 .lv li p{font-size:23px;line-height:1.4;color:var(--mute);max-height:0;overflow:hidden;opacity:0;transition:max-height .6s var(--ease),opacity .5s var(--ease),margin .6s var(--ease)}
 .lv li.on{opacity:1}
@@ -301,10 +306,10 @@ body.back{--dir:-1}
 
 <!-- what I learned -->
 <style>
-.learn .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px 96px;margin-top:80px}
+.learn .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px 96px;align-content:start}
 .learn .pt h3{font-size:36px}.learn .pt p{font-size:27px}
 </style>
-<section class="slide learn" data-part="3">
+<section class="slide learn body-sl" data-part="3">
 <h2 class="title words" style="margin-top:22px">Four things I’d keep doing.</h2>
 <div class="grid">
 <div class="pt" data-in><h3>Build the system before the screens</h3><p>Screens were assembled, not redrawn.</p></div>
@@ -317,13 +322,13 @@ body.back{--dir:-1}
 
 <!-- thanks -->
 <style>
-.end h2{position:absolute;left:120px;top:360px;font-size:200px;line-height:.92;font-weight:500;letter-spacing:-.05em}
-.end .links{position:absolute;left:120px;top:660px;width:1000px;display:flex;flex-direction:column;gap:20px}
+.end h2{position:absolute;left:var(--p);top:360px;font-size:200px;line-height:.92;font-weight:500;letter-spacing:-.05em}
+.end .links{position:absolute;left:var(--p);top:680px;width:1000px;display:flex;flex-direction:column;gap:20px}
 .end .links a{display:flex;gap:32px;align-items:baseline;color:var(--ink);text-decoration:none;font-size:36px;letter-spacing:-.02em}
 .end .links a span{width:120px;font-size:24px;color:var(--mute2)}
 .end .links a:hover{text-decoration:underline;text-underline-offset:6px}
-.end .logo{position:absolute;left:120px;top:120px;font-size:44px;font-weight:500;letter-spacing:-.04em}
-.end .ph{position:absolute;right:120px;top:120px;width:560px;height:840px;border-radius:4px;overflow:hidden}
+.end .logo{position:absolute;left:var(--p);top:var(--p);font-size:44px;font-weight:500;letter-spacing:-.04em}
+.end .ph{position:absolute;right:var(--p);top:var(--p);bottom:var(--p);width:600px;border-radius:4px;overflow:hidden}
 .end .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .end.open .ph img{transform:none}
 </style>
