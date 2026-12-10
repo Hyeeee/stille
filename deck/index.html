@@ -166,7 +166,6 @@ body.back{--dir:-1}
 .demo p{font-size:18px;color:var(--t2);transition:color .8s}
 .demo .b{margin-top:18px;height:52px;border-radius:4px;background:#1D1D1F;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:500;transition:background .45s var(--ease),transform .15s}
 .demo .b.prs{transform:scale(.97);background:#48484A}
-.demo .b.ok{background:#00823C}
 .demo .b.ok::before{content:"";width:16px;height:9px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-3px) rotate(-45deg)}
 .demo .msg{display:flex;align-items:flex-start;gap:10px;margin-top:14px;min-height:52px;padding:13px 14px;border-radius:4px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .demo .msg i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
@@ -189,7 +188,7 @@ body.back{--dir:-1}
 <div class="msg" id="dMsg"><i></i><span></span></div>
 </div>
 </div>
-<aside>I set up the system the way Material and Apple layer theirs. Primitives are just values: the gray ramp is the main palette, and green and red exist only for success and error states. Below them is the semantic layer. Each token describes a job, like secondary text or a danger background, and every component uses only these roles. The card on the right shows the two states: adding to the bag turns the button and message green, and trying to add a one-of-one piece twice shows the red error.</aside>
+<aside>I set up the system the way Material and Apple layer theirs. Primitives are just values: the gray ramp is the main palette, and green and red exist only for success and error states. Below them is the semantic layer. Each token describes a job, like secondary text or a danger background, and every component uses only these roles. The card on the right shows the two states: adding to the bag shows a green message under the button, which stays black, and trying to add a one-of-one piece twice shows the red error.</aside>
 </section>
 
 <!-- 4 type -->
