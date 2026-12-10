@@ -125,11 +125,11 @@
     }).join("");
     var mobileLinks = links.map(function (x) {
       if (x[2] === "shop") {
-        return '<button class="m-toggle" type="button" aria-expanded="false" aria-controls="m-shop">Shop<span class="line"></span>' + icon("chevron") + "</button>" +
+        return '<button class="m-toggle" type="button" aria-expanded="false" aria-controls="m-shop">Shop' + icon("chevron") + "</button>" +
           '<div class="m-sub" id="m-shop" hidden><div><p class="caption muted">FURNITURE</p>' + linkList(MENU.furniture) + '</div><div><p class="caption muted">BY ROOM</p>' + linkList(MENU.rooms) +
           '</div><div><p class="caption muted">EDITS</p>' + linkList(MENU.edits) + "</div></div>";
       }
-      return '<a href="' + x[0] + '">' + x[1] + '<span class="line"></span>' + icon("arrow") + "</a>";
+      return '<a href="' + x[0] + '">' + x[1] + "</a>";
     }).join("");
     return '<header class="nav"><div class="nav-inner"><a class="brand" href="index.html">stille</a><nav class="nav-links body-m" aria-label="Main">' + l + "</nav>" +
       '<div class="nav-utility"><div class="dd" data-dd="search"><button class="icon-btn hide-mobile dd-trigger" type="button" aria-label="Search" aria-expanded="false" aria-controls="dd-search">' + icon("search") + "</button>" + searchMenu() + "</div>" +
