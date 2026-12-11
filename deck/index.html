@@ -99,20 +99,31 @@ body.back{--dir:-1}
 <style>
 .cover{padding:var(--p)}
 .cover .logo{font-size:44px;font-weight:500;letter-spacing:-.04em}
-.cover h1{position:absolute;left:var(--p);top:250px;width:820px;font-size:124px;line-height:.94;font-weight:500;letter-spacing:-.05em}
+.cover h1{position:absolute;left:var(--p);top:340px;width:820px;font-size:124px;line-height:.94;font-weight:500;letter-spacing:-.05em}
 .cover .sub{position:absolute;left:var(--p);top:770px;width:720px}
 .cover .meta{position:absolute;left:var(--p);bottom:var(--p);display:flex;gap:72px}
 .cover .meta p{font-size:22px;color:var(--ink)}.cover .meta p span{display:block;font-family:'Jost',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute2);margin-bottom:6px}
 .cover .ph{position:absolute;right:var(--p);top:var(--p);bottom:var(--p);width:720px;overflow:hidden;border-radius:4px;background:var(--line2)}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
+.cover .ph img{filter:brightness(.9) saturate(.9)}
+/* the real pages, set into the photo as a browser window and a phone */
+.cover .mk-web{position:absolute;right:250px;top:270px;width:700px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08),0 40px 90px -20px rgba(0,0,0,.35);opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease) .5s,transform 1.2s var(--ease) .5s}
+.cover .mk-web .bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#F5F5F7;border-bottom:1px solid var(--line2)}.cover .mk-web .bar i{width:9px;height:9px;border-radius:50%;background:#D2D2D7}.cover .mk-web .bar span{margin:0 auto;font-size:12px;color:var(--mute);background:#fff;border-radius:5px;padding:2px 30px}
+.cover .mk-web img{display:block;width:100%}
+.cover .mk-ph{position:absolute;right:140px;top:410px;width:232px;padding:9px;border-radius:40px;background:#1D1D1F;box-shadow:0 2px 6px rgba(0,0,0,.1),0 40px 80px -16px rgba(0,0,0,.45);opacity:0;transform:translateY(60px);transition:opacity .9s var(--ease) .85s,transform 1.3s var(--ease) .85s}
+.cover .mk-ph .scr{border-radius:31px;overflow:hidden;background:#fff;padding-top:30px}.cover .mk-ph img{display:block;width:100%}
+.cover .mk-ph .notch{position:absolute;left:50%;top:17px;width:64px;height:18px;margin-left:-32px;border-radius:10px;background:#1D1D1F;z-index:2}
+.cover.open .mk-web,.cover.open .mk-ph{opacity:1;transform:none}
 .cover .ph figcaption{position:absolute;left:20px;bottom:18px;color:#fff;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 </style>
 <section class="slide cover" data-part="0">
 <p class="logo" data-in>stille</p>
 <h1 class="words">Quiet objects for rooms that are lived in.</h1>
 <div class="meta" data-in><p>Marin Chung · UI/UX Fundamentals · December 2026</p></div>
-<figure class="ph" data-in style="margin:0"><img src="img/cover_photo.jpg" alt="A lived-in dining room with a paper pendant lamp, a wood table and colored steel cabinets"></figure>
+<figure class="ph" data-in style="margin:0"><img src="img/cover_photo.jpg" alt=""></figure>
+<div class="mk-web"><div class="bar"><i></i><i></i><i></i><span>stille.shop</span></div><img src="img/cover_desk.jpg" alt="The stille home page on desktop"></div>
+<div class="mk-ph"><div class="notch"></div><div class="scr"><img src="img/cover_phone.jpg" alt="The stille home page on a phone"></div></div>
 <aside>Hi, I’m Marin. My final is stille, a website for a small home goods shop in Ridgewood, Queens. It sells furniture, lighting and small objects, and most pieces are one of one. I’ll show the design system first, then the responsive screens, then explain my choices using what we learned this semester.</aside>
 </section>
 
