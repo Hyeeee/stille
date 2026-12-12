@@ -101,8 +101,8 @@ body.back{--dir:-1}
 .cover .logo{font-size:44px;font-weight:500;letter-spacing:-.04em}
 .cover h1{position:absolute;left:var(--p);top:340px;width:760px;font-size:124px;line-height:.94;font-weight:500;letter-spacing:-.05em}
 .cover .sub{position:absolute;left:var(--p);top:770px;width:720px}
-.cover .meta{position:absolute;left:var(--p);bottom:var(--p);display:flex;gap:72px}
-.cover .meta p{font-size:22px;color:var(--ink)}.cover .meta p span{display:block;font-family:'Jost',sans-serif;font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute2);margin-bottom:6px}
+.cover .meta{position:absolute;left:var(--p);bottom:var(--p);display:flex;gap:80px}
+.cover .meta p{font-size:26px;color:var(--ink);letter-spacing:-.01em}.cover .meta p span{display:block;font-size:16px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute2);margin-bottom:8px}
 .cover .ph{position:absolute;right:var(--p);top:var(--p);bottom:var(--p);width:720px;overflow:hidden;border-radius:4px;background:var(--line2)}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
@@ -125,7 +125,7 @@ body.back{--dir:-1}
 .cover .k .chs{display:flex;flex-wrap:wrap;gap:8px}.cover .k .ch{height:32px;padding:0 13px;border-radius:99px;box-shadow:inset 0 0 0 1px #D2D2D7;display:inline-flex;align-items:center;gap:5px;font-size:14px}.cover .k .ch.on{box-shadow:inset 0 0 0 1.5px #1D1D1F;background:#F5F5F7}
 .cover .k .ka{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:4px;background:#E6F4EA;color:#006B31;font-size:14px}.cover .k .ka i{width:8px;height:8px;border-radius:50%;background:#1FA05A;flex:none}
 .cover .k .lb{font-size:13px;font-weight:500;margin-bottom:6px}.cover .k .fi{height:42px;border-radius:4px;box-shadow:inset 0 0 0 2px #1D1D1F;display:flex;align-items:center;padding:0 12px;font-size:15px}
-.cover .k .row{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:6px 0}.cover .k .row em{font-style:normal;color:var(--mute)}
+.cover .k .krow{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:6px 0}.cover .k .krow em{font-style:normal;color:var(--mute)}
 .cover .k .tg2{width:38px;height:22px;border-radius:11px;background:#1D1D1F;position:relative}.cover .k .tg2::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
 .cover .k .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #1D1D1F;display:grid;place-items:center;margin-right:10px}.cover .k .rd.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#1D1D1F}
 .cover .k .nv{display:flex;align-items:center;gap:14px;font-size:13px}.cover .k .nv b{font-size:17px;font-weight:500;letter-spacing:-.03em;margin-right:4px}
@@ -137,7 +137,7 @@ body.back{--dir:-1}
 <section class="slide cover" data-part="0">
 <p class="logo" data-in>stille</p>
 <h1 class="words">Quiet objects for rooms that are lived in.</h1>
-<div class="meta" data-in><p>Marin Chung · UI/UX Fundamentals · December 2026</p></div>
+<div class="meta" data-in><p><span>By</span>Marin Chung</p><p><span>Class</span>UI/UX Fundamentals · Final</p><p><span>Date</span>December 2026</p></div>
 <div class="tilt" aria-hidden="true"><div class="tw" id="tilt"></div></div>
 <aside>Hi, I’m Marin. My final is stille, a website for a small home goods shop in Ridgewood, Queens. It sells furniture, lighting and small objects, and most pieces are one of one. I’ll show the design system first, then the responsive screens, then explain my choices using what we learned this semester.</aside>
 </section>
@@ -525,7 +525,7 @@ const ROLES = [['Background', [['bg/canvas','#FFFFFF'],['bg/subtle','#F5F5F7'],[
   ['Border', [['border/default','#D2D2D7'],['border/strong','#1D1D1F'],['border/subtle','#E5E5EA'],['border/success','#1FA05A'],['border/danger','#D70015']]],
   ['Icon', [['icon/primary','#1D1D1F'],['icon/secondary','#86868B'],['icon/on-primary','#FFFFFF'],['icon/success','#00823C'],['icon/danger','#D70015']]]];
 document.getElementById('ramps').innerHTML = [['Green', 'success', PRIM.filter(p => p[0][0] === 'g')], ['Red', 'error', PRIM.filter(p => p[0][0] === 'r')]].map(([h, use, ps]) =>
-  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="row">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
+  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="krow">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
 document.getElementById('roles').innerHTML = ROLES.map(([h, rs]) => `<div><h3>${h}</h3>${rs.map(([n, c]) => `<div class="role"><i style="background:${c}"></i>${n}</div>`).join('')}</div>`).join('');
 FX.color = { start(t) {
   const btn = document.getElementById('dBtn'), lab = btn.querySelector('span'), msg = document.getElementById('dMsg'), txt = msg.querySelector('span');
@@ -648,8 +648,8 @@ FX.type = { start(t, sl) {
     chips: '<div class="k"><div class="chs"><span class="ch">All</span><span class="ch on">✓ Seating</span><span class="ch">Tables</span><span class="ch on">✓ Lighting</span><span class="ch">Storage</span></div></div>',
     alert: '<div class="k"><div class="ka"><i></i>Added to bag. Ready for pickup in 2 days.</div></div>',
     field: '<div class="k"><p class="lb">Email</p><div class="fi">marin@stille.shop</div></div>',
-    sw: '<div class="k"><div class="row">In stock only<span class="tg2"></span></div><div class="row">Can be tried in your room<span class="tg2"></span></div></div>',
-    del: '<div class="k"><div class="row" style="justify-content:flex-start"><span class="rd on"></span>Pickup in Ridgewood<em style="margin-left:auto">Free</em></div><div class="row" style="justify-content:flex-start"><span class="rd"></span>Delivery in NYC<em style="margin-left:auto">$80</em></div></div>',
+    sw: '<div class="k"><div class="krow">In stock only<span class="tg2"></span></div><div class="krow">Can be tried in your room<span class="tg2"></span></div></div>',
+    del: '<div class="k"><div class="krow" style="justify-content:flex-start"><span class="rd on"></span>Pickup in Ridgewood<em style="margin-left:auto">Free</em></div><div class="krow" style="justify-content:flex-start"><span class="rd"></span>Delivery in NYC<em style="margin-left:auto">$80</em></div></div>',
     nav: '<div class="k"><div class="nv"><b>stille</b><span>Shop</span><span>Room planner</span><span>Stories</span></div></div>',
     badges: '<div class="k"><div class="bgs"><span class="bg" style="background:#1D1D1F;color:#fff">Vintage</span><span class="bg" style="box-shadow:inset 0 0 0 1px #1D1D1F">New</span><span class="bg" style="background:#E5E5EA">One of one</span></div></div>',
     sum: '<div class="k"><div class="sum"><span>Subtotal</span><span>$4,780</span></div><div class="sum"><span>Delivery in NYC</span><span>$80</span></div><div class="sum t"><span>Total</span><span>$4,860</span></div></div>'
