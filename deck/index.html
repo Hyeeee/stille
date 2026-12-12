@@ -107,11 +107,11 @@ body.back{--dir:-1}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
 /* cover: pieces of the real site laid on a slant, columns drifting in opposite directions */
-.cover .tilt{position:absolute;right:-10px;top:-80px;bottom:-80px;width:1300px;transform:perspective(1800px) rotateY(-18deg) rotateX(8deg) rotateZ(2deg);transform-origin:right center;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);mask-composite:intersect}
+.cover .tilt{position:absolute;right:110px;top:-80px;bottom:-80px;width:1080px;transform:perspective(1800px) rotateY(-18deg) rotateX(8deg) rotateZ(2deg);transform-origin:right center;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);mask-composite:intersect}
 .cover .tw{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease .3s}
 .cover.open .tw{opacity:1}
-.cover .tc{position:absolute;top:0;left:0;width:620px;display:flex;flex-direction:column;gap:18px;animation:tdrift 70s linear infinite}
-.cover .tc+.tc{left:650px;animation-duration:84s;animation-delay:-30s}
+.cover .tc{position:absolute;top:0;left:0;width:520px;display:flex;flex-direction:column;gap:18px;animation:tdrift 70s linear infinite}
+.cover .tc+.tc{left:550px;animation-duration:84s;animation-delay:-30s}
 @keyframes tdrift{from{transform:translateY(0)}to{transform:translateY(-50%)}}
 .cover h1,.cover .logo,.cover .meta{z-index:2}
 .cover .k{background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(29,29,31,.07),0 20px 50px -16px rgba(29,29,31,.22);padding:22px 24px;font-size:16px;color:var(--ink)}
@@ -126,7 +126,7 @@ body.back{--dir:-1}
 .cover .k .ka{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:4px;background:#E6F4EA;color:#006B31;font-size:14px}.cover .k .ka i{width:8px;height:8px;border-radius:50%;background:#1FA05A;flex:none}
 .cover .k .lb{font-size:13px;font-weight:500;margin-bottom:6px}.cover .k .fi{height:42px;border-radius:4px;box-shadow:inset 0 0 0 2px #1D1D1F;display:flex;align-items:center;padding:0 12px;font-size:15px}
 .cover .k .row{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:6px 0}.cover .k .row em{font-style:normal;color:var(--mute)}
-.cover .k .sw{width:38px;height:22px;border-radius:11px;background:#1D1D1F;position:relative}.cover .k .sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.cover .k .tg2{width:38px;height:22px;border-radius:11px;background:#1D1D1F;position:relative}.cover .k .tg2::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
 .cover .k .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #1D1D1F;display:grid;place-items:center;margin-right:10px}.cover .k .rd.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#1D1D1F}
 .cover .k .nv{display:flex;align-items:center;gap:14px;font-size:13px}.cover .k .nv b{font-size:17px;font-weight:500;letter-spacing:-.03em;margin-right:4px}
 .cover .k .bgs{display:flex;gap:6px;flex-wrap:wrap}.cover .k .bg{font-size:12px;font-weight:500;padding:4px 8px;border-radius:2px}
@@ -648,7 +648,7 @@ FX.type = { start(t, sl) {
     chips: '<div class="k"><div class="chs"><span class="ch">All</span><span class="ch on">✓ Seating</span><span class="ch">Tables</span><span class="ch on">✓ Lighting</span><span class="ch">Storage</span></div></div>',
     alert: '<div class="k"><div class="ka"><i></i>Added to bag. Ready for pickup in 2 days.</div></div>',
     field: '<div class="k"><p class="lb">Email</p><div class="fi">marin@stille.shop</div></div>',
-    sw: '<div class="k"><div class="row">In stock only<span class="sw"></span></div><div class="row">Can be tried in your room<span class="sw"></span></div></div>',
+    sw: '<div class="k"><div class="row">In stock only<span class="tg2"></span></div><div class="row">Can be tried in your room<span class="tg2"></span></div></div>',
     del: '<div class="k"><div class="row" style="justify-content:flex-start"><span class="rd on"></span>Pickup in Ridgewood<em style="margin-left:auto">Free</em></div><div class="row" style="justify-content:flex-start"><span class="rd"></span>Delivery in NYC<em style="margin-left:auto">$80</em></div></div>',
     nav: '<div class="k"><div class="nv"><b>stille</b><span>Shop</span><span>Room planner</span><span>Stories</span></div></div>',
     badges: '<div class="k"><div class="bgs"><span class="bg" style="background:#1D1D1F;color:#fff">Vintage</span><span class="bg" style="box-shadow:inset 0 0 0 1px #1D1D1F">New</span><span class="bg" style="background:#E5E5EA">One of one</span></div></div>',
