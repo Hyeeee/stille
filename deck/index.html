@@ -117,9 +117,9 @@ body.back{--dir:-1}
 .cover .lid .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;padding-top:15px;background:#fff}
 /* base: wider aluminium deck with a hinge shadow, a lip at the front and a soft contact shadow */
 .cover .base{position:relative;height:20px;margin-top:-1px;border-radius:1px 1px 22px 22px/1px 1px 16px 16px;background:linear-gradient(#F2F3F5 0%,#D9DADD 30%,#BDBEC2 70%,#8F9095 100%);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.08)}
-.cover .base::before{content:"";position:absolute;left:58px;right:58px;top:0;height:3px;background:linear-gradient(#2A2A2C,#6B6C70);border-radius:0 0 3px 3px}
+.cover .base::before{content:"";position:absolute;left:58px;right:58px;top:0;height:3px;z-index:1;background:linear-gradient(#2A2A2C,#6B6C70);border-radius:0 0 3px 3px}
 .cover .base::after{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.28),rgba(0,0,0,0) 70%);z-index:-1}
-.cover .base i{position:absolute;left:50%;top:0;width:140px;height:8px;margin-left:-70px;border-radius:0 0 9px 9px;background:linear-gradient(#A9AAAE,#D6D7DA)}
+.cover .base i{position:absolute;left:50%;top:3px;width:130px;height:6px;margin-left:-65px;border-radius:0 0 8px 8px;background:linear-gradient(#B4B5B9,#DCDDE0);box-shadow:inset 0 1px 1px rgba(0,0,0,.12)}
 .cover.open .lid{transform:none;opacity:1}
 .cover .ph figcaption{position:absolute;left:20px;bottom:18px;color:#fff;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 </style>
