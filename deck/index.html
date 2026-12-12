@@ -436,16 +436,19 @@ body.back{--dir:-1}
 
 <!-- what I learned -->
 <style>
-.learn .grid{display:grid;grid-template-columns:1fr 1fr;gap:64px 96px;align-content:start}
-.learn .pt h3{font-size:36px}.learn .pt p{font-size:27px}
+.learn .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.learn .pt{border-top:0;padding:40px;background:var(--g50);border-radius:4px;gap:0}
+.learn .pt .ic{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center;margin-bottom:96px}
+.learn .pt .ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.learn .pt h3{font-size:34px;line-height:1.18}.learn .pt p{font-size:24px;margin-top:14px}
 </style>
 <section class="slide learn body-sl" data-part="3">
 <h2 class="title words" style="margin-top:22px">Four things I’d keep doing.</h2>
 <div class="grid">
-<div class="pt" data-in><h3>Build the system before the screens</h3><p>Screens were assembled, not redrawn.</p></div>
-<div class="pt" data-in><h3>Draw every state up front</h3><p>Consistency came for free later.</p></div>
-<div class="pt" data-in><h3>Treat mobile as its own layout</h3><p>Not desktop, shrunk.</p></div>
-<div class="pt" data-in><h3>Let one feature carry the idea</h3><p>The planner keeps one of one in view.</p></div>
+<div class="pt" data-in><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg></span><h3>Build the system before the screens</h3><p>Screens were assembled, not redrawn.</p></div>
+<div class="pt" data-in><span class="ic"><svg viewBox="0 0 24 24"><path d="M7 7h10a5 5 0 0 1 0 10H7a5 5 0 0 1 0-10z"/><circle cx="16" cy="12" r="2.6"/></svg></span><h3>Draw every state up front</h3><p>Consistency came for free later.</p></div>
+<div class="pt" data-in><span class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 17.5h2"/></svg></span><h3>Treat mobile as its own layout</h3><p>Not desktop, shrunk.</p></div>
+<div class="pt" data-in><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5"/><path d="M12 12v9"/></svg></span><h3>Let one feature carry the idea</h3><p>The planner keeps one of one in view.</p></div>
 </div>
 <aside>To close, four things I learned. Building the design system first meant every new screen was assembled, not redrawn. Drawing all the states early saved me from inconsistent screens later. Designing mobile as its own layout led to better solutions than shrinking desktop. And repeating one signature feature across the site kept the concept clear.</aside>
 </section>
