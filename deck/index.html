@@ -229,7 +229,7 @@ body.back{--dir:-1}
 .type .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;counter-reset:tp}
 /* numbered notes: the number sits in a circle beside each title, no rules */
 .type .side .pt{border-top:0;padding-top:0;display:grid;grid-template-columns:44px 1fr;column-gap:18px;row-gap:8px;counter-increment:tp}
-.type .side .pt::before{content:counter(tp);grid-row:1/3;width:40px;height:40px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);display:grid;place-items:center;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.type .side .pt::before{content:counter(tp);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
 .type .side .pt h3,.type .side .pt p{grid-column:2}
 .type .side .pt h3{line-height:40px}
 </style>
@@ -348,8 +348,11 @@ body.back{--dir:-1}
 .mnav .bg{position:relative}.mnav .bg em{position:absolute;right:-8px;top:-7px;min-width:15px;height:15px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-size:10px;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
 .mnav .bg em.on{transform:none}
 .mnav.m{width:220px}
-.comp .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:32px}
-.comp .side .pt{border-top:0;padding-top:0}
+.comp .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;counter-reset:tp}
+.comp .side .pt{border-top:0;padding-top:0;display:grid;grid-template-columns:44px 1fr;column-gap:18px;row-gap:8px;counter-increment:tp}
+.comp .side .pt::before{content:counter(tp);grid-row:1/3;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:19px;font-weight:500;font-variant-numeric:tabular-nums}
+.comp .side .pt h3,.comp .side .pt p{grid-column:2}
+.comp .side .pt h3{line-height:40px}
 </style>
 <section class="slide comp body-sl" data-part="1" data-fx="comp">
 <h2 class="title words" style="margin-top:22px">12 components, every state drawn.</h2>
@@ -379,7 +382,9 @@ body.back{--dir:-1}
 </div>
 </div>
 <div class="side">
-<div class="pt" data-in><h3>Only what the shop needs</h3><p>Twelve components, each with one job. Buttons, icon buttons and icons carry the actions. Text field, checkbox, radio and switch run checkout and filters. Filter chips sort the category pages, alerts confirm or warn, badges mark one-of-one pieces, and the product card and nav bar repeat on every page.</p></div>
+<div class="pt" data-in><h3>Actions</h3><p>Buttons, icon buttons, icons and badges for adding to bag, saving and marking one of one pieces.</p></div>
+<div class="pt" data-in><h3>Inputs</h3><p>Text field, checkbox, radio and switch run checkout, delivery and filters.</p></div>
+<div class="pt" data-in><h3>Content</h3><p>Filter chips, alerts, the product card and the nav bar that repeats on every page.</p></div>
 </div>
 </div>
 <aside>The Figma file has twelve components, and the board walks through them four at a time. First the actions: buttons with hover and press, icon buttons for save and bag, the icon set, and badges. Then the inputs: the email field going from focus to an error and back, checkboxes, radio buttons for delivery, and switches for filters. Last the content: filter chips, inline alerts, the product card and the nav bar. Every one has its disabled or error state drawn, and selected states use a check or a fill, never color alone.</aside>
