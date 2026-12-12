@@ -47,6 +47,7 @@ x-w{display:inline-block;white-space:pre}
 .seg{flex:1;display:flex;flex-direction:column-reverse;gap:10px;background:none;border:0;padding:0;cursor:pointer;text-align:left;font:inherit;color:var(--mute2)}
 .seg i{display:block;height:3px;border-radius:9px;background:rgba(29,29,31,.1);overflow:hidden}
 .seg b{display:block;height:100%;width:0;background:var(--ink);transition:width .6s var(--ease)}
+.seg:focus,.seg:focus-visible{outline:none}.seg{-webkit-tap-highlight-color:transparent}
 .seg span{font-size:15px;font-weight:500;letter-spacing:-.01em;transition:color .4s}
 .seg.now span{color:var(--ink)}
 .night .seg i{background:rgba(245,245,247,.16)}.night .seg b{background:#F5F5F7}.night .seg.now span{color:#F5F5F7}
@@ -491,7 +492,7 @@ const segs = PARTS.map((name, p) => {
   const el = document.createElement('button');
   el.className = 'seg'; el.style.flexGrow = idx.length;
   el.innerHTML = `<i><b></b></i><span>${name}</span>`;
-  el.onclick = e => { e.stopPropagation(); go(idx[0]); };
+  el.onclick = e => { e.stopPropagation(); el.blur(); go(idx[0]); };
   progress.append(el);
   return { el, idx };
 });
