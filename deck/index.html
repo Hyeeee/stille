@@ -123,7 +123,7 @@ body.back{--dir:-1}
 .cover .k .bt{height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:16px}
 .cover .k .bt.p{background:#1D1D1F;color:#fff}.cover .k .bt.s{box-shadow:inset 0 0 0 1.5px #1D1D1F;margin-top:10px}
 .cover .k .chs{display:flex;flex-wrap:wrap;gap:8px}.cover .k .ch{height:32px;padding:0 13px;border-radius:99px;box-shadow:inset 0 0 0 1px #D2D2D7;display:inline-flex;align-items:center;gap:5px;font-size:14px}.cover .k .ch.on{box-shadow:inset 0 0 0 1.5px #1D1D1F;background:#F5F5F7}
-.cover .k .ka{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:4px;background:#E6F4EA;color:#006B31;font-size:14px}.cover .k .ka i{width:8px;height:8px;border-radius:50%;background:#1FA05A;flex:none}
+.cover .k .ka{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:4px;background:#E6F4EA;color:#006B31;font-size:14px}.cover .k .ka i{width:16px;height:16px;border-radius:50%;flex:none;background:#1FA05A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4 4 9-9'/%3E%3C/svg%3E") center/11px no-repeat}
 .cover .k .lb{font-size:13px;font-weight:500;margin-bottom:6px}.cover .k .fi{height:42px;border-radius:4px;box-shadow:inset 0 0 0 2px #1D1D1F;display:flex;align-items:center;padding:0 12px;font-size:15px}
 .cover .k .krow{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:6px 0}.cover .k .krow em{font-style:normal;color:var(--mute)}
 .cover .k .tg2{width:38px;height:22px;border-radius:11px;background:#1D1D1F;position:relative}.cover .k .tg2::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
@@ -194,10 +194,10 @@ body.back{--dir:-1}
 .demo .b.prs{transform:scale(.97);background:#48484A}
 .demo .b.ok::before{content:"";width:16px;height:9px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-3px) rotate(-45deg)}
 .demo .msg{display:flex;align-items:flex-start;gap:10px;margin-top:14px;min-height:52px;padding:13px 14px;border-radius:4px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
-.demo .msg i{width:9px;height:9px;border-radius:50%;flex:none;margin-top:6px}
+.demo .msg i{width:18px;height:18px;border-radius:50%;flex:none;margin-top:2px;background-repeat:no-repeat;background-position:center;background-size:12px}
 .demo .msg.on{opacity:1;transform:none}
-.demo .msg.ok{background:#E6F4EA;color:#006B31}.demo .msg.ok i{background:#1FA05A}
-.demo .msg.err{background:#FDECEC;color:#D70015;box-shadow:inset 0 0 0 1px #D70015}.demo .msg.err i{background:#D70015}
+.demo .msg.ok{background:#E6F4EA;color:#006B31}.demo .msg.ok i{background-color:#1FA05A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4 4 9-9'/%3E%3C/svg%3E")}
+.demo .msg.err{background:#FDECEC;color:#D70015;box-shadow:inset 0 0 0 1px #D70015}.demo .msg.err i{background-color:#D70015;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
 </style>
 <section class="slide color body-sl" data-part="1" data-fx="color">
 <h2 class="title words" style="margin-top:22px">Two layers of color: raw values, then roles.</h2>
