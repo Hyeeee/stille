@@ -107,15 +107,15 @@ body.back{--dir:-1}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
 /* cover: pieces of the real site laid on a slant, columns drifting in opposite directions */
-.cover .tilt{position:absolute;top:0;bottom:0;right:0;width:58%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
-.cover .tw{position:absolute;left:4%;top:50%;display:flex;gap:24px;transform:translateY(-50%) rotate(-16deg) scale(1.02);transform-origin:center;opacity:0;transition:opacity 1.2s ease .3s}
+.cover .tilt{position:absolute;right:-10px;top:-80px;bottom:-80px;width:1300px;transform:perspective(1800px) rotateY(-18deg) rotateX(8deg) rotateZ(2deg);transform-origin:right center;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);-webkit-mask-composite:source-in;mask-image:linear-gradient(transparent,#000 16%,#000 84%,transparent),linear-gradient(90deg,transparent,#000 32%);mask-composite:intersect}
+.cover .tw{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease .3s}
 .cover.open .tw{opacity:1}
-.cover .tc{display:flex;flex-direction:column;gap:24px;width:280px;flex:none;animation:tdrift 60s linear infinite}
-.cover .tc:nth-child(even){animation-direction:reverse}
-.cover .tc:nth-child(2){margin-top:-180px}.cover .tc:nth-child(3){margin-top:-60px}.cover .tc:nth-child(4){margin-top:-260px}
-@keyframes tdrift{from{transform:translateY(0)}to{transform:translateY(-33.333%)}}
-.cover .k{background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(29,29,31,.06),0 18px 40px -18px rgba(29,29,31,.28);padding:18px;font-size:16px;color:var(--ink)}
-.cover .k.pc{padding:0;overflow:hidden}.cover .k.pc .im{position:relative;aspect-ratio:4/5;background:#F1F1EF}.cover .k.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .tc{position:absolute;top:0;left:0;width:620px;display:flex;flex-direction:column;gap:18px;animation:tdrift 70s linear infinite}
+.cover .tc+.tc{left:650px;animation-duration:84s;animation-delay:-30s}
+@keyframes tdrift{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.cover h1,.cover .logo,.cover .meta{z-index:2}
+.cover .k{background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(29,29,31,.07),0 20px 50px -16px rgba(29,29,31,.22);padding:22px 24px;font-size:16px;color:var(--ink)}
+.cover .k.pc{padding:0;overflow:hidden;display:flex}.cover .k.pc .im{position:relative;width:240px;flex:none;aspect-ratio:4/5;background:#F1F1EF}.cover .k.pc .tx{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}.cover .k.pc.big{display:block}.cover .k.pc.big .im{width:100%;aspect-ratio:16/9}.cover .k.pc.big .tx{flex-direction:row;justify-content:space-between;align-items:baseline;padding:16px 20px 18px}.cover .k.pc img{width:100%;height:100%;object-fit:cover;display:block}
 .cover .k.pc .bd{position:absolute;left:10px;top:10px;font-size:12px;font-weight:500;padding:3px 7px;border-radius:2px;background:#1D1D1F;color:#fff}
 .cover .k.pc .hrt{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
 .cover .k.pc .tx{padding:14px 16px 16px}.cover .k.pc b{display:block;font-weight:500;font-size:16px}.cover .k.pc span{color:var(--mute);font-size:14px}
@@ -642,7 +642,7 @@ FX.type = { start(t, sl) {
   const el = document.getElementById('tilt'); if (!el) return;
   const img = id => SITE + 'assets/img/' + id + '.jpg';
   const heart = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
-  const pc = (id, name, price, badge) => `<div class="k pc"><div class="im"><img src="${img(id)}" alt="" loading="lazy">${badge ? `<span class="bd">${badge}</span>` : ''}<span class="hrt">${heart}</span></div><div class="tx"><b>${name}</b><span>$${price.toLocaleString('en-US')}</span></div></div>`;
+  const pc = (id, name, price, badge, big) => `<div class="k pc big"><div class="im"><img src="${img(id)}" alt="" loading="lazy">${badge ? `<span class="bd">${badge}</span>` : ''}<span class="hrt">${heart}</span></div><div class="tx"><b>${name}</b><span>$${price.toLocaleString('en-US')}</span></div></div>`;
   const T = {
     btn: '<div class="k"><div class="bt p"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Add to bag</div><div class="bt s"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>See it in your room</div></div>',
     chips: '<div class="k"><div class="chs"><span class="ch">All</span><span class="ch on">✓ Seating</span><span class="ch">Tables</span><span class="ch on">✓ Lighting</span><span class="ch">Storage</span></div></div>',
@@ -655,13 +655,11 @@ FX.type = { start(t, sl) {
     sum: '<div class="k"><div class="sum"><span>Subtotal</span><span>$4,780</span></div><div class="sum"><span>Delivery in NYC</span><span>$80</span></div><div class="sum t"><span>Total</span><span>$4,860</span></div></div>'
   };
   const COLS = [
-    [pc('sideboard-olive', 'Modular sideboard, olive', 3800, 'Vintage'), T.btn, pc('glass-candle', 'Fragile Glass Candle', 66), T.chips],
-    [T.nav, pc('totem-lamp', 'Totem floor lamp', 980, 'New'), T.alert, pc('plywood-stool', 'Bent plywood stool', 380), T.field],
-    [pc('walnut-bench', 'Low walnut bench', 1450, 'One of one'), T.del, pc('block-lamp', 'Block table lamp', 460), T.badges],
-    [T.sum, pc('birch-table', 'Birch work table', 1900), T.sw, pc('paper-lamp', 'Crumple paper lamp', 220, 'New')]
+    [pc('sideboard-olive', 'Modular sideboard, olive', 3800, 'Vintage', 1), T.chips, pc('totem-lamp', 'Totem floor lamp', 980, 'New'), T.alert, T.btn, pc('walnut-bench', 'Low walnut bench', 1450, 'One of one', 1), T.field],
+    [T.nav, pc('block-lamp', 'Block table lamp', 460), T.del, pc('birch-table', 'Birch work table', 1900, null, 1), T.badges, T.sum, pc('glass-candle', 'Fragile Glass Candle', 66), T.sw]
   ];
-  // each column is repeated three times so the drift loops without a seam or a gap
-  el.innerHTML = COLS.map((c, k) => `<div class="tc" style="animation-duration:${54 + k * 9}s">${c.join('').repeat(3)}</div>`).join('');
+  // two columns, each doubled so the upward drift loops without a seam
+  el.innerHTML = COLS.map((c, k) => `<div class="tc" >${c.join('').repeat(2)}</div>`).join('');
 })();
 
 // steps and progress
