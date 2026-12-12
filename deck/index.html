@@ -233,56 +233,133 @@ body.back{--dir:-1}
 <!-- 5 components -->
 <style>
 .comp .wrap{display:flex;gap:72px;margin-top:48px}
-.board{position:relative;flex:0 0 1100px;height:600px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line2);padding:48px 56px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;gap:44px 56px}
-.board .lb{font-size:18px;font-weight:500;letter-spacing:-.01em;color:var(--mute);margin-bottom:14px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btn{height:52px;padding:0 26px;border-radius:4px;display:inline-flex;align-items:center;gap:10px;font-size:20px;font-weight:500;transition:background .25s,transform .12s,box-shadow .25s,color .25s}
-.btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8}
-.btn.p{background:var(--ink);color:#fff}.btn.p.hov{background:var(--ink2)}.btn.p.prs{transform:scale(.97)}
+/* the board shows the 12 Figma components four at a time and turns the page by itself */
+.board{position:relative;flex:0 0 1100px;height:600px;background:#fff;border-radius:10px;box-shadow:0 0 0 1px var(--line2);overflow:hidden}
+.bhd{position:absolute;left:48px;right:48px;top:30px;display:flex;align-items:center;justify-content:space-between;z-index:2}
+.bhd b{font-size:18px;font-weight:500;color:var(--ink)}.bhd b span{color:var(--mute2);font-weight:400;margin-left:10px}
+.bhd .pg{display:flex;gap:8px}.bhd .pg i{width:44px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
+.bhd .pg i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
+.bhd .pg i.done::after{transform:none}.bhd .pg i.run::after{transform:none;transition:transform var(--dur,6s) linear}
+.bpage{position:absolute;inset:78px 48px 40px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:28px 56px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s var(--ease);pointer-events:none}
+.bpage.on{opacity:1;transform:none}
+.bpage .lb{font-size:17px;font-weight:500;color:var(--mute);margin-bottom:14px}
+.bc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* button */
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{height:48px;padding:0 22px;border-radius:4px;display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:500;transition:background .25s,transform .12s,box-shadow .25s,color .25s}
+.btn svg{width:19px;height:19px}
+.btn.p{background:var(--ink);color:#fff}.btn.p.hov{background:#3A3A3C}.btn.prs{transform:scale(.96)}
 .btn.s{box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}.btn.s.hov{background:#F5F5F7}
-.btn.d{background:var(--r);color:#fff}
-.btn.x{background:var(--line2);color:var(--mute2)}
-.field label{display:block;font-size:17px;font-weight:500;margin-bottom:8px}
-.field .in{height:56px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font-size:21px;transition:box-shadow .3s}
-.field .in.focus{box-shadow:inset 0 0 0 2px var(--ink)}
-.field .in.err{box-shadow:inset 0 0 0 2px var(--r)}
-.field .in .car{display:inline-block;width:2px;height:24px;background:var(--ink);margin-left:2px;vertical-align:middle;animation:blink 1s steps(1) infinite}
+.btn.d{background:var(--r);color:#fff}.btn.x{background:var(--line2);color:var(--mute2)}
+.btn.sm{height:32px;padding:0 14px;font-size:15px}
+/* icon button */
+.ibs{display:flex;gap:14px;align-items:center}
+.ib{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:background .25s,transform .12s,color .25s}
+.ib svg{width:22px;height:22px}.ib.f{background:var(--ink);color:#fff}.ib.o{box-shadow:inset 0 0 0 1.5px var(--line)}.ib.g{color:var(--ink)}.ib.g.hov{background:#F5F5F7}
+.ib.sm{width:32px;height:32px}.ib.sm svg{width:17px;height:17px}
+.ib .hf{fill:transparent;transition:fill .25s}.ib.lk .hf{fill:var(--ink)}.ib.prs{transform:scale(.9)}
+.ib .n{position:absolute;margin:-22px 0 0 26px;min-width:20px;height:20px;border-radius:10px;background:var(--ink);color:#fff;font-size:12px;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.ib .n.on{transform:none}
+/* icons */
+.icons{display:grid;grid-template-columns:repeat(8,40px);gap:14px 18px;color:var(--ink)}
+.icons svg{width:26px;height:26px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .5s var(--ease)}
+.bpage.on .icons svg{opacity:1;transform:none;transition-delay:calc(var(--k) * 45ms + 200ms)}
+/* badge */
+.badges{display:flex;gap:10px;flex-wrap:wrap}
+.badge{font-size:15px;font-weight:500;padding:5px 10px;border-radius:2px;transition:background .3s,color .3s}
+.badge.n{background:var(--line2)}.badge.i{background:var(--ink);color:#fff}.badge.a{background:#F5F5F7;box-shadow:inset 0 0 0 1px var(--ink)}.badge.dg{background:var(--r);color:#fff}
+.bnote{margin-top:16px;font-size:16px;color:var(--mute)}
+/* text field */
+.field label{display:block;font-size:16px;font-weight:500;margin-bottom:8px}
+.field .in{height:52px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;font-size:19px;transition:box-shadow .3s}
+.field .in.focus{box-shadow:inset 0 0 0 2px var(--ink)}.field .in.err{box-shadow:inset 0 0 0 2px var(--r)}
+.field .in .car{display:inline-block;width:2px;height:22px;background:var(--ink);margin-left:2px;vertical-align:middle;animation:blink 1s steps(1) infinite}
 .field .ph{color:var(--mute2)}
 .field .ico{width:22px;height:22px;opacity:0;transition:opacity .3s}
 .field .in.err .ico.e,.field .in.ok .ico.k{opacity:1}
-.field .help{margin-top:8px;font-size:17px;color:var(--mute);transition:color .3s}
-.field .help.err{color:var(--r)}
+.field .help{margin-top:8px;font-size:16px;color:var(--mute);transition:color .3s}.field .help.err{color:var(--r)}
+/* checkbox, radio, switch */
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;gap:12px;font-size:18px}
+.opt.dis{color:var(--mute2)}
+.cb{width:22px;height:22px;border-radius:4px;box-shadow:inset 0 0 0 1.5px var(--ink2);display:grid;place-items:center;transition:background .2s,box-shadow .2s}
+.cb svg{width:15px;height:15px;stroke:#fff;stroke-width:2.6;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .3s ease .05s}
+.on>.cb{background:var(--ink);box-shadow:none}.on>.cb svg{stroke-dashoffset:0}
+.dis>.cb{box-shadow:inset 0 0 0 1.5px var(--line);background:#F5F5F7}
+.rd{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink2);display:grid;place-items:center}
+.rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .3s var(--ease)}
+.on>.rd{box-shadow:inset 0 0 0 1.5px var(--ink)}.on>.rd::after{transform:none}
+.dis>.rd{box-shadow:inset 0 0 0 1.5px var(--line)}
+.opt em{font-style:normal;margin-left:auto;color:var(--mute);font-size:16px}
+.sw2{width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;transition:background .3s;flex:none}
+.sw2::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .35s var(--ease)}
+.on>.sw2{background:var(--ink)}.on>.sw2::after{transform:translateX(18px)}
+.dis>.sw2{background:var(--line2)}
+/* filter chip */
 .chips{display:flex;gap:10px;flex-wrap:wrap}
-.chip{height:40px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:6px;font-size:18px;transition:.3s}
-.chip svg{width:0;height:16px;stroke:var(--g);stroke-width:2.4;fill:none;transition:width .3s}
-.chip.on{background:var(--g50);box-shadow:inset 0 0 0 1px var(--g)}
-.chip.on svg{width:16px}
-.badges{display:flex;gap:10px}
-.badge{font-size:16px;font-weight:500;padding:4px 10px;border-radius:2px}
+.chip{height:40px;padding:0 18px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--line);display:inline-flex;align-items:center;gap:6px;font-size:17px;transition:.3s}
+.chip svg{width:0;height:16px;stroke:var(--ink);stroke-width:2.4;fill:none;transition:width .3s}
+.chip.on{background:#F5F5F7;box-shadow:inset 0 0 0 1.5px var(--ink)}.chip.on svg{width:16px}
+/* alert */
+.alerts{display:flex;flex-direction:column;gap:8px}
+.al{display:flex;gap:10px;align-items:center;padding:10px 14px;border-radius:4px;font-size:16px;opacity:0;transform:translateY(8px);transition:opacity .4s ease,transform .5s var(--ease)}
+.al.on{opacity:1;transform:none}
+.al i{width:9px;height:9px;border-radius:50%;flex:none}
+.al.inf{background:#F5F5F7;color:var(--ink)}.al.inf i{background:var(--ink2)}
+.al.ok{background:#E6F4EA;color:#006B31}.al.ok i{background:#1FA05A}
+.al.er{background:#FDECEC;color:#D70015;box-shadow:inset 0 0 0 1px #D70015}.al.er i{background:#D70015}
+/* product card */
 .card{display:flex;gap:20px;align-items:center}
-.card img{width:120px;height:150px;object-fit:cover;border-radius:3px}
-.card h4{margin:0;font-size:22px;font-weight:500}.card p{font-size:17px;color:var(--mute)}
+.card .ph2{position:relative;width:118px;height:148px;border-radius:3px;overflow:hidden;flex:none}
+.card .ph2 img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card.hov .ph2 img{transform:scale(1.06)}
+.card .ph2 .badge{position:absolute;left:6px;top:6px;font-size:12px;padding:3px 6px}
+.card .ph2 .ib{position:absolute;right:4px;top:4px;width:30px;height:30px;background:#fff;color:var(--ink)}.card .ph2 .ib svg{width:16px;height:16px}
+.card h4{margin:0;font-size:20px;font-weight:500}.card p{font-size:16px;color:var(--mute)}
+/* nav bar */
+.navs{display:flex;flex-direction:column;gap:12px}
+.mnav{height:46px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--line2);display:flex;align-items:center;gap:18px;padding:0 16px;font-size:14px}
+.mnav b{font-size:18px;font-weight:500;letter-spacing:-.03em;margin-right:6px}
+.mnav span{position:relative}.mnav span::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.mnav span.hov::after{transform:none}
+.mnav .r{margin-left:auto;display:flex;gap:12px;align-items:center}.mnav svg{width:18px;height:18px}
+.mnav .bg{position:relative}.mnav .bg em{position:absolute;right:-8px;top:-7px;min-width:15px;height:15px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-size:10px;display:grid;place-items:center;transform:scale(0);transition:transform .3s var(--ease)}
+.mnav .bg em.on{transform:none}
+.mnav.m{width:220px}
 .comp .side{flex:1;display:flex;flex-direction:column;gap:32px}
 </style>
 <section class="slide comp body-sl" data-part="1" data-fx="comp">
 <h2 class="title words" style="margin-top:22px">12 components, every state drawn.</h2>
 <div class="wrap">
 <div class="board" id="board" data-in>
-<div style="grid-column:1/3"><p class="lb">Button</p>
-<div class="btns"><span class="btn p" id="bP"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop new arrivals</span><span class="btn s" id="bS"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open room planner</span><span class="btn x">Disabled</span></div></div>
-<div class="field"><p class="lb">Text field</p><label>Email</label><div class="in" id="fIn"><span id="fTx"><span class="ph">name@email.com</span></span><span><svg class="ico e" viewBox="0 0 24 24" fill="none" stroke="#D70015" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><svg class="ico k" viewBox="0 0 24 24" fill="none" stroke="#1D1D1F" stroke-width="2.2" style="margin-left:-22px"><path d="M5 12l5 5 9-10"/></svg></span></div><p class="help" id="fHelp">We only send new drops, once a week</p></div>
-<div><p class="lb">Filter chip</p><div class="chips" id="chips"><span class="chip on"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>All</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Seating</span><span class="chip" id="cT"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Tables</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Storage</span></div></div>
-<div><p class="lb">Badge</p><div class="badges"><span class="badge" style="background:var(--ink);color:#fff">Vintage</span><span class="badge" style="background:var(--ink);color:#fff">New</span><span class="badge" style="background:var(--line2)">One of one</span></div></div>
-<div><p class="lb">Product card</p><div class="card"><img src="img/cover_photo.jpg" alt=""><div><h4>Totem floor lamp</h4><p>Oak, paper shade</p><p style="color:var(--ink);font-size:19px;margin-top:6px">$980</p></div></div></div>
-<svg class="cursor" id="cur5" viewBox="0 0 24 24"><path d="M4 3l7 18 2.5-7.5L21 11z" fill="#1D1D1F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+<div class="bhd"><b id="bTitle">Actions<span>1 / 3</span></b><div class="pg" id="bPg"><i></i><i></i><i></i></div></div>
+
+<div class="bpage bc" data-name="Actions">
+<div><p class="lb">Button</p><div class="btns"><span class="btn p" id="bP"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop new arrivals</span><span class="btn s" id="bS"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open planner</span><span class="btn d sm">Remove</span><span class="btn x sm">Disabled</span></div></div>
+<div><p class="lb">Icon button</p><div class="ibs"><span class="ib f" id="ibBag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="n" id="ibN">1</b></span><span class="ib o" id="ibHeart"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span class="ib g" id="ibSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><span class="ib o sm"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="ib g sm"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div></div>
+<div><p class="lb">Icons</p><div class="icons" id="icons"></div></div>
+<div><p class="lb">Badge</p><div class="badges"><span class="badge i">Vintage</span><span class="badge a">New</span><span class="badge n">One of one</span><span class="badge dg" id="bdSold">Sold out</span></div></div>
+</div>
+
+<div class="bpage bc" data-name="Inputs">
+<div class="field"><p class="lb">Text field</p><label>Email</label><div class="in" id="fIn"><span id="fTx"><span class="ph">name@email.com</span></span><span><svg class="ico e" viewBox="0 0 24 24" stroke="#D70015" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg><svg class="ico k" viewBox="0 0 24 24" stroke="#1D1D1F" stroke-width="2.2" style="margin-left:-22px"><path d="M5 12l5 5 9-10"/></svg></span></div><p class="help" id="fHelp">We only send new drops, once a week</p></div>
+<div><p class="lb">Checkbox</p><div class="opts" id="cbs"><span class="opt"><span class="cb"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Seating</span><span class="opt"><span class="cb"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Lighting</span><span class="opt dis"><span class="cb"><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>Textiles (none in stock)</span></div></div>
+<div><p class="lb">Radio</p><div class="opts" id="rds"><span class="opt on"><span class="rd"></span>Pickup in Ridgewood<em>Free</em></span><span class="opt"><span class="rd"></span>Delivery in NYC<em>$80</em></span><span class="opt dis"><span class="rd"></span>Same-day courier<em>Paused</em></span></div></div>
+<div><p class="lb">Switch</p><div class="opts" id="sws"><span class="opt"><span class="sw2"></span>In stock only</span><span class="opt"><span class="sw2"></span>Can be tried in your room</span><span class="opt dis"><span class="sw2"></span>Gift wrap (coming soon)</span></div></div>
+</div>
+
+<div class="bpage bc" data-name="Content">
+<div><p class="lb">Filter chip</p><div class="chips" id="chips"><span class="chip on"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>All</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Seating</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Tables</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Storage</span></div></div>
+<div><p class="lb">Alert</p><div class="alerts" id="alerts"><div class="al inf"><i></i>Delivery days are Thursday to Sunday.</div><div class="al ok"><i></i>Saved. We’ll hold it for 24 hours.</div><div class="al er"><i></i>That date is full. Pick another day.</div></div></div>
+<div><p class="lb">Product card</p><div class="card" id="pcard"><div class="ph2"><img src="img/cover_photo.jpg" alt=""><span class="badge a">New</span><span class="ib" id="pcHeart"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span></div><div><h4>Totem floor lamp</h4><p>Oak, paper shade</p><p style="color:var(--ink);font-size:18px;margin-top:6px">$980</p></div></div></div>
+<div><p class="lb">Nav bar</p><div class="navs"><div class="mnav"><b>stille</b><span id="nShop">Shop</span><span>Room planner</span><span>Stories</span><span>Visit</span><span class="r"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="bg"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="nBag">1</em></span></span></div><div class="mnav m"><b>stille</b><span class="r"><span class="bg"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></span></div></div></div>
+</div>
 </div>
 <div class="side">
-<div class="pt" data-in><h3>Built only from tokens</h3><p>Icons, buttons, icon buttons, text field, checkbox, radio, switch, filter chip, badge, alert, product card and nav bar.</p></div>
-<div class="pt" data-in><h3>Every state is designed</h3><p>Default, hover, focus, filled, error and disabled, as in the Week 6 lab on public systems.</p></div>
-<div class="pt" data-in><h3>Rules on the component</h3><p>One Primary per view. Danger only for destructive actions. Labels never turn into placeholders.</p></div>
+<div class="pt" data-in><h3>Only what the shop needs</h3><p>Twelve components, each with one job. Buttons, icon buttons and icons carry the actions. Text field, checkbox, radio and switch run checkout and filters. Filter chips sort the category pages, alerts confirm or warn, badges mark one-of-one pieces, and the product card and nav bar repeat on every page.</p></div>
 </div>
 </div>
-<aside>The Week 6 lab had us look at states in Material, Carbon and Polaris, so I drew every state instead of only the default. What you see running here is each state in turn: hover and press on the Primary button, the text field going from focus to an error and then to filled, and a filter chip being selected. The selected chip gets a check mark as well as a tint, so it never depends on color alone.</aside>
+<aside>The Figma file has twelve components, and the board walks through them four at a time. First the actions: buttons with hover and press, icon buttons for save and bag, the icon set, and badges. Then the inputs: the email field going from focus to an error and back, checkboxes, radio buttons for delivery, and switches for filters. Last the content: filter chips, inline alerts, the product card and the nav bar. Every one has its disabled or error state drawn, and selected states use a check or a fill, never color alone.</aside>
 </section>
 
 <!-- live demo: the real site on the left, talking points on the right; each press moves to the next point -->
@@ -446,23 +523,48 @@ FX.color = { start(t) {
 
 // components: a cursor works through the states
 FX.comp = { start(t) {
-  const c = document.getElementById('cur5'), bP = document.getElementById('bP'), fIn = document.getElementById('fIn'), fTx = document.getElementById('fTx'), help = document.getElementById('fHelp'), cT = document.getElementById('cT');
-  const at = (el, dx = .5, dy = .55) => { const b = document.getElementById('board'), r = el.getBoundingClientRect(), rb = b.getBoundingClientRect(), s = +stage.dataset.s; c.style.left = ((r.left - rb.left) / s + r.width / s * dx) + 'px'; c.style.top = ((r.top - rb.top) / s + r.height / s * dy) + 'px'; };
-  const reset = () => { bP.classList.remove('hov', 'prs'); fIn.className = 'in'; fTx.innerHTML = '<span class="ph">name@email.com</span>'; help.className = 'help'; help.textContent = 'We only send new drops, once a week'; cT.classList.remove('on'); };
-  const type = async (s, base = '') => { for (let i = 1; i <= s.length; i++) { if (!alive(t)) return; fTx.innerHTML = base + s.slice(0, i) + '<span class="car"></span>'; await sleep(90); } };
+  const $ = id => document.getElementById(id), pages = [...document.querySelectorAll('.bpage')], bars = [...$('bPg').children], PAGE = 6400;
+  const tap = async el => { el.classList.add('prs'); await sleep(150); el.classList.remove('prs'); };
+  // icon set from the Figma file, drawn once
+  const IC = ['M5 12h14M13 6l6 6-6 6','M7 17L17 7M9 7h8v8','M12 5v14M5 12h14','M5 12l5 5 9-10','M6 6l12 12M18 6L6 18','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z','M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4','M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2','M4 9h16M4 15h16','M6 9l6 6 6-6','M3 20V9l9-5 9 5v11M8 20v-6h8v6','M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5','M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13','M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4 21c1-4 4-6 8-6s7 2 8 6','M12 16V4M7 9l5-5 5 5M4 20h16'];
+  const box = $('icons'); if (!box.children.length) box.innerHTML = IC.map((d, k) => `<svg viewBox="0 0 24 24" style="--k:${k}"><path d="${d}"/></svg>`).join('');
+  const reset = () => {
+    ['bP', 'bS', 'ibSearch'].forEach(i => $(i).classList.remove('hov')); $('ibHeart').classList.remove('lk'); $('ibN').classList.remove('on');
+    $('fIn').className = 'in'; $('fTx').innerHTML = '<span class="ph">name@email.com</span>'; $('fHelp').className = 'help'; $('fHelp').textContent = 'We only send new drops, once a week';
+    [...$('cbs').children, ...$('sws').children].forEach(o => o.classList.remove('on')); [...$('rds').children].forEach((o, k) => o.classList.toggle('on', k === 0));
+    [...$('chips').children].forEach((c, k) => c.classList.toggle('on', k === 0)); [...$('alerts').children].forEach(a => a.classList.remove('on'));
+    $('pcard').classList.remove('hov'); $('pcHeart').classList.remove('lk'); $('nShop').classList.remove('hov'); $('nBag').classList.remove('on');
+  };
+  const type = async (s, base = '') => { for (let i = 1; i <= s.length; i++) { if (!alive(t)) return; $('fTx').innerHTML = base + s.slice(0, i) + '<span class="car"></span>'; await sleep(80); } };
+  const RUN = [
+    async () => { // actions
+      await sleep(700); $('bP').classList.add('hov'); await sleep(600); await tap($('bP')); await sleep(500); $('bP').classList.remove('hov'); $('bS').classList.add('hov'); await sleep(900); $('bS').classList.remove('hov');
+      await tap($('ibBag')); $('ibN').classList.add('on'); await sleep(600); await tap($('ibHeart')); $('ibHeart').classList.add('lk'); await sleep(600); $('ibSearch').classList.add('hov');
+    },
+    async () => { // inputs
+      await sleep(500); $('fIn').className = 'in focus'; await type('marin@'); await sleep(300); if (!alive(t)) return;
+      $('fIn').className = 'in err'; $('fHelp').className = 'help err'; $('fHelp').textContent = 'Add the part after the @, like name@email.com'; await sleep(1200);
+      const c = $('cbs').children; c[0].classList.add('on'); await sleep(350); c[1].classList.add('on'); await sleep(350);
+      $('fIn').className = 'in focus'; await type('stille.shop', 'marin@'); if (!alive(t)) return; $('fIn').className = 'in ok'; $('fTx').textContent = 'marin@stille.shop'; $('fHelp').className = 'help'; $('fHelp').textContent = 'We only send new drops, once a week';
+      const r = $('rds').children; r[0].classList.remove('on'); r[1].classList.add('on'); await sleep(450); $('sws').children[0].classList.add('on'); await sleep(450); $('sws').children[1].classList.add('on');
+    },
+    async () => { // content
+      const ch = $('chips').children; await sleep(600); ch[0].classList.remove('on'); ch[2].classList.add('on'); await sleep(500); ch[3].classList.add('on');
+      const al = $('alerts').children; for (const a of al) { await sleep(500); a.classList.add('on'); }
+      await sleep(300); $('pcard').classList.add('hov'); await sleep(500); await tap($('pcHeart')); $('pcHeart').classList.add('lk');
+      await sleep(500); $('nShop').classList.add('hov'); await sleep(600); $('nBag').classList.add('on');
+    }];
   (async () => {
-    await sleep(1600);
+    await sleep(900);
     while (alive(t)) {
-      reset(); c.style.transition = 'none'; c.style.left = '980px'; c.style.top = '640px'; await sleep(30); c.style.transition = ''; c.classList.add('on');
-      at(bP, .55); await sleep(1000); if (!alive(t)) break; bP.classList.add('hov'); await sleep(700);
-      c.classList.add('down'); bP.classList.add('prs'); await sleep(180); c.classList.remove('down'); bP.classList.remove('prs'); await sleep(600); bP.classList.remove('hov');
-      at(fIn, .3); await sleep(1000); if (!alive(t)) break; fIn.className = 'in focus'; await type('marin@');
-      await sleep(400); fIn.className = 'in err'; help.className = 'help err'; help.textContent = 'Add the part after the @, like name@email.com'; await sleep(1700); if (!alive(t)) break;
-      fIn.className = 'in focus'; await type('stille.shop', 'marin@'); fIn.className = 'in ok'; fTx.textContent = 'marin@stille.shop'; help.className = 'help'; help.textContent = 'We only send new drops, once a week'; await sleep(900);
-      at(cT); await sleep(1000); if (!alive(t)) break; c.classList.add('down'); await sleep(150); c.classList.remove('down'); cT.classList.add('on'); await sleep(2200);
-      c.classList.remove('on'); await sleep(900);
+      reset();
+      for (let i = 0; i < 3 && alive(t); i++) {
+        pages.forEach((p, k) => p.classList.toggle('on', k === i));
+        $('bTitle').innerHTML = pages[i].dataset.name + `<span>${i + 1} / 3</span>`;
+        bars.forEach((b, k) => { b.className = k < i ? 'done' : ''; }); void bars[i].offsetWidth; bars[i].style.setProperty('--dur', PAGE + 'ms'); bars[i].className = 'run';
+        RUN[i](); await sleep(PAGE);
+      }
     }
-    c.classList.remove('on');
   })();
 } };
 
