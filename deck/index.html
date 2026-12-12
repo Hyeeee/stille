@@ -525,7 +525,7 @@ const ROLES = [['Background', [['bg/canvas','#FFFFFF'],['bg/subtle','#F5F5F7'],[
   ['Border', [['border/default','#D2D2D7'],['border/strong','#1D1D1F'],['border/subtle','#E5E5EA'],['border/success','#1FA05A'],['border/danger','#D70015']]],
   ['Icon', [['icon/primary','#1D1D1F'],['icon/secondary','#86868B'],['icon/on-primary','#FFFFFF'],['icon/success','#00823C'],['icon/danger','#D70015']]]];
 document.getElementById('ramps').innerHTML = [['Green', 'success', PRIM.filter(p => p[0][0] === 'g')], ['Red', 'error', PRIM.filter(p => p[0][0] === 'r')]].map(([h, use, ps]) =>
-  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="krow">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
+  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="row">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
 document.getElementById('roles').innerHTML = ROLES.map(([h, rs]) => `<div><h3>${h}</h3>${rs.map(([n, c]) => `<div class="role"><i style="background:${c}"></i>${n}</div>`).join('')}</div>`).join('');
 FX.color = { start(t) {
   const btn = document.getElementById('dBtn'), lab = btn.querySelector('span'), msg = document.getElementById('dMsg'), txt = msg.querySelector('span');
