@@ -106,28 +106,39 @@ body.back{--dir:-1}
 .cover .ph{position:absolute;right:var(--p);top:var(--p);bottom:var(--p);width:720px;overflow:hidden;border-radius:4px;background:var(--line2)}
 .cover .ph img{width:100%;height:100%;object-fit:cover;transform:scale(1.12);transition:transform 9s cubic-bezier(.2,.6,.2,1)}
 .cover.open .ph img{transform:scale(1)}
-/* the real home page on a laptop, drawn in CSS: the lid opens as the cover arrives */
-.cover .lap{position:absolute;right:var(--p);top:50%;width:900px;margin-top:-280px;perspective:2400px}
-/* lid: thin black glass bezel inside a hairline aluminium rim, with a camera notch and a soft glare */
-.cover .lid{position:relative;margin:0 58px;padding:11px 11px 14px;border-radius:20px 20px 4px 4px;background:#0B0B0C;box-shadow:inset 0 0 0 1px #2A2A2C,0 0 0 2px #C9CACD,0 0 0 2.5px #9EA0A4;transform-origin:50% 100%;transform:rotateX(-88deg);opacity:0;transition:transform 1.5s cubic-bezier(.2,.7,.15,1) .35s,opacity .4s ease .35s}
-.cover .lid .cam{position:absolute;left:50%;top:11px;width:92px;height:15px;margin-left:-46px;border-radius:0 0 8px 8px;background:#0B0B0C;z-index:2}
-.cover .lid .cam::after{content:"";position:absolute;left:50%;top:4px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3a4a5a,#121418 70%)}
-.cover .lid .scr{position:relative;border-radius:9px 9px 2px 2px;overflow:hidden;background:#fff;aspect-ratio:16/10}
-.cover .lid .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,0) 38%);pointer-events:none}
-.cover .lid .scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;padding-top:15px;background:#fff}
-/* base: wider aluminium deck with a hinge shadow, a lip at the front and a soft contact shadow */
-.cover .base{position:relative;height:20px;margin-top:-1px;border-radius:1px 1px 22px 22px/1px 1px 16px 16px;background:linear-gradient(#F2F3F5 0%,#D9DADD 30%,#BDBEC2 70%,#8F9095 100%);box-shadow:inset 0 1px 0 #fff,0 1px 0 rgba(0,0,0,.08)}
-.cover .base::before{content:"";position:absolute;left:58px;right:58px;top:0;height:3px;z-index:1;background:linear-gradient(#2A2A2C,#6B6C70);border-radius:0 0 3px 3px}
-.cover .base::after{content:"";position:absolute;left:4%;right:4%;bottom:-26px;height:26px;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,rgba(0,0,0,.28),rgba(0,0,0,0) 70%);z-index:-1}
-.cover .base i{position:absolute;left:50%;top:3px;width:130px;height:6px;margin-left:-65px;border-radius:0 0 8px 8px;background:linear-gradient(#B4B5B9,#DCDDE0);box-shadow:inset 0 1px 1px rgba(0,0,0,.12)}
-.cover.open .lid{transform:none;opacity:1}
+/* cover: pieces of the real site laid on a slant, columns drifting in opposite directions */
+.cover .tilt{position:absolute;top:0;bottom:0;right:0;width:58%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18%);mask-image:linear-gradient(90deg,transparent 0,#000 18%)}
+.cover .tw{position:absolute;left:4%;top:50%;display:flex;gap:24px;transform:translateY(-50%) rotate(-16deg) scale(1.02);transform-origin:center;opacity:0;transition:opacity 1.2s ease .3s}
+.cover.open .tw{opacity:1}
+.cover .tc{display:flex;flex-direction:column;gap:24px;width:280px;flex:none;animation:tdrift 60s linear infinite}
+.cover .tc:nth-child(even){animation-direction:reverse}
+.cover .tc:nth-child(2){margin-top:-180px}.cover .tc:nth-child(3){margin-top:-60px}.cover .tc:nth-child(4){margin-top:-260px}
+@keyframes tdrift{from{transform:translateY(0)}to{transform:translateY(-33.333%)}}
+.cover .k{background:#fff;border-radius:10px;box-shadow:0 0 0 1px rgba(29,29,31,.06),0 18px 40px -18px rgba(29,29,31,.28);padding:18px;font-size:16px;color:var(--ink)}
+.cover .k.pc{padding:0;overflow:hidden}.cover .k.pc .im{position:relative;aspect-ratio:4/5;background:#F1F1EF}.cover .k.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .k.pc .bd{position:absolute;left:10px;top:10px;font-size:12px;font-weight:500;padding:3px 7px;border-radius:2px;background:#1D1D1F;color:#fff}
+.cover .k.pc .hrt{position:absolute;right:10px;top:10px;width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.cover .k.pc .tx{padding:14px 16px 16px}.cover .k.pc b{display:block;font-weight:500;font-size:16px}.cover .k.pc span{color:var(--mute);font-size:14px}
+.cover .k svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cover .k .bt{height:44px;border-radius:4px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;font-size:16px}
+.cover .k .bt.p{background:#1D1D1F;color:#fff}.cover .k .bt.s{box-shadow:inset 0 0 0 1.5px #1D1D1F;margin-top:10px}
+.cover .k .chs{display:flex;flex-wrap:wrap;gap:8px}.cover .k .ch{height:32px;padding:0 13px;border-radius:99px;box-shadow:inset 0 0 0 1px #D2D2D7;display:inline-flex;align-items:center;gap:5px;font-size:14px}.cover .k .ch.on{box-shadow:inset 0 0 0 1.5px #1D1D1F;background:#F5F5F7}
+.cover .k .ka{display:flex;gap:9px;align-items:center;padding:11px 12px;border-radius:4px;background:#E6F4EA;color:#006B31;font-size:14px}.cover .k .ka i{width:8px;height:8px;border-radius:50%;background:#1FA05A;flex:none}
+.cover .k .lb{font-size:13px;font-weight:500;margin-bottom:6px}.cover .k .fi{height:42px;border-radius:4px;box-shadow:inset 0 0 0 2px #1D1D1F;display:flex;align-items:center;padding:0 12px;font-size:15px}
+.cover .k .row{display:flex;align-items:center;justify-content:space-between;font-size:15px;padding:6px 0}.cover .k .row em{font-style:normal;color:var(--mute)}
+.cover .k .sw{width:38px;height:22px;border-radius:11px;background:#1D1D1F;position:relative}.cover .k .sw::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.cover .k .rd{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 1.5px #1D1D1F;display:grid;place-items:center;margin-right:10px}.cover .k .rd.on::after{content:"";width:8px;height:8px;border-radius:50%;background:#1D1D1F}
+.cover .k .nv{display:flex;align-items:center;gap:14px;font-size:13px}.cover .k .nv b{font-size:17px;font-weight:500;letter-spacing:-.03em;margin-right:4px}
+.cover .k .bgs{display:flex;gap:6px;flex-wrap:wrap}.cover .k .bg{font-size:12px;font-weight:500;padding:4px 8px;border-radius:2px}
+.cover .k .sum{display:flex;justify-content:space-between;font-size:15px;padding:4px 0}.cover .k .sum.t{font-weight:500;border-top:1px solid #E5E5EA;margin-top:6px;padding-top:10px}
+@media (prefers-reduced-motion:reduce){.cover .tc{animation:none}}
 .cover .ph figcaption{position:absolute;left:20px;bottom:18px;color:#fff;font-family:'Jost',sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 1px 8px rgba(0,0,0,.4)}
 </style>
 <section class="slide cover" data-part="0">
 <p class="logo" data-in>stille</p>
 <h1 class="words">Quiet objects for rooms that are lived in.</h1>
 <div class="meta" data-in><p>Marin Chung · UI/UX Fundamentals · December 2026</p></div>
-<div class="lap" aria-label="The stille home page on a laptop"><div class="lid"><div class="cam"></div><div class="scr"><img src="img/cover_desk.jpg" alt="The stille home page"></div></div><div class="base"><i></i></div></div>
+<div class="tilt" aria-hidden="true"><div class="tw" id="tilt"></div></div>
 <aside>Hi, I’m Marin. My final is stille, a website for a small home goods shop in Ridgewood, Queens. It sells furniture, lighting and small objects, and most pieces are one of one. I’ll show the design system first, then the responsive screens, then explain my choices using what we learned this semester.</aside>
 </section>
 
@@ -625,6 +636,33 @@ FX.type = { start(t, sl) {
   const el = sl.querySelector('.tw'), full = el.dataset.text; el.textContent = '';
   (async () => { await sleep(1100); for (let i = 1; i <= full.length && alive(t); i++) { el.textContent = full.slice(0, i); await sleep(70); } })();
 } };
+
+// cover collage: real products and components from the site, built once
+(() => {
+  const el = document.getElementById('tilt'); if (!el) return;
+  const img = id => SITE + 'assets/img/' + id + '.jpg';
+  const heart = '<svg viewBox="0 0 24 24" width="16" height="16"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
+  const pc = (id, name, price, badge) => `<div class="k pc"><div class="im"><img src="${img(id)}" alt="" loading="lazy">${badge ? `<span class="bd">${badge}</span>` : ''}<span class="hrt">${heart}</span></div><div class="tx"><b>${name}</b><span>$${price.toLocaleString('en-US')}</span></div></div>`;
+  const T = {
+    btn: '<div class="k"><div class="bt p"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Add to bag</div><div class="bt s"><svg viewBox="0 0 24 24" width="17" height="17"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>See it in your room</div></div>',
+    chips: '<div class="k"><div class="chs"><span class="ch">All</span><span class="ch on">✓ Seating</span><span class="ch">Tables</span><span class="ch on">✓ Lighting</span><span class="ch">Storage</span></div></div>',
+    alert: '<div class="k"><div class="ka"><i></i>Added to bag. Ready for pickup in 2 days.</div></div>',
+    field: '<div class="k"><p class="lb">Email</p><div class="fi">marin@stille.shop</div></div>',
+    sw: '<div class="k"><div class="row">In stock only<span class="sw"></span></div><div class="row">Can be tried in your room<span class="sw"></span></div></div>',
+    del: '<div class="k"><div class="row" style="justify-content:flex-start"><span class="rd on"></span>Pickup in Ridgewood<em style="margin-left:auto">Free</em></div><div class="row" style="justify-content:flex-start"><span class="rd"></span>Delivery in NYC<em style="margin-left:auto">$80</em></div></div>',
+    nav: '<div class="k"><div class="nv"><b>stille</b><span>Shop</span><span>Room planner</span><span>Stories</span></div></div>',
+    badges: '<div class="k"><div class="bgs"><span class="bg" style="background:#1D1D1F;color:#fff">Vintage</span><span class="bg" style="box-shadow:inset 0 0 0 1px #1D1D1F">New</span><span class="bg" style="background:#E5E5EA">One of one</span></div></div>',
+    sum: '<div class="k"><div class="sum"><span>Subtotal</span><span>$4,780</span></div><div class="sum"><span>Delivery in NYC</span><span>$80</span></div><div class="sum t"><span>Total</span><span>$4,860</span></div></div>'
+  };
+  const COLS = [
+    [pc('sideboard-olive', 'Modular sideboard, olive', 3800, 'Vintage'), T.btn, pc('glass-candle', 'Fragile Glass Candle', 66), T.chips],
+    [T.nav, pc('totem-lamp', 'Totem floor lamp', 980, 'New'), T.alert, pc('plywood-stool', 'Bent plywood stool', 380), T.field],
+    [pc('walnut-bench', 'Low walnut bench', 1450, 'One of one'), T.del, pc('block-lamp', 'Block table lamp', 460), T.badges],
+    [T.sum, pc('birch-table', 'Birch work table', 1900), T.sw, pc('paper-lamp', 'Crumple paper lamp', 220, 'New')]
+  ];
+  // each column is repeated three times so the drift loops without a seam or a gap
+  el.innerHTML = COLS.map((c, k) => `<div class="tc" style="animation-duration:${54 + k * 9}s">${c.join('').repeat(3)}</div>`).join('');
+})();
 
 // steps and progress
 const stepsOf = sl => +(sl.dataset.steps || 0);
