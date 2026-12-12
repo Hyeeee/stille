@@ -300,6 +300,11 @@ body.back{--dir:-1}
 .lv .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
 .lv .side .title{font-size:60px}
 .lv ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+/* numbered points: 01 to 05 sit in their own column so titles and lines align */
+.lv ol{counter-reset:pt}
+.lv li{counter-increment:pt;display:grid;grid-template-columns:48px 1fr;column-gap:4px}
+.lv li::before{content:counter(pt,decimal-leading-zero);grid-row:1;font-size:22px;line-height:1.2;padding-top:6px;color:var(--mute2);font-variant-numeric:tabular-nums}
+.lv li h3,.lv li p{grid-column:2}
 .lv li{padding:20px 0 22px;border-top:1px solid var(--line);cursor:pointer;opacity:.32;transition:opacity .5s var(--ease)}
 .lv li:last-child{border-bottom:1px solid var(--line)}
 .lv li h3{font-size:30px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
