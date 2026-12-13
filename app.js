@@ -38,9 +38,12 @@
   window.stilleIcon = icon;
 
   /* ---------- photo slots ---------- */
-  function photo(src, label, cls, extra) {
+  // small: card-size copy in assets/img/t; falls back to the full photo, and shows the label only if nothing loads
+  function photo(src, label, cls, extra, small) {
+    var full = "assets/img/" + src + ".jpg", url = small ? "assets/img/t/" + src + ".jpg" : full;
     return '<div class="photo is-empty ' + (cls || "") + '" data-label="' + esc(label) + '"' + (extra || "") + '>' +
-      '<img src="assets/img/' + src + '.jpg" alt="' + esc(label) + '" loading="lazy" onload="this.parentNode.classList.remove(\'is-empty\')" onerror="this.remove()"></div>';
+      '<img src="' + url + '" alt="' + esc(label) + '" decoding="async"' + (small ? ' loading="lazy"' : "") +
+      ' onload="this.parentNode.classList.remove(\'is-empty\')" onerror="if(!this.dataset.r){this.dataset.r=1;this.src=\'' + full + '?r=1\'}else{this.parentNode.classList.add(\'is-missing\');this.remove()}"></div>';
   }
   window.stillePhoto = photo;
   function hydratePhotos(root) {
@@ -61,7 +64,7 @@
     var isSaved = saved.indexOf(p.id) > -1;
     return '<article class="card" data-id="' + p.id + '"><a href="' + href + '">' +
       '<div style="position:relative">' + (p.badge ? '<span class="card-badge">' + esc(p.badge) + "</span>" : "") +
-      photo(p.id, p.name) + "</div>" +
+      photo(p.id, p.name, "", "", 1) + "</div>" +
       '<div class="card-info" style="margin-top:12px"><p class="title-m">' + esc(p.name) + '</p><p class="body-s muted">' + esc(p.detail) +
       '</p><p class="body-m">' + money(p.price) + "</p></div></a>" +
       '<button class="heart" type="button" aria-label="Save ' + esc(p.name) + '" aria-pressed="' + isSaved + '">' + icon("heart") + "</button></article>";
@@ -231,7 +234,7 @@
     if (!q) { box.innerHTML = ""; return; }
     var hits = P.filter(function (p) { return (p.name + " " + p.detail + " " + p.cat + " " + (p.badge || "")).toLowerCase().indexOf(q) > -1; }).slice(0, 5);
     box.innerHTML = '<p class="caption muted">' + (hits.length ? "PIECES" : "NO MATCHES") + "</p>" + (hits.length ? hits.map(function (p) {
-      return '<a class="search-hit" href="' + (p.page || "product.html?item=" + p.id) + '">' + photo(p.id, "") + '<span class="body-m">' + esc(p.name) + '</span><span class="body-s muted">' + money(p.price) + "</span></a>";
+      return '<a class="search-hit" href="' + (p.page || "product.html?item=" + p.id) + '">' + photo(p.id, "", "", "", 1) + '<span class="body-m">' + esc(p.name) + '</span><span class="body-s muted">' + money(p.price) + "</span></a>";
     }).join("") : '<p class="body-s muted">Nothing for “' + esc(q) + '”. Try a room or a material.</p>');
   }
   var sIn = $("[data-search-input]");
