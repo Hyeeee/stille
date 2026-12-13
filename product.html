@@ -112,16 +112,17 @@ document.addEventListener("stille:ready", function () {
     $("#badges").innerHTML = p.badge ? '<span class="card-badge">' + p.badge + "</span>" : "";
     $("#lot").textContent = (p.cat || "").toUpperCase();
     $("#name").textContent = p.name;
-    $("#price").textContent = money(p.price);
-    $("#desc").textContent = p.detail + ". Chosen in our Ridgewood shop and photographed where it lives.";
+    $("#price").textContent = money(p.price) + (p.rent ? " a day" : "");
+    $("#desc").textContent = p.desc || (p.detail + ". Chosen in our Ridgewood shop and photographed where it lives.");
     $("#color-block").remove();
-    $("#stock").textContent = "IN STOCK";
+    $("#stock").textContent = p.sold ? "SOLD OUT" : p.rent ? "AVAILABLE TO RENT IN NYC" : "IN STOCK";
+    if (p.sold) { var ad = $("#add"); ad.disabled = true; ad.lastChild.textContent = "Sold out"; }
     $("#materials").textContent = p.detail;
-    $("#dims").textContent = p.w ? p.w + " W  ×  " + p.h + " H in" : "Ask in the shop";
+    $("#dims").textContent = p.dims || (p.w ? p.w + " W  ×  " + p.h + " H in" : "Ask in the shop");
     $("#era-row").remove(); $("#cond-row").remove(); $("#notes").remove();
     $("#fit-copy").textContent = "Upload a photo of your room and place this piece at true scale.";
     var piece = $("#preview-piece");
-    piece.querySelector(".photo").outerHTML = photo(p.id, "");
+    piece.querySelector(".photo").outerHTML = photo(p.id, "", "", ' style="position:absolute;inset:0"');
     $("#fit").textContent = p.w ? p.w + " IN  ·  FITS" : "FITS";
     if (p.w) { $("#see").href = $("#open-planner").href = "planner.html?place=" + p.id; }
     else { $("#see").remove(); document.querySelector(".planner-card").remove(); }

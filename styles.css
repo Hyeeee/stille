@@ -681,3 +681,5 @@ a.account-row:hover { text-decoration: underline; text-underline-offset: 3px; }
   display: flex; align-items: center; justify-content: center; cursor: ew-resize; pointer-events: auto; box-shadow: 0 2px 10px rgba(0,0,0,.18); color: var(--color-icon-primary); }
 .rot-handle[hidden] { display: none; }
 .planner-loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4; background: rgba(255,255,255,.9); padding: 8px 14px; }
+
+.btn:disabled { opacity: .4; cursor: default; }

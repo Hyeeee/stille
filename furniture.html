@@ -95,7 +95,7 @@ document.addEventListener("stille:ready", function () {
     Storage: { title: "Storage", intro: "Office steel from the 1980s and 90s, plus shelves and rails that suit small rooms.", cover: ["editorial-steel", "drawer-pedestal"], cat: "Storage", parent: true },
     Lighting: { title: "Lighting", intro: "Floor lamps, table lamps and sconces with paper and linen shades.", cover: ["totem-lamp", "block-lamp"], cat: "Lighting", parent: true },
     Objects: { title: "Small objects", intro: "Things for the table and the wall: trays, vases, candles and hooks.", cover: ["feature-candle", "sun-tray"], cat: "Objects" },
-    Vintage: { title: "Vintage", intro: "Pieces with a past. We clean them, fix what needs fixing, and leave the rest as it is.", cover: ["sideboard-3", "walnut-bench"], test: function (p) { return p.badge === "Vintage"; }, facetCat: true },
+    Vintage: { title: "Vintage", intro: "Pieces with a past. We clean them, fix what needs fixing, and leave the rest as it is.", cover: ["sideboard-3", "walnut-bench"], test: function (p) { return p.badge === "Vintage" || !!p.vintage; }, facetCat: true },
     Under500: { title: "Under $500", intro: "Good pieces that do not cost much. Lamps, small tables, shelves and objects.", cover: ["side-table", "paper-lamp"], test: function (p) { return p.price < 500; }, facetCat: true },
     living: { title: "Living room", intro: "Seating, low tables, storage and light for the room you spend the most time in.", cover: ["room-living", "totem-lamp"], ids: ROOMS.living, facetCat: true, room: true },
     kitchen: { title: "Kitchen", intro: "Bowls, trays and rails that make a small kitchen work a little better.", cover: ["room-kitchen", "fruit-bowl"], ids: ROOMS.kitchen, facetCat: true, room: true },
@@ -121,7 +121,7 @@ document.addEventListener("stille:ready", function () {
 
   /* filters: a vertical list; within a group any box can match, across groups all must */
   var PRICE = [["Under $250", function (p) { return p.price < 250; }], ["$250 to $1,000", function (p) { return p.price >= 250 && p.price <= 1000; }], ["Over $1,000", function (p) { return p.price > 1000; }]];
-  var COND = [["Made new", function (p) { return p.badge !== "Vintage"; }], ["Vintage", function (p) { return p.badge === "Vintage"; }]];
+  var COND = [["Made new", function (p) { return p.badge !== "Vintage" && !p.vintage; }], ["Vintage", function (p) { return p.badge === "Vintage" || !!p.vintage; }]];
   var GROUPS = [];
   if (C.facetCat) {
     var cats = (key === "all" ? FURN : FURN.concat(["Objects"])).filter(function (c) { return base.some(function (id) { return P[id].cat === c; }); });
