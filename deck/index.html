@@ -149,7 +149,7 @@ body.back{--dir:-1}
 
 <!-- 2 contents -->
 <style>
-.toc2 ol{margin:110px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:56px}
+.toc2 ol{margin:110px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:40px}
 .toc2 li{display:grid;grid-template-columns:140px 620px 1fr;align-items:baseline;cursor:pointer}
 .toc2 li span{font-size:30px;color:var(--mute2);font-variant-numeric:tabular-nums}
 .toc2 li b{font-size:64px;font-weight:500;letter-spacing:-.035em;line-height:1}
@@ -160,11 +160,99 @@ body.back{--dir:-1}
 <section class="slide toc2 body-sl" data-part="0">
 <h2 class="title words" style="margin-top:22px">Contents</h2>
 <ol>
-<li data-in data-jump="3"><span>01</span><b>Design system</b><em></em></li>
-<li data-in data-jump="6"><span>02</span><b>Live site</b><em></em></li>
-<li data-in data-jump="8"><span>03</span><b>What I learned</b><em></em></li>
+<li data-in data-jump="3"><span>01</span><b>Desk research</b><em></em></li>
+<li data-in data-jump="4"><span>02</span><b>Sitemap</b><em></em></li>
+<li data-in data-jump="5"><span>03</span><b>Design system</b><em></em></li>
+<li data-in data-jump="8"><span>04</span><b>Mockup</b><em></em></li>
+<li data-in data-jump="10"><span>05</span><b>What I learned</b><em></em></li>
 </ol>
-<aside>The final asks us to take our mini design system to a modern, responsive, high-fidelity mockup. I’ll go through the system first, then use the live site on desktop and mobile, and finish with what I learned.</aside>
+<aside>The final asks us to take our mini design system to a modern, responsive, high-fidelity mockup. I’ll start with the research and the sitemap, then the design system, then the live site, and finish with what I learned.</aside>
+</section>
+
+<!-- desk research: three NYC shops -->
+<style>
+.rs .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.rs .cd{background:var(--g50);border-radius:4px;padding:44px 44px 40px;display:flex;flex-direction:column}
+.rs .cd h3{font-size:40px;font-weight:500;letter-spacing:-.03em;line-height:1}
+.rs .cd .where{font-size:20px;color:var(--mute2);margin-top:10px}
+.rs .cd dl{margin:36px 0 0;display:flex;flex-direction:column;gap:22px}
+.rs .cd dt{font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute2);margin-bottom:6px}
+.rs .cd dd{margin:0;font-size:23px;line-height:1.38;color:var(--ink2)}
+.rs .so{margin-top:40px;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:baseline}
+.rs .so b{font-size:15px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--mute2)}
+.rs .so p{font-size:28px;letter-spacing:-.01em;color:var(--ink)}
+</style>
+<section class="slide rs body-sl" data-part="1">
+<h2 class="title words" style="margin-top:22px">Three NYC shops, and what their sites leave out.</h2>
+<div>
+<div class="cards">
+<div class="cd" data-in><h3>Lichen</h3><p class="where">Ridgewood · vintage and in-house designs</p><dl><div><dt>Works</dt><dd>A Shop menu by furniture type, plus Ready to Ship and In-House Designs.</dd></div><div><dt>Missing</dt><dd>Vintage and new pieces aren’t told apart, and there are no filters.</dd></div></dl></div>
+<div class="cd" data-in><h3>Coming Soon</h3><p class="where">Lower East Side · gifts and vintage furniture</p><dl><div><dt>Works</dt><dd>You can shop by room, like Kitchen or Bathroom, and shop the look.</dd></div><div><dt>Missing</dt><dd>Vintage isn’t separated from new, and there are no filters.</dd></div></dl></div>
+<div class="cd" data-in><h3>Home Union</h3><p class="where">Brooklyn · 1960s to 80s vintage</p><dl><div><dt>Works</dt><dd>A short menu by type, with the era and maker in every title.</dd></div><div><dt>Missing</dt><dd>Sold pieces stay in the grid, and delivery isn’t explained on the page.</dd></div></dl></div>
+</div>
+<div class="so" data-in><b>So stille</b><p>labels vintage and one-of-one pieces, filters by room and price, and shows pickup and delivery on every product.</p></div>
+</div>
+<aside>Before designing, I looked at three NYC shops that sell the same mix of vintage and new furniture. Lichen is actually in Ridgewood too. Their menu is organized by furniture type, with extras like Ready to Ship, but vintage and new pieces aren’t labeled differently and there are no filters. Coming Soon lets you shop by room, which I liked, but also has no filters. Home Union puts the era and maker in every title, but sold pieces stay mixed into the grid. So in stille I label vintage and one-of-one pieces, add filters by room and price, and show pickup and delivery on every product page.</aside>
+</section>
+
+<!-- sitemap, redrawn to match the site as built -->
+<style>
+.smap .wrap2{display:flex;justify-content:center}
+.smap .cv{position:relative;width:1660px;height:610px}
+.smap svg.ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.smap svg.ln path{fill:none;stroke:var(--ink);stroke-width:1.5;stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset .9s ease}
+.smap svg.ln path.dash{stroke-dasharray:6 6;stroke-dashoffset:0;opacity:0;transition:opacity .6s ease}
+.smap.open svg.ln path{stroke-dashoffset:0;transition-delay:calc(var(--k) * 90ms + 500ms)}
+.smap.open svg.ln path.dash{opacity:1;transition-delay:1.9s}
+.smap .n{position:absolute;height:60px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--ink);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:500;letter-spacing:-.01em;opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--k) * 90ms + 300ms)}
+.smap.open .n{opacity:1;transform:none}
+.smap .n.home{background:var(--ink);color:#fff;box-shadow:none}
+.smap .n.grp{height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:16px 20px;background:var(--g50);box-shadow:none;font-weight:400}
+.smap .n.grp b{font-size:21px;font-weight:500;margin-bottom:10px}
+.smap .n.grp .cols{display:grid;grid-template-columns:repeat(3,auto);gap:4px 26px;font-size:16px;color:var(--ink2)}
+.smap .n.grp .cols i{font-style:normal;font-size:13px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--mute2)}
+.smap .n.grp ul{margin:0;padding:0;list-style:none;font-size:16px;color:var(--ink2);display:flex;flex-direction:column;gap:4px}
+.smap .n .steps{display:flex;gap:6px;margin-left:16px}.smap .n .steps span{font-size:13px;font-weight:500;padding:4px 8px;border-radius:99px;background:var(--g50);color:var(--ink2)}
+.smap .tag{position:absolute;font-size:16px;color:var(--mute);opacity:0;transition:opacity .6s ease 2s}
+.smap.open .tag{opacity:1}
+</style>
+<section class="slide smap body-sl" data-part="1">
+<h2 class="title words" style="margin-top:22px">Every menu item is its own page.</h2>
+<div class="wrap2"><div class="cv">
+<svg class="ln" viewBox="0 0 1660 610" aria-hidden="true">
+<path style="--len:200;--k:1" d="M830 60 V86 H130 V112"/>
+<path style="--len:200;--k:2" d="M830 60 V86 H410 V112"/>
+<path style="--len:200;--k:3" d="M830 60 V86 H690 V112"/>
+<path style="--len:200;--k:4" d="M830 60 V86 H970 V112"/>
+<path style="--len:200;--k:5" d="M830 60 V86 H1250 V112"/>
+<path style="--len:200;--k:6" d="M830 60 V86 H1530 V112"/>
+<path style="--len:120;--k:7" d="M130 172 V212"/>
+<path style="--len:120;--k:8" d="M1250 172 V212"/>
+<path style="--len:120;--k:9" d="M1530 172 V212"/>
+<path style="--k:10" d="M110 404 V500"/>
+<path style="--k:11" d="M1250 272 V440 Q1250 450 1240 450 H210 Q200 450 200 460 V500"/>
+<path style="--len:200;--k:12" d="M240 530 H470"/>
+<path style="--len:200;--k:13" d="M670 530 H760"/>
+<path style="--len:200;--k:14" d="M1260 530 H1350"/>
+<path class="dash" d="M240 512 C 410 512 410 300 410 172"/>
+</svg>
+<div class="n home" style="left:730px;top:0;width:200px;--k:0">Home</div>
+<div class="n" style="left:20px;top:112px;width:220px;--k:1">Shop</div>
+<div class="n" style="left:300px;top:112px;width:220px;--k:2">Room planner</div>
+<div class="n" style="left:580px;top:112px;width:220px;--k:3">Stories</div>
+<div class="n" style="left:860px;top:112px;width:220px;--k:4">Visit</div>
+<div class="n" style="left:1140px;top:112px;width:220px;--k:5">Search</div>
+<div class="n" style="left:1420px;top:112px;width:220px;--k:6">Account</div>
+<div class="n grp" style="left:20px;top:212px;width:330px;height:192px;--k:7"><b>Category pages</b><div class="cols"><i>Furniture</i><i>By room</i><i>Edits</i><span>Seating</span><span>Living room</span><span>New</span><span>Tables</span><span>Kitchen</span><span>Vintage</span><span>Storage</span><span>Workspace</span><span>Under $500</span><span>Lighting</span><span>Bath, entry</span><span>Objects</span></div></div>
+<div class="n" style="left:1140px;top:212px;width:220px;--k:8">Search results</div>
+<div class="n grp" style="left:1420px;top:212px;width:220px;height:160px;--k:9"><ul><li>Orders</li><li>Saved pieces</li><li>Saved room</li><li>Details</li></ul></div>
+<div class="n" style="left:20px;top:500px;width:220px;--k:10">Product page</div>
+<div class="n" style="left:470px;top:500px;width:200px;--k:12">Bag</div>
+<div class="n" style="left:760px;top:500px;width:500px;--k:13">Checkout<span class="steps"><span>Contact</span><span>Delivery</span><span>Address</span><span>Payment</span></span></div>
+<div class="n" style="left:1350px;top:500px;width:220px;--k:14">Order placed</div>
+<span class="tag" style="left:428px;top:232px">See it in your room</span>
+</div></div>
+<aside>This is the sitemap I started with in FigJam, redrawn to match what I actually built. Home leads to six places: Shop, the room planner, Stories, Visit, search and the account. Shop opens category pages, grouped by furniture type, by room and by edits like Vintage or Under five hundred. Category pages and search both lead to the product page, and from there you can open the piece in the room planner, or add it to the bag and go through checkout in four steps to the order page.</aside>
 </section>
 
 <!-- 3 color -->
@@ -203,7 +291,7 @@ body.back{--dir:-1}
 .demo .msg.ok{background:#E6F4EA;color:#006B31}.demo .msg.ok i{background-color:#1FA05A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4 4 9-9'/%3E%3C/svg%3E")}
 .demo .msg.err{background:#FDECEC;color:#D70015;box-shadow:inset 0 0 0 1px #D70015}.demo .msg.err i{background-color:#D70015;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E")}
 </style>
-<section class="slide color body-sl" data-part="1" data-fx="color">
+<section class="slide color body-sl" data-part="2" data-fx="color">
 <h2 class="title words" style="margin-top:22px">Two layers of color: raw values, then roles.</h2>
 <div class="cwrap">
 <div>
@@ -237,7 +325,7 @@ body.back{--dir:-1}
 .type .side .pt h3,.type .side .pt p{grid-column:2}
 .type .side .pt h3{line-height:40px}
 </style>
-<section class="slide type body-sl" data-part="1" data-fx="type">
+<section class="slide type body-sl" data-part="2" data-fx="type">
 <h2 class="title words" style="margin-top:22px">One family, a clear scale, a 4-point grid.</h2>
 <div class="wrap">
 <div class="spec">
@@ -358,7 +446,7 @@ body.back{--dir:-1}
 .comp .side .pt h3,.comp .side .pt p{grid-column:2}
 .comp .side .pt h3{line-height:40px}
 </style>
-<section class="slide comp body-sl" data-part="1" data-fx="comp">
+<section class="slide comp body-sl" data-part="2" data-fx="comp">
 <h2 class="title words" style="margin-top:22px">12 components, every state drawn.</h2>
 <div class="wrap">
 <div class="board" id="board" data-in>
@@ -428,7 +516,7 @@ body.back{--dir:-1}
 .lv li.on{opacity:1}
 .lv li.on p{max-height:100px;opacity:1;margin-top:8px}
 </style>
-<section class="slide lv" data-part="2" data-live data-fx="live" data-steps="4">
+<section class="slide lv" data-part="3" data-live data-fx="live" data-steps="4">
 <div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>hyeeee.github.io/stille/</span><a class="ext" data-ext href="https://hyeeee.github.io/stille/" target="_blank" rel="noopener" title="Open the live site"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
 <div class="side">
 <h2 class="title words">The live site.</h2>
@@ -436,7 +524,7 @@ body.back{--dir:-1}
 </div>
 <aside>This is the live site. One: home reads like a magazine issue, numbered 01 to 06, with one Primary button on the cover. Two: every link in the Shop menu opens its own category page, and filters sit in a column. Three: a product page carries everything needed to decide on a one-of-one piece. Four: See it in your room opens the 3D planner with the piece placed. Five: bag, then checkout on one page in four steps.</aside>
 </section>
-<section class="slide lv lvm" data-part="2" data-live data-fx="live" data-steps="4">
+<section class="slide lv lvm" data-part="3" data-live data-fx="live" data-steps="4">
 <div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
 <h2 class="title words">Restructured, not shrunk.</h2>
@@ -453,7 +541,7 @@ body.back{--dir:-1}
 .learn .pt .ic svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .learn .pt h3{font-size:34px;line-height:1.18;white-space:nowrap}.learn .pt p{font-size:24px;margin-top:12px;white-space:nowrap}
 </style>
-<section class="slide learn body-sl" data-part="3">
+<section class="slide learn body-sl" data-part="4">
 <h2 class="title words" style="margin-top:22px">Three things I’d keep doing.</h2>
 <div class="grid">
 <div class="pt" data-in><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3 3 7.5l9 4.5 9-4.5z"/><path d="M3 12l9 4.5 9-4.5"/><path d="M3 16.5 12 21l9-4.5"/></svg></span><h3>System before screens</h3><p>Screens were assembled, not redrawn.</p></div>
@@ -497,7 +585,7 @@ const fit = () => {
 fit(); addEventListener('resize', fit);
 
 const slides = [...document.querySelectorAll('.slide')];
-const PARTS = ['Intro', 'System', 'Live', 'Close'];
+const PARTS = ['Intro', 'Research', 'System', 'Live', 'Close'];
 const progress = document.getElementById('progress');
 const segs = PARTS.map((name, p) => {
   const idx = slides.map((s, i) => +s.dataset.part === p ? i : -1).filter(i => i >= 0);
@@ -740,6 +828,9 @@ FX.type = { start(t, sl) {
   // two columns, each doubled so the upward drift loops without a seam
   el.innerHTML = COLS.map((c, k) => `<div class="tc" >${c.join('').repeat(2)}</div>`).join('');
 })();
+
+// sitemap: give each connector its real length so it draws in fully
+document.querySelectorAll('.smap svg.ln path:not(.dash)').forEach(p => p.style.setProperty('--len', Math.ceil(p.getTotalLength()) + 1));
 
 // steps and progress
 const stepsOf = sl => +(sl.dataset.steps || 0);
