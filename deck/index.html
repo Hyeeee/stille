@@ -651,17 +651,20 @@ FX.live = {
 // the cursor lives beside the iframe, in the same box, so page coordinates map straight onto it
 function cursorFor(f) {
   let c = f.parentNode.querySelector('.dcur');
-  if (!c) { c = document.createElement('div'); c.className = 'dcur'; f.parentNode.appendChild(c); c.style.transform = `translate(${f.offsetLeft + f.offsetWidth * .6}px,${f.offsetTop + f.offsetHeight * .7}px)`; }
+  if (!c) { c = document.createElement('div'); c.className = 'dcur'; f.parentNode.appendChild(c); }
   return c;
 }
 async function demo(sl, f, k, gen) {
   const live = () => sl._gen === gen && slides[cur] === sl;
   let w, d; try { w = f.contentWindow; d = f.contentDocument; } catch (_) { return; }
-  const c = cursorFor(f); c.classList.add('show');
-  const at = (x, y) => { c.style.transform = `translate(${f.offsetLeft + x}px,${f.offsetTop + y}px)`; };
+  const c = cursorFor(f);
+  // keep the whole circle inside the frame so it is never cut by the browser or phone edge
+  const at = (x, y) => { x = Math.max(18, Math.min(f.offsetWidth - 18, x)); y = Math.max(18, Math.min(f.offsetHeight - 18, y)); c.style.transform = `translate(${f.offsetLeft + x}px,${f.offsetTop + y}px)`; };
+  // first appearance: put it in place without travelling, then fade it in
+  const appear = async (x, y) => { if (c.classList.contains('show')) return; c.style.transition = 'none'; at(x, y); void c.offsetWidth; c.style.transition = ''; c.classList.add('show'); await sleep(350); };
   const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
   const q = sel => d.querySelector(sel);
-  const to = async (el, wait = 900) => { if (!el || !live()) return false; const p = box(el); at(p.x, p.y); await sleep(wait); return live(); };
+  const to = async (el, wait = 900) => { if (!el || !live()) return false; const p = box(el); if (!c.classList.contains('show')) { await appear(p.x + 60, p.y + 50); } at(p.x, p.y); await sleep(wait); return live(); };
   const tap = async el => { if (!el || !live()) return; c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap'); await sleep(160); el.click(); try { if (d.activeElement && d.activeElement !== d.body) d.activeElement.blur(); } catch (_) {} window.focus(); await sleep(500); };
   const scroll = async dy => { if (!live()) return; w.scrollBy({ top: dy, behavior: 'smooth' }); await sleep(1100); };
   const reveal = async el => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > w.innerHeight - 20) { w.scrollTo({ top: w.scrollY + r.top - w.innerHeight * .35, behavior: 'smooth' }); await sleep(800); } };
@@ -673,7 +676,7 @@ async function demo(sl, f, k, gen) {
     w.scrollTo({ top, behavior: 'smooth' }); await sleep(900); if (!live()) return;
     const spots = w.stillePlannerSpots().filter(p => p.y > 40 && p.y < w.innerHeight - 40 && p.x > 20 && p.x < w.innerWidth - 20); if (!spots.length) return;
     const s0 = spots.reduce((a, b) => (b.y > a.y ? b : a));   // the nearest piece on the floor
-    at(s0.x, s0.y); await sleep(1000); if (!live()) return;
+    await appear(s0.x + 60, s0.y + 50); at(s0.x, s0.y); await sleep(1000); if (!live()) return;
     const ev = (type, x, y) => cv.dispatchEvent(new w.PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, bubbles: true, isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
     c.classList.add('down'); ev('pointerdown', s0.x, s0.y);
     const dx = (s0.x > w.innerWidth / 2 ? -1 : 1) * Math.min(220, w.innerWidth * .25), dy = -40;
@@ -682,13 +685,20 @@ async function demo(sl, f, k, gen) {
     ev('pointerup', s0.x + dx, s0.y + dy); c.classList.remove('down'); c.style.transition = '';
   };
   const D = mobile ? [
-    async () => { await to(q('.hero .btn-primary, .btn-primary')); await scroll(520); },
+    async () => { const h = q('.section-head'); await to(q('.btn-primary')); at(w.innerWidth * .5, w.innerHeight * .6); await sleep(500); if (h) { w.scrollTo({ top: h.getBoundingClientRect().top + w.scrollY - 70, behavior: 'smooth' }); await sleep(1500); } },
     async () => { await to(q('.menu-btn')); await tap(q('.menu-btn')); await sleep(400); const t = q('.mobile-menu .m-toggle'); await to(t, 700); await tap(t); },
     async () => { const t = q('[data-filters-toggle]'); await reveal(t); await to(t); await tap(t); await sleep(700); const r = q('.facet-row'); await to(r, 700); await tap(r); },
     async () => { const s = q('.swatch[data-color="Beige"]'); await reveal(s); await to(s); await tap(s); await to(q('#add'), 800); },
     async () => { await sleep(600); await drag(); }
   ] : [
-    async () => { await to(q('.btn-primary')); await sleep(300); at(w.innerWidth * .5, w.innerHeight * .6); await scroll(640); await scroll(-640); },
+    async () => {
+      const shop = q('[data-dd="shop"] .dd-trigger, [data-dd="shop"] button');
+      await to(shop); await tap(shop); await sleep(1300);            // the Shop menu opens with every category
+      await tap(shop); await sleep(300);                              // and closes again
+      const s1 = d.querySelectorAll('.section-head');
+      at(w.innerWidth * .5, w.innerHeight * .55); await sleep(600);
+      for (const h of [s1[0], s1[1]]) { if (!h || !live()) break; w.scrollTo({ top: h.getBoundingClientRect().top + w.scrollY - 90, behavior: 'smooth' }); await sleep(1500); }   // 01 New this week, 02 The story
+    },
     async () => { const rows = d.querySelectorAll('.facet-row'); const r = rows[1] || rows[0]; await reveal(r); await to(r); await tap(r); await sleep(500); await to(rows[2], 700); await tap(rows[2]); },
     async () => { const s = q('.swatch[data-color="Beige"]'); await to(s); await tap(s); await sleep(300); await to(q('#add'), 900); },
     async () => { await sleep(500); await drag(); },
