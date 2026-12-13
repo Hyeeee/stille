@@ -408,6 +408,14 @@ body.back{--dir:-1}
 .lv.lvm .side{flex:0 0 820px}
 .lv .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px}
 .lv .side .title{font-size:60px}
+.dcur{position:absolute;left:0;top:0;z-index:5;width:0;height:0;pointer-events:none;opacity:0;transition:transform .9s cubic-bezier(.65,0,.35,1),opacity .3s}
+.dcur.show{opacity:1}
+.dcur::before{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;background:rgba(29,29,31,.16);border:2px solid rgba(29,29,31,.85);box-shadow:0 2px 8px rgba(0,0,0,.18);box-sizing:border-box;transition:transform .15s}
+.dcur.down::before,.dcur.tap::before{transform:scale(.8)}
+.dcur::after{content:"";position:absolute;left:-13px;top:-13px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(29,29,31,.6);box-sizing:border-box;opacity:0}
+.dcur.tap::after{animation:dtap .6s ease-out forwards}
+@keyframes dtap{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(2.4)}}
+.lv .phone .scr{position:relative}
 .lv ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
 /* numbered points: 01 to 05 sit in their own column so titles and lines align */
 .lv ol{counter-reset:pt}
@@ -432,7 +440,7 @@ body.back{--dir:-1}
 <div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
 <h2 class="title words">Restructured, not shrunk.</h2>
-<ol data-in><li data-go="index.html"><h3>Photo first</h3><p>The cover stacks; buttons go full width at 44 px.</p></li><li data-go="index.html" data-act="menu"><h3>The menu is a page</h3><p>Big links; Shop unfolds inside it.</p></li><li data-go="furniture.html?c=Tables"><h3>Same card, two across</h3><p>Filters open in place above the grid.</p></li><li data-go="product.html"><h3>Same order, stacked</h3><p>Add to bag stays full width near the top.</p></li><li data-go="planner.html"><h3>The planner on a phone</h3><p>The list moves under the canvas.</p></li></ol>
+<ol data-in><li data-go="index.html"><h3>Photo first</h3><p>The cover stacks; buttons go full width at 44 px.</p></li><li data-go="index.html"><h3>The menu is a page</h3><p>Big links; Shop unfolds inside it.</p></li><li data-go="furniture.html?c=Tables"><h3>Same card, two across</h3><p>Filters open in place above the grid.</p></li><li data-go="product.html"><h3>Same order, stacked</h3><p>Add to bag stays full width near the top.</p></li><li data-go="planner.html"><h3>The planner on a phone</h3><p>The list moves under the canvas.</p></li></ol>
 </div>
 <aside>The same site at 390, designed as its own layout. The cover puts the photo first and buttons go full width. The menu opens as a full page and Shop unfolds inside it. Grids keep the same card, two across. The product page keeps the desktop order, stacked. And the planner works on a phone, with the list under the canvas.</aside>
 </section>
@@ -615,7 +623,7 @@ function loadLive(sl) {
       const ext = sl.querySelector('[data-ext]'); if (ext) ext.href = 'https://hyeeee.github.io/stille/' + page;
       if (hooked === w.document) return; hooked = w.document;
       w.addEventListener('keydown', e => {
-        const field = e.target.closest && e.target.closest('input, textarea, select, canvas, [contenteditable]');
+        const field = e.target.closest && e.target.closest('input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]');
         if (e.key === 'PageDown' || (!field && e.key === 'ArrowRight')) { e.preventDefault(); nextK(); }
         else if (e.key === 'PageUp' || (!field && e.key === 'ArrowLeft')) { e.preventDefault(); prevK(); }
       });
@@ -623,23 +631,72 @@ function loadLive(sl) {
   });
 }
 
+// live slides: each point drives the real site in the frame, and a round cursor acts it out
 FX.live = {
   step(k, sl) {
     const lis = [...sl.querySelectorAll('li[data-go]')], li = lis[k]; if (!li) return;
     lis.forEach((x, j) => x.classList.toggle('on', j === k));
     const f = sl.querySelector('iframe'); loadLive(sl);
-    const act = () => { try {
-      const d = f.contentDocument, w = f.contentWindow;
-      if (li.dataset.act === 'menu') { const mb = d.querySelector('.menu-btn'); if (mb && mb.getAttribute('aria-expanded') !== 'true') mb.click(); }
-    } catch (_) {} };
+    const gen = sl._gen = (sl._gen || 0) + 1;
+    const run = () => setTimeout(() => demo(sl, f, k, gen), 350);
     try {
       const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
-      if (li.dataset.act === 'bag') { const k2 = 'stille:bag'; if (!JSON.parse(w.localStorage.getItem(k2) || '{}') || !Object.keys(JSON.parse(w.localStorage.getItem(k2) || '{}')).length) w.localStorage.setItem(k2, JSON.stringify({ 'sideboard-olive': 1, 'glass-candle': 2 })); }
-      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', () => setTimeout(act, 300), { once: true }); w.location.href = want.href; }
-      else { const mb = f.contentDocument.querySelector('.menu-btn'); if (mb && li.dataset.act !== 'menu' && mb.getAttribute('aria-expanded') === 'true') mb.click(); w.scrollTo({ top: 0, behavior: 'smooth' }); act(); }
+      if (li.dataset.act === 'bag') { const k2 = 'stille:bag'; if (!Object.keys(JSON.parse(w.localStorage.getItem(k2) || '{}') || {}).length) w.localStorage.setItem(k2, JSON.stringify({ 'sideboard-olive': 1, 'glass-candle': 2 })); }
+      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', run, { once: true }); w.location.href = want.href; }
+      else { const mb = f.contentDocument.querySelector('.menu-btn'); if (mb && mb.getAttribute('aria-expanded') === 'true') mb.click(); w.scrollTo({ top: 0, behavior: 'smooth' }); run(); }
     } catch (_) { f.src = SITE + li.dataset.go; }
   }
 };
+
+// the cursor lives beside the iframe, in the same box, so page coordinates map straight onto it
+function cursorFor(f) {
+  let c = f.parentNode.querySelector('.dcur');
+  if (!c) { c = document.createElement('div'); c.className = 'dcur'; f.parentNode.appendChild(c); c.style.transform = `translate(${f.offsetLeft + f.offsetWidth * .6}px,${f.offsetTop + f.offsetHeight * .7}px)`; }
+  return c;
+}
+async function demo(sl, f, k, gen) {
+  const live = () => sl._gen === gen && slides[cur] === sl;
+  let w, d; try { w = f.contentWindow; d = f.contentDocument; } catch (_) { return; }
+  const c = cursorFor(f); c.classList.add('show');
+  const at = (x, y) => { c.style.transform = `translate(${f.offsetLeft + x}px,${f.offsetTop + y}px)`; };
+  const box = el => { const r = el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
+  const q = sel => d.querySelector(sel);
+  const to = async (el, wait = 900) => { if (!el || !live()) return false; const p = box(el); at(p.x, p.y); await sleep(wait); return live(); };
+  const tap = async el => { if (!el || !live()) return; c.classList.remove('tap'); void c.offsetWidth; c.classList.add('tap'); await sleep(160); el.click(); try { if (d.activeElement && d.activeElement !== d.body) d.activeElement.blur(); } catch (_) {} window.focus(); await sleep(500); };
+  const scroll = async dy => { if (!live()) return; w.scrollBy({ top: dy, behavior: 'smooth' }); await sleep(1100); };
+  const reveal = async el => { if (!el) return; const r = el.getBoundingClientRect(); if (r.top < 60 || r.bottom > w.innerHeight - 20) { w.scrollTo({ top: w.scrollY + r.top - w.innerHeight * .35, behavior: 'smooth' }); await sleep(800); } };
+  const mobile = sl.classList.contains('lvm');
+  const drag = async () => {
+    for (let t = 0; t < 30 && !w.stillePlannerSpots; t++) await sleep(150);
+    const cv = q('.planner-3d'); if (!cv || !w.stillePlannerSpots || !live()) return;
+    const top = cv.getBoundingClientRect().top + w.scrollY - (mobile ? 70 : 20);
+    w.scrollTo({ top, behavior: 'smooth' }); await sleep(900); if (!live()) return;
+    const spots = w.stillePlannerSpots().filter(p => p.y > 40 && p.y < w.innerHeight - 40 && p.x > 20 && p.x < w.innerWidth - 20); if (!spots.length) return;
+    const s0 = spots.reduce((a, b) => (b.y > a.y ? b : a));   // the nearest piece on the floor
+    at(s0.x, s0.y); await sleep(1000); if (!live()) return;
+    const ev = (type, x, y) => cv.dispatchEvent(new w.PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, bubbles: true, isPrimary: true, button: 0, buttons: type === 'pointerup' ? 0 : 1 }));
+    c.classList.add('down'); ev('pointerdown', s0.x, s0.y);
+    const dx = (s0.x > w.innerWidth / 2 ? -1 : 1) * Math.min(220, w.innerWidth * .25), dy = -40;
+    c.style.transition = 'transform .05s linear';
+    for (let i = 1; i <= 28 && live(); i++) { const e = i / 28, x = s0.x + dx * e, y = s0.y + dy * e; ev('pointermove', x, y); at(x, y); await sleep(40); }
+    ev('pointerup', s0.x + dx, s0.y + dy); c.classList.remove('down'); c.style.transition = '';
+  };
+  const D = mobile ? [
+    async () => { await to(q('.hero .btn-primary, .btn-primary')); await scroll(520); },
+    async () => { await to(q('.menu-btn')); await tap(q('.menu-btn')); await sleep(400); const t = q('.mobile-menu .m-toggle'); await to(t, 700); await tap(t); },
+    async () => { const t = q('[data-filters-toggle]'); await reveal(t); await to(t); await tap(t); await sleep(700); const r = q('.facet-row'); await to(r, 700); await tap(r); },
+    async () => { const s = q('.swatch[data-color="Beige"]'); await reveal(s); await to(s); await tap(s); await to(q('#add'), 800); },
+    async () => { await sleep(600); await drag(); }
+  ] : [
+    async () => { await to(q('.btn-primary')); await sleep(300); at(w.innerWidth * .5, w.innerHeight * .6); await scroll(640); await scroll(-640); },
+    async () => { const rows = d.querySelectorAll('.facet-row'); const r = rows[1] || rows[0]; await reveal(r); await to(r); await tap(r); await sleep(500); await to(rows[2], 700); await tap(rows[2]); },
+    async () => { const s = q('.swatch[data-color="Beige"]'); await to(s); await tap(s); await sleep(300); await to(q('#add'), 900); },
+    async () => { await sleep(500); await drag(); },
+    async () => { const g = q('#go'); await reveal(g); await to(g, 1100); await tap(g); }
+  ];
+  try { await D[k](); } catch (_) {}
+}
+
 document.querySelectorAll('[data-jump]').forEach(li => li.addEventListener('click', e => { e.stopPropagation(); go(+li.dataset.jump - 1); }));
 document.querySelectorAll('.lv').forEach(sl => sl.querySelectorAll('li[data-go]').forEach((li, j) => li.addEventListener('click', e => { e.stopPropagation(); setStep(sl, j); })));
 

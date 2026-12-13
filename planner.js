@@ -396,6 +396,16 @@ document.addEventListener("stille:ready", function () {
       rot.hidden = !!WALL[it.id];
     }
 
+    // where each piece sits on screen (client coords of its footprint centre); the deck uses it to demo a drag
+    window.stillePlannerSpots = function () {
+      var r = cv.getBoundingClientRect();
+      return objs.map(function (h, i) {
+        h.updateMatrixWorld(true); box3.setFromObject(h.children[0], true);
+        v3.set((box3.min.x + box3.max.x) / 2, box3.min.y + (box3.max.y - box3.min.y) * 0.35, (box3.min.z + box3.max.z) / 2).project(camera);
+        return { i: i, id: state.items[i].id, x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height };
+      });
+    };
+
     function frame(now) {
       if (spin) {
         var t = Math.min(1, (now - spin.t0) / 450), e = 1 - Math.pow(1 - t, 3), it = state.items[spin.i];
