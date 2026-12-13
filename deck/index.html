@@ -720,7 +720,12 @@ FX.live = {
   step(k, sl) {
     const lis = [...sl.querySelectorAll('li[data-go]')];
     lis.forEach((x, j) => x.classList.toggle('on', j === k));
-    loadLive(sl);
+    const li = lis[k], f = sl.querySelector('iframe'); loadLive(sl); if (!li || !f) return;
+    try {
+      const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
+      if (w.location.pathname + w.location.search !== want.pathname + want.search) w.location.href = want.href;
+      else w.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (_) { f.src = SITE + li.dataset.go; }
   }
 };
 
