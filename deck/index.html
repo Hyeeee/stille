@@ -173,12 +173,11 @@ body.back{--dir:-1}
 .color .ramp .sw i{height:48px}
 .color .sw{flex:1;position:relative}
 .color .sw i{display:block;height:80px}
-/* palette: each ramp wipes open left to right as one band, labels follow */
-.color .strip,.color .ramp .row{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.65,0,.35,1) .45s}
-.color .ramp:nth-child(1) .row{transition-delay:.85s}.color .ramp:nth-child(2) .row{transition-delay:1s}
-.color.open .strip,.color.open .ramp .row{clip-path:inset(0 0 -40px 0)}
-.color .sw span,.color .ramp h4{opacity:0;transition:opacity .6s ease 1.5s}
-.color.open .sw span,.color.open .ramp h4{opacity:1}
+/* palette: chips arrive one after another, left to right, each easing up out of a soft blur */
+.color .sw{opacity:0;transform:translateY(14px);filter:blur(6px);transition:opacity .7s ease,transform .9s cubic-bezier(.16,1,.3,1),filter .7s ease;transition-delay:calc(var(--k) * 55ms + 450ms)}
+.color.open .sw{opacity:1;transform:none;filter:none}
+.color .ramp h4{opacity:0;transform:translateY(8px);transition:opacity .6s ease .95s,transform .8s cubic-bezier(.16,1,.3,1) .95s}
+.color.open .ramp h4{opacity:1;transform:none}
 .color .sw i.lt{box-shadow:inset 0 0 0 1px var(--line2)}
 .color .sw span{position:absolute;left:4px;bottom:0;font-family:'Jost',sans-serif;font-size:13px;color:var(--mute2)}
 .color .lower{margin-top:48px}
@@ -532,8 +531,8 @@ const ROLES = [['Background', [['bg/canvas','#FFFFFF'],['bg/subtle','#F5F5F7'],[
   ['Text', [['text/primary','#1D1D1F'],['text/secondary','#6E6E73'],['text/disabled','#AEAEB2'],['text/success','#00823C'],['text/danger','#D70015']]],
   ['Border', [['border/default','#D2D2D7'],['border/strong','#1D1D1F'],['border/subtle','#E5E5EA'],['border/success','#1FA05A'],['border/danger','#D70015']]],
   ['Icon', [['icon/primary','#1D1D1F'],['icon/secondary','#86868B'],['icon/on-primary','#FFFFFF'],['icon/success','#00823C'],['icon/danger','#D70015']]]];
-document.getElementById('ramps').innerHTML = [['Green', 'success', PRIM.filter(p => p[0][0] === 'g')], ['Red', 'error', PRIM.filter(p => p[0][0] === 'r')]].map(([h, use, ps]) =>
-  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="row">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
+document.getElementById('ramps').innerHTML = [['Green', 'success', PRIM.filter(p => p[0][0] === 'g')], ['Red', 'error', PRIM.filter(p => p[0][0] === 'r')]].map(([h, use, ps], ri) =>
+  `<div class="ramp"><h4>${h} <span>· ${use}</span></h4><div class="row">${ps.map(([n, c], k) => `<div class="sw" style="--k:${k + 13 + ri * 3}"><i class="${n.endsWith('50') ? 'lt' : ''}" style="background:${c}"></i><span>${n.slice(1)}</span></div>`).join('')}</div></div>`).join('');
 document.getElementById('roles').innerHTML = ROLES.map(([h, rs]) => `<div><h3>${h}</h3>${rs.map(([n, c]) => `<div class="role"><i style="background:${c}"></i>${n}</div>`).join('')}</div>`).join('');
 FX.color = { start(t) {
   const btn = document.getElementById('dBtn'), lab = btn.querySelector('span'), msg = document.getElementById('dMsg'), txt = msg.querySelector('span');
