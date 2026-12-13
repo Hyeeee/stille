@@ -668,7 +668,7 @@ FX.comp = { start(t) {
   const RUN = [
     async () => { // actions
       await sleep(700); $('bP').classList.add('hov'); await sleep(600); await tap($('bP')); await sleep(500); $('bP').classList.remove('hov'); $('bS').classList.add('hov'); await sleep(900); $('bS').classList.remove('hov');
-      await tap($('ibBag')); $('ibN').classList.add('on'); await sleep(600); await tap($('ibHeart')); $('ibHeart').classList.add('lk'); await sleep(600); $('ibSearch').classList.add('hov');
+      await tap($('ibBag')); await sleep(600); await tap($('ibHeart')); $('ibHeart').classList.add('lk'); await sleep(600); $('ibSearch').classList.add('hov');
     },
     async () => { // inputs
       await sleep(500); $('fIn').className = 'in focus'; await type('marin@'); await sleep(300); if (!alive(t)) return;
@@ -709,6 +709,7 @@ function loadLive(sl) {
       const page = w.location.pathname.split('/').pop().replace(/^index\.html$/, '') + w.location.search;
       if (url) url.textContent = 'hyeeee.github.io/stille/' + page;
       const ext = sl.querySelector('[data-ext]'); if (ext) ext.href = 'https://hyeeee.github.io/stille/' + page;
+      if (!w.document.getElementById('deck-hide')) { const st = w.document.createElement('style'); st.id = 'deck-hide'; st.textContent = '.bag-count{display:none!important}'; w.document.head.appendChild(st); }
       if (hooked === w.document) return; hooked = w.document;
       w.addEventListener('keydown', e => {
         const field = e.target.closest && e.target.closest('input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]');
@@ -722,17 +723,9 @@ function loadLive(sl) {
 // live slides: each point drives the real site in the frame, and a round cursor acts it out
 FX.live = {
   step(k, sl) {
-    const lis = [...sl.querySelectorAll('li[data-go]')], li = lis[k]; if (!li) return;
+    const lis = [...sl.querySelectorAll('li[data-go]')];
     lis.forEach((x, j) => x.classList.toggle('on', j === k));
-    const f = sl.querySelector('iframe'); loadLive(sl);
-    const gen = sl._gen = (sl._gen || 0) + 1;
-    const run = () => setTimeout(() => demo(sl, f, k, gen), 350);
-    try {
-      const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
-      if (li.dataset.act === 'bag') { const k2 = 'stille:bag'; if (!Object.keys(JSON.parse(w.localStorage.getItem(k2) || '{}') || {}).length) w.localStorage.setItem(k2, JSON.stringify({ 'sideboard-olive': 1, 'glass-candle': 2 })); }
-      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', run, { once: true }); w.location.href = want.href; }
-      else { const mb = f.contentDocument.querySelector('.menu-btn'); if (mb && mb.getAttribute('aria-expanded') === 'true') mb.click(); w.scrollTo({ top: 0, behavior: 'smooth' }); run(); }
-    } catch (_) { f.src = SITE + li.dataset.go; }
+    loadLive(sl);
   }
 };
 
