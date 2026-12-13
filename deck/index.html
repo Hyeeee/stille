@@ -642,7 +642,7 @@ FX.color = { start(t) {
     while (alive(t)) {
       reset(); show(...A); await sleep(900); if (!alive(t)) break;
       await press(); btn.classList.add('ok'); lab.textContent = 'Added to bag';
-      txt.textContent = 'In your bag. Ready for pickup in 2 days.'; msg.className = 'msg ok on'; await sleep(2600); if (!alive(t)) break;
+      txt.textContent = 'Added to your bag.'; msg.className = 'msg ok on'; await sleep(2600); if (!alive(t)) break;
       msg.className = 'msg'; await sleep(500); reset(); show(...B); await sleep(1100); if (!alive(t)) break;
       await press(); txt.textContent = 'Sorry, this piece is sold out.'; msg.className = 'msg err on'; await sleep(2800);
     }
