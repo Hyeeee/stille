@@ -515,7 +515,7 @@ body.back{--dir:-1}
 <div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>hyeeee.github.io/stille/</span><a class="ext" data-ext href="https://hyeeee.github.io/stille/" target="_blank" rel="noopener" title="Open the live site"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
 <div class="side">
 <h2 class="title words">Desktop mockup</h2>
-<ol data-in><li data-go="index.html"><h3>Home</h3><p>Like a magazine: new pieces, stories and rooms.</p></li><li data-go="furniture.html?c=Seating"><h3>Category and filters</h3><p>Each menu opens its own page, with filters.</p></li><li data-go="product.html"><h3>Product page</h3><p>Photos, story, price and delivery in one place.</p></li><li data-go="planner.html"><h3>Room planner</h3><p>Upload your room and move pieces around.</p></li><li data-go="bag.html" data-act="bag"><h3>Bag and checkout</h3><p>One page, with your order always in view.</p></li></ol>
+<ol data-in><li data-go="index.html"><h3>Home</h3><p>Like a magazine: new pieces, stories, the planner, rooms and the journal.</p></li><li data-go="furniture.html?c=Seating"><h3>Category and filters</h3><p>Each menu opens its own page, with filters on the left to find pieces faster.</p></li><li data-go="product.html"><h3>Product page</h3><p>Most pieces are one of a kind, so photos, story, price and delivery sit together.</p></li><li data-go="planner.html"><h3>Room planner</h3><p>Upload a photo of your room and move the furniture to see if it fits.</p></li><li data-go="bag.html" data-act="bag"><h3>Bag and checkout</h3><p>Checkout on one page, with your order always on the side.</p></li></ol>
 </div>
 <aside>This is the live site. Home: it feels like a magazine, with new pieces, stories, the room planner, rooms and small objects. Category and filters: each menu opens its own page, with filters on the left. Product page: everything you need for a one-of-a-kind piece in one place. Room planner: upload your room and move the furniture around. Bag and checkout: one page, with your order always on the side.</aside>
 </section>
@@ -523,7 +523,7 @@ body.back{--dir:-1}
 <div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
 <h2 class="title words">Mobile mockup</h2>
-<ol data-in><li data-go="index.html"><h3>Home</h3><p>Big photo first, full-width buttons.</p></li><li data-go="index.html"><h3>Menu</h3><p>Full screen, with Shop opening inside.</p></li><li data-go="furniture.html?c=Tables"><h3>Category</h3><p>The same cards, two in a row.</p></li></ol>
+<ol data-in><li data-go="index.html"><h3>Home</h3><p>The big photo comes first, and the buttons go full width so they’re easy to tap.</p></li><li data-go="index.html" data-act="menu"><h3>Menu</h3><p>It opens full screen with big links, and Shop opens right inside it.</p></li><li data-go="furniture.html?c=Tables"><h3>Category</h3><p>The same cards as desktop, two in a row, so you still see a lot at once.</p></li></ol>
 </div>
 <aside>The same site on a phone, with its own layout, not just smaller. Home: the photo comes first and the buttons are wide. Menu: a full page with big links. Category: two pieces in a row.</aside>
 </section>
@@ -726,10 +726,18 @@ FX.live = {
     const lis = [...sl.querySelectorAll('li[data-go]')];
     lis.forEach((x, j) => x.classList.toggle('on', j === k));
     const li = lis[k], f = sl.querySelector('iframe'); loadLive(sl); if (!li || !f) return;
+    // open the phone menu (with Shop expanded) on a "menu" point, close it on any other
+    const menu = () => { try {
+      const d = f.contentDocument, mb = d.querySelector('.menu-btn'), mm = d.getElementById('mobile-menu'); if (!mb || !mm) return;
+      const want = li.dataset.act === 'menu';
+      if (want === mm.hidden) mb.click();
+      const tg = d.querySelector('#mobile-menu .m-toggle');
+      if (want && tg && tg.getAttribute('aria-expanded') !== 'true') setTimeout(() => { try { tg.click(); } catch (_) {} }, 450);
+    } catch (_) {} };
     try {
       const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
-      if (w.location.pathname + w.location.search !== want.pathname + want.search) w.location.href = want.href;
-      else w.scrollTo({ top: 0, behavior: 'smooth' });
+      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', () => setTimeout(menu, 300), { once: true }); w.location.href = want.href; }
+      else { w.scrollTo({ top: 0, behavior: 'smooth' }); menu(); }
     } catch (_) { f.src = SITE + li.dataset.go; }
   }
 };
