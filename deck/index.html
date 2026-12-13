@@ -81,6 +81,10 @@ body.back{--dir:-1}
 .browser .bar{height:44px;display:flex;align-items:center;gap:8px;padding:0 18px;background:#F5F5F7;border-bottom:1px solid var(--line2)}
 .browser .bar i{width:12px;height:12px;border-radius:50%;background:#D2D2D7}
 .browser .bar span{margin:0 auto;font-size:16px;color:var(--mute);background:#fff;border-radius:6px;padding:4px 40px}
+.browser .bar .ext{position:absolute;right:10px;top:6px;width:32px;height:32px;border-radius:6px;background:#fff;display:grid;place-items:center;color:var(--ink);transition:background .2s}
+.browser .bar .ext:hover{background:#E5E5EA}
+.browser .bar .ext svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.browser .bar{position:relative}
 .browser .vp{position:relative;overflow:hidden}
 .browser .vp img{display:block;width:100%;will-change:transform}
 .phone{position:relative;width:360px;height:779px;border-radius:52px;background:var(--ink);padding:11px;box-shadow:0 30px 80px -30px rgba(29,29,31,.5)}
@@ -417,7 +421,7 @@ body.back{--dir:-1}
 .lv li.on p{max-height:100px;opacity:1;margin-top:8px}
 </style>
 <section class="slide lv" data-part="2" data-live data-fx="live" data-steps="4">
-<div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>stille.shop</span></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
+<div class="browser" data-in><div class="bar"><i></i><i></i><i></i><span data-url>hyeeee.github.io/stille/</span><a class="ext" data-ext href="https://hyeeee.github.io/stille/" target="_blank" rel="noopener" title="Open the live site"><svg viewBox="0 0 24 24"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div><iframe data-src="index.html" title="stille, live on desktop"></iframe></div>
 <div class="side">
 <h2 class="title words">The live site.</h2>
 <ol data-in><li data-go="index.html"><h3>A magazine issue</h3><p>Sections 01 to 06, one Primary button on the cover.</p></li><li data-go="furniture.html?c=Seating"><h3>One menu, real pages</h3><p>Every Shop link opens its own category, filters in a column.</p></li><li data-go="product.html"><h3>One piece, one page</h3><p>Photos, story, price and delivery, enough to decide.</p></li><li data-go="planner.html"><h3>Try it in your room</h3><p>A 3D planner at true scale, opened from any product.</p></li><li data-go="bag.html" data-act="bag"><h3>Bag to order</h3><p>Checkout on one page in four steps, the order always in view.</p></li></ol>
@@ -606,7 +610,9 @@ function loadLive(sl) {
   f.addEventListener('load', () => {
     try {
       const w = f.contentWindow, url = sl.querySelector('[data-url]');
-      if (url) url.textContent = 'stille.shop/' + (w.location.pathname.split('/').pop().replace(/\.html$/, '').replace(/^index$/, '') + w.location.search);
+      const page = w.location.pathname.split('/').pop().replace(/^index\.html$/, '') + w.location.search;
+      if (url) url.textContent = 'hyeeee.github.io/stille/' + page;
+      const ext = sl.querySelector('[data-ext]'); if (ext) ext.href = 'https://hyeeee.github.io/stille/' + page;
       if (hooked === w.document) return; hooked = w.document;
       w.addEventListener('keydown', e => {
         const field = e.target.closest && e.target.closest('input, textarea, select, canvas, [contenteditable]');
