@@ -272,15 +272,15 @@ body.back{--dir:-1}
 .color .roles h3{font-size:24px;font-weight:500;margin-bottom:12px}
 .color .role{display:flex;align-items:center;gap:14px;height:46px;font-size:20px;color:var(--ink2)}
 .color .role i{width:26px;height:26px;border-radius:4px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.demo{width:440px;border-radius:8px;padding:28px;background:var(--bg);color:var(--t1);transition:background .8s var(--ease),color .8s var(--ease);box-shadow:0 0 0 1px var(--bd)}
+.demo{position:relative;width:440px;border-radius:8px;padding:28px;background:var(--bg);color:var(--t1);transition:background .8s var(--ease),color .8s var(--ease);box-shadow:0 0 0 1px var(--bd)}
 .demo{--bg:#FFFFFF;--t1:#1D1D1F;--t2:#6E6E73;--bd:#E5E5EA;--btn:#1D1D1F;--on:#FFFFFF;--chip:#F5F5F7}
-.demo img{width:100%;height:210px;object-fit:cover;border-radius:3px;display:block}
+.demo img{width:100%;height:320px;object-fit:cover;border-radius:3px;display:block}
 .demo h4{margin:16px 0 4px;font-size:24px;font-weight:500}
 .demo p{font-size:18px;color:var(--t2);transition:color .8s}
 .demo .b{margin-top:18px;height:52px;border-radius:4px;background:#1D1D1F;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;font-size:19px;font-weight:500;transition:background .45s var(--ease),transform .15s}
 .demo .b.prs{transform:scale(.97);background:#48484A}
 .demo .b.ok::before{content:"";width:16px;height:9px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:translateY(-3px) rotate(-45deg)}
-.demo .msg{display:flex;align-items:center;white-space:nowrap;gap:10px;margin-top:14px;min-height:52px;padding:13px 14px;border-radius:4px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.demo .msg{position:absolute;left:0;right:0;top:calc(100% + 16px);display:flex;align-items:center;white-space:nowrap;gap:10px;padding:13px 14px;border-radius:4px;font-size:17px;line-height:1.35;opacity:0;transform:translateY(-6px);transition:opacity .4s var(--ease),transform .4s var(--ease)}
 .demo .msg i{width:18px;height:18px;border-radius:50%;flex:none;background-repeat:no-repeat;background-position:center;background-size:12px}
 .demo .msg.on{opacity:1;transform:none}
 .demo .msg.ok{background:#E6F4EA;color:#006B31}.demo .msg.ok i{background-color:#1FA05A;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4 4 9-9'/%3E%3C/svg%3E")}
