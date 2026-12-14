@@ -701,7 +701,7 @@ FX.comp = { start(t) {
 const SITE = /github\.io$|^localhost$|^127\./.test(location.hostname) ? '../' : 'site/';
 function loadLive(sl) {
   const f = sl && sl.querySelector('iframe[data-src]'); if (!f || f.src) return;
-  f.src = SITE + f.dataset.src;
+  f.src = fresh(SITE + f.dataset.src);
   let hooked = null;
   f.addEventListener('load', () => {
     try {
@@ -720,6 +720,9 @@ function loadLive(sl) {
   });
 }
 
+const STAMP = Date.now().toString(36);
+const fresh = u => u + (u.includes('?') ? '&' : '?') + 'v=' + STAMP;
+
 // live slides: each point drives the real site in the frame, and a round cursor acts it out
 FX.live = {
   step(k, sl) {
@@ -736,9 +739,10 @@ FX.live = {
     } catch (_) {} };
     try {
       const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
-      if (w.location.pathname + w.location.search !== want.pathname + want.search) { f.addEventListener('load', () => setTimeout(menu, 300), { once: true }); w.location.href = want.href; }
+      const here = new URL(w.location.href); here.searchParams.delete('v');
+      if (here.pathname + here.search !== want.pathname + want.search) { f.addEventListener('load', () => setTimeout(menu, 300), { once: true }); w.location.href = fresh(want.href); }
       else { w.scrollTo({ top: 0, behavior: 'smooth' }); menu(); }
-    } catch (_) { f.src = SITE + li.dataset.go; }
+    } catch (_) { f.src = fresh(SITE + li.dataset.go); }
   }
 };
 
