@@ -27,7 +27,6 @@
     <div class="pdp-info">
       <div class="title-block">
         <div class="badges" id="badges"><span class="card-badge">Vintage</span><span class="card-badge accent">One of one</span></div>
-        <p class="caption muted" id="lot">NO. 0418  ·  LONG ISLAND CITY, 1990s</p>
         <h1 class="display-s" id="name">Modular sideboard, olive</h1>
         <p class="headline-s" id="price">$3,800</p>
         <p class="body-m muted" id="desc">A steel and chrome sideboard from a design office in Long Island City. Two compartments with drop-down doors and an open shelf above. Every panel is original, the hinges are quiet, and the olive powder coat has a soft patina from thirty years of use.</p>
@@ -110,7 +109,6 @@ document.addEventListener("stille:ready", function () {
     $("#hero").outerHTML = photo(p.id, p.name, "hero");
     $("#pair").remove();
     $("#badges").innerHTML = p.badge ? '<span class="card-badge">' + p.badge + "</span>" : "";
-    $("#lot").textContent = (p.cat || "").toUpperCase();
     $("#name").textContent = p.name;
     $("#price").textContent = money(p.price) + (p.rent ? " a day" : "");
     $("#desc").textContent = p.desc || (p.detail + ". Chosen in our Ridgewood shop and photographed where it lives.");
