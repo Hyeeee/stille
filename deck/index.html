@@ -854,6 +854,7 @@ function setStep(sl, k) {
   sl.querySelectorAll('[data-only]').forEach(e => e.classList.toggle('shown', +e.dataset.only === k));
   const fx = FX[sl.dataset.fx]; if (fx && fx.step) fx.step(k, sl);
   updateProgress();
+  dispatchEvent(new Event('deckstate'));
 }
 function updateProgress() {
   const u = sl => stepsOf(sl) + 1;
@@ -902,6 +903,33 @@ addEventListener('touchend', e => { if (tx === null) return; const dx = e.change
 const fromHash = () => { const n = parseInt(location.hash.slice(1), 10); return n >= 1 && n <= slides.length ? n - 1 : 0; };
 addEventListener('hashchange', () => go(fromHash()));
 go(fromHash());
+window.__deck = { next: nextK, prev: prevK, go: i => go(i), get: () => ({ p: 'stille', i: cur, k: +(slides[cur].dataset.at || 0), n: slides.length, steps: stepsOf(slides[cur]) }) };
+}
+
+// phone remote: press R for a 4-digit code, then open the remote on the phone and type it.
+// The remote is shared by all the final decks; this deck tells it to show the stille script.
+{ const REMOTE = 'serene-pegasus-cd10d3.netlify.app/deck/remote.html';
+  let code = null; try { code = localStorage.getItem('remoteRoom'); } catch (_) {}
+  if (!/^\d{4}$/.test(code || '')) { code = String(Math.floor(1000 + Math.random() * 9000)); try { localStorage.setItem('remoteRoom', code); } catch (_) {} }
+  const ov = document.createElement('div'); ov.id = 'remoteCode';
+  ov.innerHTML = `<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and enter this code.</span><em id="rcState">Waiting for phone…</em></div>`;
+  document.body.appendChild(ov);
+  const st = document.createElement('style');
+  st.textContent = `#remoteCode{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(29,29,31,.28);backdrop-filter:blur(6px)}#remoteCode.on{display:grid}#remoteCode>div{background:#fff;border-radius:8px;padding:44px 60px;text-align:center;color:#1D1D1F;font-family:Jost,system-ui,sans-serif;max-width:620px;box-shadow:0 24px 80px rgba(0,0,0,.18)}#remoteCode small{display:block;font-size:16px;color:#86868B;letter-spacing:.02em}#remoteCode b{display:block;font-size:96px;font-weight:500;letter-spacing:.1em;margin:6px 0 12px}#remoteCode span{display:block;font-size:18px;color:#6E6E73;line-height:1.5}#remoteCode u{text-decoration:none;color:#1D1D1F}#remoteCode em{display:block;margin-top:18px;font-style:normal;font-size:15px;color:#86868B}#remoteCode.ok em{color:#1F7A3D}`;
+  document.head.appendChild(st);
+  addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey) return; if (e.code === 'KeyR' || e.key === 'r' || e.key === 'R' || e.key === 'ㄱ') ov.classList.toggle('on'); else if (e.key === 'Escape') ov.classList.remove('on'); });
+  ov.addEventListener('click', e => { e.stopPropagation(); ov.classList.remove('on'); });
+  import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({ createClient }) => {
+    const sb = createClient('https://odlwbkeurhichjonmxdo.supabase.co', 'sb_publishable_z05H9o7OsZChuGLKcYWLcA_ARuRIpQs', { auth: { persistSession: false } });
+    const ch = sb.channel('deck-remote-' + code, { config: { broadcast: { self: false } } });
+    const send = () => { if (window.__deck) ch.send({ type: 'broadcast', event: 'state', payload: window.__deck.get() }); };
+    ch.on('broadcast', { event: 'cmd' }, ({ payload }) => { const d = window.__deck; if (!d || !payload) return;
+      if (payload.a === 'next') d.next(); else if (payload.a === 'prev') d.prev(); else if (payload.a === 'go') d.go(+payload.i);
+      else if (payload.a === 'hello') { ov.classList.add('ok'); document.getElementById('rcState').textContent = 'Phone connected'; setTimeout(() => ov.classList.remove('on'), 900); }
+      send(); });
+    ch.subscribe(s => { if (s === 'SUBSCRIBED') send(); });
+    addEventListener('deckstate', send);
+  }).catch(() => { document.getElementById('rcState').textContent = 'Could not reach the remote service'; });
 }
 </script>
 </body>
