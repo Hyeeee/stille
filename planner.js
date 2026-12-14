@@ -47,11 +47,19 @@ document.addEventListener("stille:ready", function () {
         '<button class="icon-btn" type="button" data-act="delete" aria-label="Remove selected piece" disabled>' + icon("trash") + "</button>" +
         '<span class="divider"></span><span class="hint caption">DRAG TO MOVE  ·  TURN  ·  SWAP</span></div>' +
     "</div>" +
-    '<div class="room-panel"><p class="caption muted" data-count></p><div data-list></div>' +
+    '<div class="room-panel"><button class="room-head" type="button" aria-expanded="true" data-panel-toggle><span class="caption muted" data-count></span><span class="room-head-r"><span class="room-head-total label-m" data-total-mini></span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></span></button>' +
+      '<div class="room-body"><div class="room-body-in"><div data-list></div>' +
       '<div class="room-add"><label class="sr-only" for="add-piece">Add a piece</label><select id="add-piece"><option value="">Add a piece…</option>' +
       placeable.map(function (k) { return '<option value="' + k + '">' + esc(byId[k].name) + " · " + money(byId[k].price) + "</option>"; }).join("") + "</select></div>" +
       '<div class="room-total title-s"><span>Total</span><span data-total></span></div>' +
-      '<button class="btn btn-primary btn-block" type="button" data-add-all>Add all to bag</button></div></div>';
+      '<button class="btn btn-primary btn-block" type="button" data-add-all>Add all to bag</button></div></div></div></div>';
+
+  /* fold the side panel down to its header, so the photo shows */
+  root.addEventListener("click", function (e) {
+    var pt = e.target.closest("[data-panel-toggle]"); if (!pt) return;
+    var pn = pt.closest(".room-panel"), shut = !pn.classList.contains("is-collapsed");
+    pn.classList.toggle("is-collapsed", shut); pt.setAttribute("aria-expanded", String(!shut));
+  });
 
   var canvasBox = root.querySelector(".planner"), cv = root.querySelector(".planner-3d"), sel = root.querySelector(".sel3d");
   function save() { store.set("planner-3d", state); }
@@ -63,7 +71,8 @@ document.addEventListener("stille:ready", function () {
       return '<div class="room-item">' + photo(it.id, p.name) + '<div class="t"><p class="label-m">' + esc(p.name) + '</p><p class="body-s muted">' + esc(p.detail) +
         '</p></div><p class="label-m">' + money(p.price) + '</p><button class="remove" type="button" data-remove="' + i + '" aria-label="Remove ' + esc(p.name) + '">' + icon("close", "sm") + "</button></div>";
     }).join("") || '<p class="body-s muted">Add a piece to start.</p>';
-    root.querySelector("[data-total]").textContent = money(state.items.reduce(function (s, it) { return s + byId[it.id].price; }, 0));
+    var tot = money(state.items.reduce(function (s, it) { return s + byId[it.id].price; }, 0));
+    root.querySelector("[data-total]").textContent = tot; root.querySelector("[data-total-mini]").textContent = tot;
     root.querySelectorAll(".toolbar [data-act]").forEach(function (b) {
       // wall pieces hang flat, so they move but do not turn
       b.disabled = selected === null || (b.getAttribute("data-act") === "rotate" && !!WALL[(state.items[selected] || {}).id]);
