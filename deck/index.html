@@ -344,7 +344,7 @@ body.back{--dir:-1}
 .bhd .pg{display:flex;gap:8px}.bhd .pg i{width:44px;height:3px;border-radius:2px;background:var(--line2);overflow:hidden;position:relative}
 .bhd .pg i::after{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(0);transform-origin:left}
 .bhd .pg i.done::after{transform:none}.bhd .pg i.run::after{transform:none;transition:transform var(--dur,6s) linear}
-.bpage{position:absolute;inset:118px 48px 48px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;align-items:center;gap:28px 56px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s var(--ease);pointer-events:none}
+.bpage{position:absolute;inset:118px 48px 48px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;align-items:start;gap:72px 56px;opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .7s var(--ease);pointer-events:none}
 .bpage.on{opacity:1;transform:none}
 .bpage .lb{font-size:17px;font-weight:500;color:var(--mute);margin-bottom:14px}
 .bc svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
