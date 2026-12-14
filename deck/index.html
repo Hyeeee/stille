@@ -732,7 +732,7 @@ FX.live = {
       const want = li.dataset.act === 'menu';
       if (want === mm.hidden) mb.click();
       const tg = d.querySelector('#mobile-menu .m-toggle');
-      if (want && tg && tg.getAttribute('aria-expanded') !== 'true') setTimeout(() => { try { tg.click(); } catch (_) {} }, 450);
+      if (want && tg && tg.getAttribute('aria-expanded') !== 'true') setTimeout(() => { try { tg.click(); } catch (_) {} }, 1000);
     } catch (_) {} };
     try {
       const w = f.contentWindow, want = new URL(SITE + li.dataset.go, location.href);
