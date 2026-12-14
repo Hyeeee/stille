@@ -909,10 +909,9 @@ window.__deck = { next: nextK, prev: prevK, go: i => go(i), get: () => ({ p: 'st
 // phone remote: press R for a 4-digit code, then open the remote on the phone and type it.
 // The remote is shared by all the final decks; this deck tells it to show the stille script.
 { const REMOTE = 'serene-pegasus-cd10d3.netlify.app/deck/remote.html';
-  let code = null; try { code = localStorage.getItem('remoteRoom'); } catch (_) {}
-  if (!/^\d{4}$/.test(code || '')) { code = String(Math.floor(1000 + Math.random() * 9000)); try { localStorage.setItem('remoteRoom', code); } catch (_) {} }
+  const code = '3';   // each final deck has its own one-digit code: 1 Atmos, 2 Pottery, 3 stille, 4 Authenticity Works
   const ov = document.createElement('div'); ov.id = 'remoteCode';
-  ov.innerHTML = `<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and enter this code.</span><em id="rcState">Waiting for phone…</em></div>`;
+  ov.innerHTML = `<div><small>Phone remote</small><b>${code}</b><span>Open <u>${REMOTE}</u> on your phone and tap <b style="font:inherit;font-weight:700;letter-spacing:0;display:inline;margin:0">stille</b>.</span><em id="rcState">Waiting for phone…</em></div>`;
   document.body.appendChild(ov);
   const st = document.createElement('style');
   st.textContent = `#remoteCode{position:fixed;inset:0;z-index:500;display:none;place-items:center;background:rgba(29,29,31,.28);backdrop-filter:blur(6px)}#remoteCode.on{display:grid}#remoteCode>div{background:#fff;border-radius:8px;padding:44px 60px;text-align:center;color:#1D1D1F;font-family:Jost,system-ui,sans-serif;max-width:620px;box-shadow:0 24px 80px rgba(0,0,0,.18)}#remoteCode small{display:block;font-size:16px;color:#86868B;letter-spacing:.02em}#remoteCode b{display:block;font-size:96px;font-weight:500;letter-spacing:.1em;margin:6px 0 12px}#remoteCode span{display:block;font-size:18px;color:#6E6E73;line-height:1.5}#remoteCode u{text-decoration:none;color:#1D1D1F}#remoteCode em{display:block;margin-top:18px;font-style:normal;font-size:15px;color:#86868B}#remoteCode.ok em{color:#1F7A3D}`;
