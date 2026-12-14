@@ -374,7 +374,7 @@ a.account-row:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* ---------- category ---------- */
 .cat-header { padding: var(--space-6xl) var(--page-x) var(--space-4xl); max-width: var(--max); margin: 0 auto; display: flex; flex-direction: column; gap: var(--space-2xl); }
 .title-row { display: flex; gap: var(--space-5xl); align-items: flex-end; justify-content: space-between; }
-.title-row .intro { width: 420px; display: flex; flex-direction: column; gap: var(--space-md); }
+.title-row .intro { display: none; }
 .cat-cover { display: flex; gap: var(--space-2xl); padding: 0 var(--page-x) var(--space-5xl); max-width: var(--max); margin: 0 auto; }
 .cat-cover .wide { flex: 864; aspect-ratio: 864 / 480; }
 .cat-cover .narrow { flex: 424; aspect-ratio: 424 / 480; }

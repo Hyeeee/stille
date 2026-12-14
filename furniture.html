@@ -18,7 +18,6 @@
     <div class="title-row">
       <h1 class="display-l" id="cat-title">Furniture</h1>
       <div class="intro">
-        <p class="body-l muted" id="cat-intro">Tables, storage and seating, new and vintage. Most of it is one of one, so when it is gone it is gone.</p>
         <p class="caption faint" id="cat-meta">UPDATED THURSDAY</p>
       </div>
     </div>
@@ -113,7 +112,6 @@ document.addEventListener("stille:ready", function () {
   /* header */
   document.title = C.title + " — stille";
   document.getElementById("cat-title").textContent = C.title;
-  document.getElementById("cat-intro").textContent = C.intro;
   document.getElementById("cat-meta").textContent = base.length + " PIECES  ·  UPDATED THURSDAY";
   document.getElementById("crumb").innerHTML = '<a href="index.html">HOME</a>  /  <a href="furniture.html">SHOP</a>  /  ' +
     (C.parent ? '<a href="furniture.html">FURNITURE</a>  /  ' : C.room ? "ROOMS  /  " : "") + esc(C.title.toUpperCase());

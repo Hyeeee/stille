@@ -29,7 +29,7 @@ document.addEventListener("stille:ready", function () {
   var acct = store.get("account", null), root = $("#acct");
   if (!acct) {
     root.innerHTML = '<header class="cat-header"><p class="caption muted"><a href="index.html">HOME</a>  /  ACCOUNT</p><div class="title-row"><h1 class="display-l">Account</h1>' +
-      '<div class="intro"><p class="body-l muted">Keep your orders, saved pieces and planned rooms in one place.</p></div></div></header>' +
+      '</div></header>' +
       '<section class="auth">' +
       '<form class="auth-card" id="signin" novalidate><h2 class="headline-s">Sign in</h2>' +
         '<div class="field"><label class="label-m" for="s-email">Email</label><input id="s-email" type="email" autocomplete="email" required><p class="helper"></p></div>' +
