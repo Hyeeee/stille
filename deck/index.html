@@ -365,6 +365,10 @@ body.back{--dir:-1}
 .ib .n{position:absolute;left:50%;top:50%;margin:4px 0 0;font-size:9px;font-weight:600;line-height:1;color:#fff;transform:translate(-50%,-50%) scale(0);transition:transform .3s var(--ease)}
 .ib .n.on{transform:translate(-50%,-50%) scale(1)}
 /* icons */
+.tlinks{display:flex;gap:32px;align-items:center;flex-wrap:wrap}
+.tl{display:inline-flex;align-items:center;gap:6px;font-size:18px;font-weight:500;color:var(--ink);padding-bottom:4px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .45s var(--ease)}
+.tl.m{color:var(--mute)}.tl.hov{background-size:100% 1.5px}
+.tl svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s var(--ease)}.tl.hov svg{transform:translateX(4px)}
 .icons{display:grid;grid-template-columns:repeat(8,40px);gap:14px 18px;color:var(--ink)}
 .icons svg{width:26px;height:26px;opacity:0;transform:translateY(6px);transition:opacity .4s ease,transform .5s var(--ease)}
 .bpage.on .icons svg{opacity:1;transform:none;transition-delay:calc(var(--k) * 45ms + 200ms)}
@@ -440,13 +444,13 @@ body.back{--dir:-1}
 <h2 class="title words" style="margin-top:22px">Components</h2>
 <div class="wrap">
 <div class="board" id="board" data-in>
-<div class="bhd"><b id="bTitle">Basics<span>1 / 3</span></b><div class="pg" id="bPg"><i></i><i></i><i></i></div></div>
+<div class="bhd"><b id="bTitle">Actions<span>1 / 3</span></b><div class="pg" id="bPg"><i></i><i></i><i></i></div></div>
 
-<div class="bpage bc" data-name="Basics">
+<div class="bpage bc" data-name="Actions">
 <div><p class="lb">Button</p><div class="btns"><span class="btn p" id="bP"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>Shop new arrivals</span><span class="btn s" id="bS"><svg viewBox="0 0 24 24"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Open planner</span><span class="btn d sm">Remove</span><span class="btn x sm">Disabled</span></div></div>
 <div><p class="lb">Icon button</p><div class="ibs"><span class="ib f" id="ibBag"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b class="n" id="ibN">1</b></span><span class="ib o" id="ibHeart"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span><span class="ib g" id="ibSearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg></span><span class="ib o sm"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/></svg></span><span class="ib g sm"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span></div></div>
-<div><p class="lb">Icons</p><div class="icons" id="icons"></div></div>
-<div><p class="lb">Badge</p><div class="badges"><span class="badge i">Vintage</span><span class="badge a">New</span><span class="badge n">One of one</span><span class="badge dg" id="bdSold">Sold out</span></div></div>
+<div><p class="lb">Filter chip</p><div class="chips" id="chips"><span class="chip on"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>All</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Seating</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Tables</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Storage</span></div></div>
+<div><p class="lb">Text link</p><div class="tlinks"><span class="tl" id="tl1">See all new arrivals<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="tl m" id="tl2">Read the story<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
 </div>
 
 <div class="bpage bc" data-name="Inputs">
@@ -457,16 +461,16 @@ body.back{--dir:-1}
 </div>
 
 <div class="bpage bc" data-name="Content">
-<div><p class="lb">Filter chip</p><div class="chips" id="chips"><span class="chip on"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>All</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Seating</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Tables</span><span class="chip"><svg viewBox="0 0 16 16"><path d="M3 8l3 3 7-7"/></svg>Storage</span></div></div>
+<div><p class="lb">Badge</p><div class="badges"><span class="badge i">Vintage</span><span class="badge a">New</span><span class="badge n">One of one</span><span class="badge dg" id="bdSold">Sold out</span></div></div>
 <div><p class="lb">Alert</p><div class="alerts" id="alerts"><div class="al inf"><i></i>Delivery days are Thursday to Sunday.</div><div class="al ok"><i></i>Saved. We’ll hold it for 24 hours.</div><div class="al er"><i></i>That date is full. Pick another day.</div></div></div>
 <div><p class="lb">Product card</p><div class="card" id="pcard"><div class="ph2"><img src="img/cover_photo.jpg" alt=""><span class="badge a">New</span><span class="ib" id="pcHeart"><svg viewBox="0 0 24 24"><path class="hf" d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg></span></div><div><h4>Totem floor lamp</h4><p>Oak, paper shade</p><p style="color:var(--ink);font-size:18px;margin-top:6px">$980</p></div></div></div>
 <div><p class="lb">Nav bar</p><div class="navs"><div class="mnav"><b>stille</b><span id="nShop">Shop</span><span>Room planner</span><span>Stories</span><span>Visit</span><span class="r"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span class="bg"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em id="nBag">1</em></span></span></div><div class="mnav m"><b>stille</b><span class="r"><span class="bg"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span><svg viewBox="0 0 24 24"><path d="M4 9h16M4 15h16"/></svg></span></div></div></div>
 </div>
 </div>
 <div class="side">
-<div class="pt" data-in><h3>Basics</h3><p>Buttons, icon buttons, icons and badges used across the site.</p></div>
+<div class="pt" data-in><h3>Actions</h3><p>Buttons, icon buttons, filter chips and text links.</p></div>
 <div class="pt" data-in><h3>Inputs</h3><p>Text field, checkbox, radio and switch run checkout, delivery and filters.</p></div>
-<div class="pt" data-in><h3>Content</h3><p>Filter chips, alerts, the product card and the nav bar.</p></div>
+<div class="pt" data-in><h3>Content</h3><p>Badges, alerts, the product card and the nav bar.</p></div>
 </div>
 </div>
 <aside>The Figma file has twelve components, and the board walks through them four at a time. First the actions: buttons with hover and press, icon buttons for save and bag, the icon set, and badges. Then the inputs: the email field going from focus to an error and back, checkboxes, radio buttons for delivery, and switches for filters. Last the content: filter chips, inline alerts, the product card and the nav bar. Every one has its disabled or error state drawn, and selected states use a check or a fill, never color alone.</aside>
@@ -651,19 +655,21 @@ FX.comp = { start(t) {
   const tap = async el => { el.classList.add('prs'); await sleep(150); el.classList.remove('prs'); };
   // icon set from the Figma file, drawn once
   const IC = ['M5 12h14M13 6l6 6-6 6','M7 17L17 7M9 7h8v8','M12 5v14M5 12h14','M5 12l5 5 9-10','M6 6l12 12M18 6L6 18','M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z','M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13zM16 16l4 4','M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2','M4 9h16M4 15h16','M6 9l6 6 6-6','M3 20V9l9-5 9 5v11M8 20v-6h8v6','M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5','M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4','M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13','M12 4a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM4 21c1-4 4-6 8-6s7 2 8 6','M12 16V4M7 9l5-5 5 5M4 20h16'];
-  const box = $('icons'); if (!box.children.length) box.innerHTML = IC.map((d, k) => `<svg viewBox="0 0 24 24" style="--k:${k}"><path d="${d}"/></svg>`).join('');
+  const box = $('icons'); if (box && !box.children.length) box.innerHTML = IC.map((d, k) => `<svg viewBox="0 0 24 24" style="--k:${k}"><path d="${d}"/></svg>`).join('');
   const reset = () => {
     ['bP', 'bS', 'ibSearch'].forEach(i => $(i).classList.remove('hov')); $('ibHeart').classList.remove('lk'); $('ibN').classList.remove('on');
     $('fIn').className = 'in'; $('fTx').innerHTML = '<span class="ph">name@email.com</span>'; $('fHelp').className = 'help'; $('fHelp').textContent = 'We only send new drops, once a week';
     [...$('cbs').children, ...$('sws').children].forEach(o => o.classList.remove('on')); [...$('rds').children].forEach((o, k) => o.classList.toggle('on', k === 0));
     [...$('chips').children].forEach((c, k) => c.classList.toggle('on', k === 0)); [...$('alerts').children].forEach(a => a.classList.remove('on'));
-    $('pcard').classList.remove('hov'); $('pcHeart').classList.remove('lk'); $('nShop').classList.remove('hov'); $('nBag').classList.remove('on');
+    $('pcard').classList.remove('hov'); $('pcHeart').classList.remove('lk'); $('nShop').classList.remove('hov'); $('nBag').classList.remove('on'); ['tl1', 'tl2'].forEach(i => $(i).classList.remove('hov'));
   };
   const type = async (s, base = '') => { for (let i = 1; i <= s.length; i++) { if (!alive(t)) return; $('fTx').innerHTML = base + s.slice(0, i) + '<span class="car"></span>'; await sleep(80); } };
   const RUN = [
     async () => { // actions
       await sleep(700); $('bP').classList.add('hov'); await sleep(600); await tap($('bP')); await sleep(500); $('bP').classList.remove('hov'); $('bS').classList.add('hov'); await sleep(900); $('bS').classList.remove('hov');
-      await tap($('ibBag')); await sleep(600); await tap($('ibHeart')); $('ibHeart').classList.add('lk'); await sleep(600); $('ibSearch').classList.add('hov');
+      await tap($('ibBag')); await sleep(500); await tap($('ibHeart')); $('ibHeart').classList.add('lk'); await sleep(400); if (!alive(t)) return;
+      const ch = $('chips').children; ch[0].classList.remove('on'); ch[2].classList.add('on'); await sleep(450); ch[3].classList.add('on'); await sleep(500);
+      $('tl1').classList.add('hov'); await sleep(900); $('tl1').classList.remove('hov'); $('tl2').classList.add('hov');
     },
     async () => { // inputs
       await sleep(500); $('fIn').className = 'in focus'; await type('marin@'); await sleep(300); if (!alive(t)) return;
@@ -673,7 +679,7 @@ FX.comp = { start(t) {
       const r = $('rds').children; r[0].classList.remove('on'); r[1].classList.add('on'); await sleep(450); $('sws').children[0].classList.add('on'); await sleep(450); $('sws').children[1].classList.add('on');
     },
     async () => { // content
-      const ch = $('chips').children; await sleep(600); ch[0].classList.remove('on'); ch[2].classList.add('on'); await sleep(500); ch[3].classList.add('on');
+      await sleep(400);
       const al = [...$('alerts').children]; for (const a of al) { if (!alive(t)) return; al.forEach(x => x.classList.remove('on')); await sleep(250); a.classList.add('on'); await sleep(1100); }
       await sleep(300); $('pcard').classList.add('hov'); await sleep(500); await tap($('pcHeart')); $('pcHeart').classList.add('lk');
       await sleep(500); $('nShop').classList.add('hov'); await sleep(600); $('nBag').classList.add('on');
