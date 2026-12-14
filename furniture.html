@@ -30,19 +30,21 @@
   </div>
 
   <div class="cat-layout">
-    <button class="btn btn-secondary btn-sm filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span></button>
     <aside class="filters" id="filters" aria-label="Filters">
-      <div class="filters-head"><p class="title-s">Filter</p><button class="label-m clear" type="button" data-clear hidden>Clear all</button></div>
+      <div class="filters-head"><p class="title-s">Filter</p><button class="label-m clear" type="button" data-clear hidden>Clear all</button><button class="icon-btn sheet-close" type="button" aria-label="Close filters" data-filters-close><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
       <div id="facets"></div>
+      <div class="sheet-foot"><button class="btn btn-primary btn-block" type="button" data-filters-close data-sheet-show>Show pieces</button></div>
     </aside>
+    <div class="filters-scrim" data-filters-close hidden></div>
 
     <section class="cat-main" aria-labelledby="cat-title">
       <div class="cat-bar">
         <p class="caption muted" id="count"></p>
         <div class="filter-actions">
-          <a class="btn btn-secondary btn-sm" href="planner.html"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg>Show in my room</a>
+          <button class="btn btn-secondary btn-sm filters-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filters-toggle><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filter</span></button>
+          <a class="btn btn-secondary btn-sm" href="planner.html"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11"/><path d="M8 20v-6h8v6"/></svg><span class="lbl-long">Show in my room</span><span class="lbl-short">In my room</span></a>
           <div class="sort-wrap">
-            <button class="btn btn-secondary btn-sm" type="button" aria-haspopup="menu" aria-expanded="false" data-sort-btn><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span>Sort: Newest</span></button>
+            <button class="btn btn-secondary btn-sm" type="button" aria-haspopup="menu" aria-expanded="false" data-sort-btn><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><span class="lbl-long">Sort: Newest</span><span class="lbl-short">Newest</span></button>
             <div class="sort-menu" role="menu" hidden>
               <button role="menuitemradio" aria-checked="true" data-sort="new">Newest</button>
               <button role="menuitemradio" aria-checked="false" data-sort="low">Price, low to high</button>
@@ -166,6 +168,7 @@ document.addEventListener("stille:ready", function () {
     if (C.editorial && !active && sort === "new" && vis.length > 4) vis.splice(3, 0, editorial);
     document.getElementById("cat-grid").innerHTML = ids.length ? vis.join("") : '<p class="empty-state body-l">Nothing matches these filters. Try removing one.</p>';
     document.getElementById("count").textContent = ids.length + (ids.length === 1 ? " PIECE" : " PIECES");
+    document.querySelector("[data-sheet-show]").textContent = ids.length ? "Show " + ids.length + (ids.length === 1 ? " piece" : " pieces") : "No pieces match";
     document.getElementById("showing").textContent = ids.length ? "SHOWING " + Math.min(shown, ids.length) + " OF " + ids.length : "";
     document.getElementById("more").hidden = shown >= ids.length;
   }
@@ -174,17 +177,29 @@ document.addEventListener("stille:ready", function () {
     on[+b.getAttribute("data-g")][b.getAttribute("data-o")] = b.checked; shown = step; render();
     var again = document.getElementById(b.id); if (again) again.focus();
   });
+  /* filters: a column on desktop, a bottom sheet on phones */
+  var mobileQ = window.matchMedia("(max-width: 760px)");
+  function sheet(open) {
+    var f = document.getElementById("filters"), scrim = document.querySelector(".filters-scrim"), t = document.querySelector("[data-filters-toggle]");
+    if (open) { scrim.hidden = false; requestAnimationFrame(function () { scrim.classList.add("is-open"); f.classList.add("is-open"); }); }
+    else { f.classList.remove("is-open"); scrim.classList.remove("is-open"); setTimeout(function () { if (!f.classList.contains("is-open")) scrim.hidden = true; }, 450); }
+    t.setAttribute("aria-expanded", open);
+    document.body.style.overflow = open && mobileQ.matches ? "hidden" : "";
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && document.getElementById("filters").classList.contains("is-open")) sheet(false); });
   document.addEventListener("click", function (e) {
     if (e.target.closest("[data-clear]")) { on = GROUPS.map(function () { return {}; }); shown = step; render(); }
     var t = e.target.closest("[data-filters-toggle]");
-    if (t) { var f = document.getElementById("filters"), open = !f.classList.contains("is-open"); f.classList.toggle("is-open", open); t.setAttribute("aria-expanded", open); }
+    if (t) sheet(!document.getElementById("filters").classList.contains("is-open"));
+    if (e.target.closest("[data-filters-close]")) sheet(false);
     var sb = e.target.closest("[data-sort-btn]"), menu = document.querySelector(".sort-menu");
     if (sb) { menu.hidden = !menu.hidden; sb.setAttribute("aria-expanded", !menu.hidden); return; }
     var s = e.target.closest("[data-sort]");
     if (s) {
       sort = s.getAttribute("data-sort");
       document.querySelectorAll("[data-sort]").forEach(function (b) { b.setAttribute("aria-checked", b === s); });
-      document.querySelector("[data-sort-btn] span").textContent = "Sort: " + { new: "Newest", low: "Price, low", high: "Price, high" }[sort];
+      var sl = { new: "Newest", low: "Price, low", high: "Price, high" }[sort];
+      document.querySelector("[data-sort-btn] .lbl-long").textContent = "Sort: " + sl; document.querySelector("[data-sort-btn] .lbl-short").textContent = sl;
       render();
     }
     if (!e.target.closest(".sort-wrap")) { menu.hidden = true; document.querySelector("[data-sort-btn]").setAttribute("aria-expanded", false); }
