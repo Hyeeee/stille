@@ -711,7 +711,7 @@ function loadLive(sl) {
       const page = w.location.pathname.split('/').pop().replace(/^index\.html$/, '') + w.location.search;
       if (url) url.textContent = 'hyeeee.github.io/stille/' + page;
       const ext = sl.querySelector('[data-ext]'); if (ext) ext.href = 'https://hyeeee.github.io/stille/' + page;
-      if (!w.document.getElementById('deck-hide')) { const st = w.document.createElement('style'); st.id = 'deck-hide'; st.textContent = '.bag-count{display:none!important}'; w.document.head.appendChild(st); }
+      if (!w.document.getElementById('deck-hide')) { const st = w.document.createElement('style'); st.id = 'deck-hide'; st.textContent = '.bag-count{display:none!important}html,body{overflow-x:hidden!important;overscroll-behavior-x:none}'; w.document.head.appendChild(st); }
       if (hooked === w.document) return; hooked = w.document;
       w.addEventListener('keydown', e => {
         const field = e.target.closest && e.target.closest('input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]');
