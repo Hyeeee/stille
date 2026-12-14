@@ -307,10 +307,10 @@ body.back{--dir:-1}
 <!-- 4 type -->
 <style>
 .type .wrap{display:flex;gap:80px;margin-top:56px}
-.type .spec{flex:0 0 1050px}
-.type .ln{display:flex;align-items:baseline;gap:32px;padding:14px 0;border-bottom:1px solid var(--line)}
-.type .ln .mono{width:230px;flex:none;font-size:20px;color:var(--mute2);text-transform:none;letter-spacing:-.01em}
-.type .disp{font-size:84px;line-height:1;font-weight:500;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;position:relative}
+.type .spec{flex:1}
+.type .ln{display:flex;align-items:baseline;gap:32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.type .ln .mono{width:300px;flex:none;font-size:24px;color:var(--mute2);text-transform:none;letter-spacing:-.01em}
+.type .disp{font-size:128px;line-height:1;font-weight:500;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;position:relative}
 .type .disp::after{content:"";display:inline-block;width:5px;height:.82em;background:var(--g);margin-left:6px;vertical-align:-.06em;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .type .side{flex:1;display:flex;flex-direction:column;justify-content:center;gap:40px;counter-reset:tp}
@@ -325,15 +325,10 @@ body.back{--dir:-1}
 <div class="wrap">
 <div class="spec">
 <div class="ln" data-in><p class="mono">Display 96</p><p class="disp"><span class="tw" data-text="Your room, edited.">Your room, edited.</span></p></div>
-<div class="ln" data-in><p class="mono">Headline 36</p><p style="font-size:40px;font-weight:500;letter-spacing:-.025em">Your room, edited.</p></div>
-<div class="ln" data-in><p class="mono">Title 20</p><p style="font-size:28px;font-weight:500;letter-spacing:-.02em">Your room, edited.</p></div>
-<div class="ln" data-in><p class="mono">Body 15</p><p style="font-size:22px;color:var(--mute);letter-spacing:-.01em">Your room, edited.</p></div>
-<div class="ln" data-in><p class="mono">Label 13</p><p style="font-size:17px;font-weight:500;white-space:nowrap">Your room, edited.</p></div>
-</div>
-<div class="side">
-<div class="pt" data-in><h3>Text styles</h3><p>Display, headline, title, body and label, each with its own size, weight and spacing.</p></div>
-<div class="pt" data-in><h3>Even spacing</h3><p>One simple grid keeps every page tidy.</p></div>
-<div class="pt" data-in><h3>Square corners</h3><p>It feels like a printed catalog, not an app.</p></div>
+<div class="ln" data-in><p class="mono">Headline 36</p><p style="font-size:60px;font-weight:500;letter-spacing:-.025em">Your room, edited.</p></div>
+<div class="ln" data-in><p class="mono">Title 20</p><p style="font-size:40px;font-weight:500;letter-spacing:-.02em">Your room, edited.</p></div>
+<div class="ln" data-in><p class="mono">Body 15</p><p style="font-size:30px;color:var(--mute);letter-spacing:-.01em">Your room, edited.</p></div>
+<div class="ln" data-in><p class="mono">Label 13</p><p style="font-size:22px;font-weight:500;white-space:nowrap">Your room, edited.</p></div>
 </div>
 </div>
 <aside>Next is typography. I made a few text styles, like display, headline, title, body and label. And for each one, I adjusted the size, weight and letter spacing, so it is easy to tell a title from regular text. All the spacing follows one simple grid, and the corners stay almost square, so it feels like a printed catalog.</aside>
