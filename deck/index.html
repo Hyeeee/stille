@@ -523,9 +523,9 @@ body.back{--dir:-1}
 <div data-in><div class="phone"><div class="notch"></div><div class="scr"><iframe data-src="index.html" title="stille, live on a phone"></iframe></div></div></div>
 <div class="side">
 <h2 class="title words">Mobile mockup</h2>
-<ol data-in><li data-go="index.html"><h3>Home</h3><p>The big photo comes first, and the buttons go full width so they’re easy to tap.</p></li><li data-go="index.html" data-act="menu"><h3>Menu</h3><p>It opens full screen with big links, and Shop opens right inside it.</p></li><li data-go="furniture.html?c=Tables"><h3>Category</h3><p>The same cards as desktop, two in a row, so you still see a lot at once.</p></li></ol>
+<ol data-in><li data-go="index.html"><h3>Home</h3><p>The same photos and text, rearranged vertically for easy scrolling.</p></li><li data-go="index.html" data-act="menu"><h3>Menu</h3><p>The hamburger icon opens a full-page menu: shop, room planner, stories and visit.</p></li><li data-go="furniture.html?c=Tables" data-act="filter"><h3>Category</h3><p>Filter and sort, with filters opening as a bottom sheet.</p></li></ol>
 </div>
-<aside>The same site on a phone, with its own layout, not just smaller. Home: the photo comes first and the buttons are wide. Menu: a full page with big links. Category: two pieces in a row.</aside>
+<aside>For the mobile version, I made the site more responsive. Home: the same photos and text, rearranged vertically so it is easy to scroll. Menu: the hamburger icon opens a full-page menu with the categories, room planner, stories and visit info. Category: you can filter and sort, and filters open as a bottom sheet; apply them to see the pieces that match.</aside>
 </section>
 
 <!-- what I learned -->
@@ -734,6 +734,8 @@ FX.live = {
       const d = f.contentDocument, mb = d.querySelector('.menu-btn'), mm = d.getElementById('mobile-menu'); if (!mb || !mm) return;
       const want = li.dataset.act === 'menu';
       if (want === mm.hidden) mb.click();
+      const ft = d.querySelector('[data-filters-toggle]'), fs = d.getElementById('filters');
+      if (ft && fs && (li.dataset.act === 'filter') !== fs.classList.contains('is-open')) setTimeout(() => { try { ft.click(); } catch (_) {} }, 900);
       const tg = d.querySelector('#mobile-menu .m-toggle');
       if (want && tg && tg.getAttribute('aria-expanded') !== 'true') setTimeout(() => { try { tg.click(); } catch (_) {} }, 1000);
     } catch (_) {} };
